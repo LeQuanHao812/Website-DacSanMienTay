@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+    <!-- <style>
+        body {
+            background-color: white;
+            color: #333;
+        }
+        header {
+            background-color: #2d5a27;   /* xanh lá đậm như thanh trên cùng */
+            color: white;
+            padding: 5px 20px;
+        }
+        header a {
+            color: white;
+        }
+        h1, h2 {
+            color: #2d5a27;
+        }
+        header h2 {
+            color: white;
+        }
+        th {
+            background-color: #3f7d3a;   /* xanh lá vừa */
+            color: white;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        button {
+            background-color: #3f7d3a;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+        }
+        a {
+            color: #3f7d3a;
+        }
+    </style>
+</head>
+<body> -->
+
+    <header>
+        <h2>SHOP ONLINE</h2>
+        <nav>
+            <a href="/index.html">Trang chủ</a> |
+            <a href="sanpham.html">Sản phẩm</a> |
+            <a href="giohang.html">Giỏ hàng</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h1>Giỏ hàng của bạn</h1>
+
+        <section>
+            <h2>Sản phẩm trong giỏ hàng (3)</h2>
+
+            <table border="1" cellpadding="10">
+                <tr>
+                    <th>Tên món</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Xóa</th>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="images/Bánh xèo.jpg" alt="Bánh xèo miền tây" width="80"><br>
+                        Bánh xèo miền tây</td>
+                    <td>25.000đ</td>
+                    <td>
+                        <button>-</button>
+                        <input type="text" value="1" size="2">
+                        <button>+</button>
+                    </td>
+                    <td>25.000đ</td>
+                    <td><button>Xóa</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="images/khô cá lóc.jpg" alt="Khô cá lóc" width="80"><br>
+                        Khô cá lóc (500g/kg)</td>
+                    <td>150.000đ</td>
+                    <td>
+                        <button>-</button>
+                        <input type="text" value="2" size="2">
+                        <button>+</button>
+                    </td>
+                    <td>300.000đ</td>
+                    <td><button>Xóa</button></td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="images/bánh tét lá cẩm.jpg" alt="Bánh tét lá cẩm" width="80"><br>
+                        Bánh tét lá cẩm</td>
+                    <td>95.000đ</td>
+                    <td>
+                        <button>-</button>
+                        <input type="text" value="1" size="2">
+                        <button>+</button>
+                    </td>
+                    <td>95.000đ</td>
+                    <td><button>Xóa</button></td>
+                </tr>
+            </table>
+
+            <p><button>Xóa tất cả</button></p>
+        </section>
+
+        <aside>
+            <h2>Tổng đơn hàng</h2>
+            <table border="1" cellpadding="10">
+                <tr>
+                    <td>Tạm tính (3 sản phẩm)</td>
+                    <td>420.000đ</td>
+                </tr>
+                <tr>
+                    <td>Phí vận chuyển</td>
+                    <td>30.000đ</td>
+                </tr>
+                <tr>
+                    <td><b>Tổng tiền</b></td>
+                    <td><b>420.000đ</b></td>
+                </tr>
+            </table>
+            <p><button>Tiến hành đặt hàng</button></p>
+            <p><a href="sanpham.html">&larr; Tiếp tục mua sắm</a></p>
+        </aside>
+    </main>
+
+</body>
+</html>
