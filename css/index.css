@@ -2,6 +2,7 @@
 .body {
     width: 95%;
     margin: 0 auto;
+    background-color: #FFFFFF;
     min-width: 800px;
     font-family: 'Roboto', sans-serif;
 }
@@ -22,6 +23,7 @@
     grid-area: header;
     display: flex;
     flex-flow: row wrap;
+    background-color: #FEFAF3;
 }
 
 .header__content {
@@ -40,30 +42,35 @@
 
 
 .header__logo{  
-    width: 100px;
+    width: 50px;
     height: auto;
     border-radius: 50%;
 }
 
 .header__info {
-    height: 100px;
+    height: 70px;
     flex: 2 25%;
     display: flex;
     border: 2px dashed black;
-    justify-content: center;
     align-items: center;
 }
 
 .header__search {
-    height: 100px;
+    height: 70px;
     flex: 7 50%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+.header__input{
+    border-radius: 10px;
+    width: 70%;
+    outline: auto;
+}
+
 .header_nav1 {
-    height: 100px;
+    height: 70px;
     flex: 3 10%;
      display: flex;
     justify-content: center;
@@ -83,6 +90,25 @@
 .main {
     grid-area: main;
 }
+
+.main__banner {
+    display: flex;
+    height: 400px;
+}
+
+.main__banner_article {
+    flex: 6 ;
+}
+
+.main__banner_aside {
+    flex: 4 ;
+}
+
+.main__nav__ul{
+    display: flex;
+    justify-content: space-evenly;
+}
+
 .footer {
     grid-area: footer;
 }
