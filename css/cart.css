@@ -3,11 +3,11 @@
 }
 
 .section {
-    flex: 1 80%;
+    flex: 2 ;
 }
 
 .aside{
-    flex: 2 60%;
+    flex: 1 ;
 }
 
 body {
