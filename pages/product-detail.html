@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bánh Pía Sóc Trăng</title>
+    <link rel="stylesheet" href="">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">🌴 Đặc Sản Miền Tây</div>
+
+        <nav class="menu">
+            <a href="#">TRANG CHỦ</a>
+            <a href="#">GIỚI THIỆU</a>
+            <a href="#">SẢN PHẨM</a>
+            <a href="#">BLOG</a>
+            <a href="#">LIÊN HỆ</a>
+        </nav>
+
+        <div class="cart-icon">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Hình ảnh sản phẩm -->
+        <section class="product-gallery">
+            <img
+                id="main-image"
+                class="main-image"
+                src="images/banhpia.jpg"
+                alt="Bánh Pía Sóc Trăng"
+            >
+
+        </section>
+
+        <!-- Thông tin sản phẩm -->
+        <section class="product-info">
+
+            <div class="breadcrumb">
+                <a href="#">Trang chủ</a>
+                <span>/</span>
+                <a href="#">Bánh đặc sản</a>
+                <span>/</span>
+                <span>Bánh Pía</span>
+            </div>
+
+            <h1>Bánh Pía Sóc Trăng</h1>
+
+            <div class="line"></div>
+
+            <div class="price">75.000đ</div>
+
+            <h3 class="quick-title">THÔNG TIN NHANH</h3>
+
+            <div class="details">
+                <div class="detail-row">
+                    <strong>Mã sản phẩm</strong>
+                    <span> <strong>DT001</strong></span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Quy cách</strong>
+                    <span>Hộp 4 bánh</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Thành phần</strong>
+                    <span>Bột mì, đậu xanh,
+                    sầu riêng, trứng muối</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Xuất xứ</strong>
+                    <span><strong>Sóc Trăng</strong></span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Trạng thái</strong>
+                    <span class="available">Còn hàng</span>
+                </div>
+            </div>
+
+            <div class="purchase">
+                <div class="quantity">
+                    <button onclick="changeQuantity(-1)">-</button>
+                    <input id="quantity" type="number"
+                           value="1" min="1">
+                    <button onclick="changeQuantity(1)">+</button>
+                </div>
+
+                <button class="add-cart" onclick="addToCart()">
+                    THÊM VÀO GIỎ HÀNG
+                </button>
+            </div>
+
+            <p id="message"></p>
+
+            <div class="description">
+                <h3>MÔ TẢ SẢN PHẨM</h3>
+                <p>
+                    Bánh Pía Sóc Trăng là đặc sản nổi tiếng
+                    của miền Tây Nam Bộ. Bánh có lớp vỏ mềm,
+                    nhân đậu xanh kết hợp sầu riêng thơm béo
+                    và trứng muối đậm đà. Sản phẩm thích hợp
+                    để thưởng thức cùng gia đình hoặc làm quà.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Danh mục sản phẩm -->
+        <aside class="sidebar">
+            <h2>DANH MỤC SẢN PHẨM</h2>
+            <div class="sidebar-line"></div>
+
+            <ul class="category-list">
+                <li><a href="banhpia.html">Bánh Pía</a></li>
+                <li><a href="keodua.html">Kẹo Dừa</a></li>
+                <li><a href="#">Nem Lai Vung</a></li>
+                <li><a href="#">Khô Cá</a></li>
+                <li><a href="#">Các loại mắm</a></li>
+                <li><a href="#">Trái cây miền Tây</a></li>
+            </ul>
+
+            <h2 class="recent-title">SẢN PHẨM NỔI BẬT</h2>
+            <div class="sidebar-line"></div>
+
+            <div class="recent-product">
+                <img src="images/keodua.jpg"
+                     alt="Kẹo dừa Bến Tre">
+                <div>
+                    <a href="keodua.html">Kẹo Dừa Bến Tre</a>
+                    <p>50.000đ</p>
+                </div>
+            </div>
+
+            <div class="recent-product">
+                <img src="images/nem-lai-vung.jpg"
+                     alt="Nem Lai Vung">
+                <div>
+                    <a href="#">Nem Lai Vung</a>
+                    <p>60.000đ</p>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <script>
+        let cartCount = 0;
+
+        function changeQuantity(amount) {
+            const input = document.getElementById("quantity");
+            let quantity = parseInt(input.value) || 1;
+
+            quantity = Math.max(1, quantity + amount);
+            input.value = quantity;
+        }
+
+        function addToCart() {
+            const input = document.getElementById("quantity");
+            const quantity = Math.max(1, parseInt(input.value) || 1);
+
+            input.value = quantity;
+            cartCount += quantity;
+
+            document.getElementById("cart-count").textContent = cartCount;
+            document.getElementById("message").textContent =
+                "Đã thêm " + quantity + " hộp Bánh Pía vào giỏ hàng!";
+        }
+
+        function changeImage(image) {
+            document.getElementById("main-image").src = image.src;
+        }
+    </script>
+
+</body>
+</html>
