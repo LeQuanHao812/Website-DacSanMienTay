@@ -1,0 +1,40 @@
+.box {
+    border: 2px dashed black;
+}
+
+
+
+ @media screen  and (min-width: 700px) {
+    .main{
+        display: grid;
+        grid-template-rows: repeat(3, auto);
+        grid-template-columns: repeat(3, 1fr);
+
+        grid-template-areas: 
+        "section1 section2 aside"
+        "section3 section3 aside"
+        "section4 section4 aside";
+      
+    }
+
+
+    .section1 {
+        grid-area: section1;
+    }
+
+    .section2 {
+        grid-area: section2;
+    }
+
+    .aside {
+        grid-area: aside;
+    }
+
+    .section3{
+        grid-area: section3;
+    }
+    .section4{
+        grid-area: section4;
+    }
+
+ }
