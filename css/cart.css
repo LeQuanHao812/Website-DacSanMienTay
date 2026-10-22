@@ -1,0 +1,11 @@
+.main{
+    display:flex;
+}
+
+.section {
+    flex: 1 80%;
+}
+
+.aside{
+    flex: 2 60%;
+}
