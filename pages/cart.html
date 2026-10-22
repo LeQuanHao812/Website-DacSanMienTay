@@ -3,60 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <title>Giỏ hàng</title>
-    <!-- <style>
-        body {
-            background-color: white;
-            color: #333;
-        }
-        header {
-            background-color: #2d5a27;   /* xanh lá đậm như thanh trên cùng */
-            color: white;
-            padding: 5px 20px;
-        }
-        header a {
-            color: white;
-        }
-        h1, h2 {
-            color: #2d5a27;
-        }
-        header h2 {
-            color: white;
-        }
-        th {
-            background-color: #3f7d3a;   /* xanh lá vừa */
-            color: white;
-        }
-        table {
-            border-collapse: collapse;
-        }
-        button {
-            background-color: #3f7d3a;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-        }
-        a {
-            color: #3f7d3a;
-        }
-    </style>
+    <link rel="stylesheet" href="/css/cart.css">
 </head>
-<body> -->
-
+<body>
     <header>
-        <h2>SHOP ONLINE</h2>
-        <nav>
-            <a href="/index.html">Trang chủ</a> |
-            <a href="sanpham.html">Sản phẩm</a> |
-            <a href="giohang.html">Giỏ hàng</a>
+      <div class="header__content box">
+            <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!    </h3>
+            <h3>Uy tín - An toàn - Chất lượng</h3>
+            <h3>Liên hệ: viphusa@gmail.com</h3>
+        </div>
+
+        <div class="header__info">
+        <img class="header__logo box" src="/assets/images/logo.jpg" alt="logo">
+        <h4>VỊ PHÙ SA</h4>
+        </div>
+        
+        <div class="header__search box">
+            <label for="search"></label>
+            <input class="header__input" type="text" id="search" name="search" placeholder="Tìm kiếm ngay...">
+            <button></button>
+        </div>
+
+         <nav class="header_nav1 box">
+            <a href="/pages/cart.html">Giỏ hàng</a>
+            <a href="">Tài khoản</a>
         </nav>
-    </header>
+
+         <nav class="header__nav2 box">
+            <a href="/index.html">Trang chủ</a>
+            <a href="/pages/products.html">Sản phẩm</a>
+            <a href="/pages/about.html">Liên hệ</a>
+            <a href="/pages/about.html">Về chúng tôi</a>
+        </nav>
+
 
     <hr>
 
-    <main>
+    <main class="main">
         <h1>Giỏ hàng của bạn</h1>
 
-        <section>
+        <section class="section">
             <h2>Sản phẩm trong giỏ hàng (3)</h2>
 
             <table border="1" cellpadding="10">
@@ -111,7 +97,7 @@
             <p><button>Xóa tất cả</button></p>
         </section>
 
-        <aside>
+        <aside class="aside">
             <h2>Tổng đơn hàng</h2>
             <table border="1" cellpadding="10">
                 <tr>
@@ -131,6 +117,11 @@
             <p><a href="sanpham.html">&larr; Tiếp tục mua sắm</a></p>
         </aside>
     </main>
+
+    <footer>
+    <p>acxc</p>
+    </footer>
+
     
 </body>
 </html>
