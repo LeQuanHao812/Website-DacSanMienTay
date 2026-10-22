@@ -1,0 +1,24 @@
+.box {
+    border: 2px dashed black;
+}
+
+
+@media screen and (min-width:767px) {
+    .main{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .h2 {
+        flex: 100%;
+    }
+
+    .section1 {
+        flex: 1 25%;
+    }
+
+    .section2 {
+        flex: 1 75%;
+    }
+}
