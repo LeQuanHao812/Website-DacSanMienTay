@@ -151,33 +151,6 @@
 
     </main>
 
-    <script>
-        let cartCount = 0;
-
-        function changeQuantity(amount) {
-            const input = document.getElementById("quantity");
-            let quantity = parseInt(input.value) || 1;
-
-            quantity = Math.max(1, quantity + amount);
-            input.value = quantity;
-        }
-
-        function addToCart() {
-            const input = document.getElementById("quantity");
-            const quantity = Math.max(1, parseInt(input.value) || 1);
-
-            input.value = quantity;
-            cartCount += quantity;
-
-            document.getElementById("cart-count").textContent = cartCount;
-            document.getElementById("message").textContent =
-                "Đã thêm " + quantity + " hộp Bánh Pía vào giỏ hàng!";
-        }
-
-        function changeImage(image) {
-            document.getElementById("main-image").src = image.src;
-        }
-    </script>
-
+    
 </body>
 </html>
