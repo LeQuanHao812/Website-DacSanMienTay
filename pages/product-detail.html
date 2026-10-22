@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bánh Pía Sóc Trăng</title>
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="/css/product-detail.css">
 </head>
 <body>
 
@@ -16,35 +16,18 @@
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
 
-        <div class="header__info">
-        <img class="header__logo box" src="/assets/images/logo.jpg" alt="logo">
-        <h4>VỊ PHÙ SA</h4>
-        </div>
-        
-        <div class="header__search box">
-            <label for="search"></label>
-            <input class="header__input" type="text" id="search" name="search" placeholder="Tìm kiếm ngay...">
-            <button></button>
-        </div>
-
-         <nav class="header_nav1 box">
-            <a href="/pages/cart.html">Giỏ hàng</a>
-            <a href="">Tài khoản</a>
-        </nav>
-
-         <nav class="header__nav2 box">
-            <a href="/index.html">Trang chủ</a>
-            <a href="/pages/products.html">Sản phẩm</a>
-            <a href="/pages/about.html">Liên hệ</a>
-            <a href="/pages/about.html">Về chúng tôi</a>
+        <nav class="menu">
+            <a href="#">TRANG CHỦ</a>
+            <a href="#">SẢN PHẨM</a>
+            <a href="#">LIÊN HỆ</a>
         </nav>
 
     </header>
 
-    <main class="container">
+    <main class="main">
 
         <!-- Hình ảnh sản phẩm -->
-        <section class="product-gallery">
+        <section class="section1 box">
             <img
                 id="main-image"
                 class="main-image"
@@ -55,7 +38,7 @@
         </section>
 
         <!-- Thông tin sản phẩm -->
-        <section class="product-info">
+        <section class="section2 box">
 
             <div class="breadcrumb">
                 <a href="#">Trang chủ</a>
@@ -79,22 +62,7 @@
                     <span> <strong>DT001</strong></span>
                 </div>
 
-                <div class="detail-row">
-                    <strong>Quy cách</strong>
-                    <span>Hộp 4 bánh</span>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Thành phần</strong>
-                    <span>Bột mì, đậu xanh,
-                    sầu riêng, trứng muối</span>
-                </div>
-
-                <div class="detail-row">
-                    <strong>Xuất xứ</strong>
-                    <span><strong>Sóc Trăng</strong></span>
-                </div>
-
+                
                 <div class="detail-row">
                     <strong>Trạng thái</strong>
                     <span class="available">Còn hàng</span>
@@ -114,23 +82,37 @@
                 </button>
             </div>
 
-            <p id="message"></p>
-
-            <div class="description">
-                <h3>MÔ TẢ SẢN PHẨM</h3>
-                <p>
-                    Bánh Pía Sóc Trăng là đặc sản nổi tiếng
-                    của miền Tây Nam Bộ. Bánh có lớp vỏ mềm,
-                    nhân đậu xanh kết hợp sầu riêng thơm béo
-                    và trứng muối đậm đà. Sản phẩm thích hợp
-                    để thưởng thức cùng gia đình hoặc làm quà.
-                </p>
-            </div>
 
         </section>
 
+
+       <!-- Thong tin san pham  -->
+<section class="section3 box">
+    <h2>CHI TIẾT SẢN PHẨM</h2>
+    <div class="detail-item">
+        <strong>Xuất xứ</strong>
+        <span>Sóc Trăng</span>
+    </div>
+
+    <div class="detail-item">
+        <strong>Quy Cách</strong>
+        <span>Hộp 4 bánh</span>
+    </div>
+
+    <div class="detail-item">
+        <strong>Thành Phần</strong>
+        <span>Bột mì, đậu xanh, sầu riêng, trứng muối</span>
+    </div>
+
+    <div class="detail-item">
+        <strong>Bảo quản</strong>
+        <span>Nơi khô ráo, thoáng mát</span>
+    </div>
+</section>
+
+
         <!-- Danh mục sản phẩm -->
-        <aside class="sidebar">
+        <aside class="aside box">
             <h2>DANH MỤC SẢN PHẨM</h2>
             <div class="sidebar-line"></div>
 
@@ -142,10 +124,10 @@
                 <li><a href="#">Các loại mắm</a></li>
                 <li><a href="#">Trái cây miền Tây</a></li>
             </ul>
+        </aside>
 
+        <section class="section4 box">
             <h2 class="recent-title">SẢN PHẨM NỔI BẬT</h2>
-            <div class="sidebar-line"></div>
-
             <div class="recent-product">
                 <img src="images/keodua.jpg"
                      alt="Kẹo dừa Bến Tre">
@@ -163,9 +145,13 @@
                     <p>60.000đ</p>
                 </div>
             </div>
-        </aside>
+        </section>
 
     </main>
+
+    <footer class="footer box">
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dicta et quia ducimus nihil eum fugit consequuntur magnam omnis exercitationem necessitatibus possimus, eaque temporibus aliquam adipisci consectetur, tempore at optio saepe.</p>
+    </footer>
 
     
 </body>
