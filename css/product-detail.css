@@ -1,7 +1,68 @@
 .box {
     border: 2px dashed black;
 }
+.header {
+    
+}
 
+.main {
+     display: grid;
+     grid-template-columns: 1.15fr, 1.15fr 0.8fr;
+     grid-template-areas: 
+        "section1 section2 aside"
+        "section3 section3 section4";
+        gap:22px;
+        max-width: 1360px;
+        margin: 30px auto;
+        padding: 0 20px;
+        background-color: rgb(235, 220, 202);
+        border-radius: 12px;
+}
+
+.section1 {
+    grid-area: section1;
+    background-color: antiquewhite;
+    padding: 18px;
+    border: 1px solid #e8dfc8;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(70, 80, 45, 0.08);
+}
+
+.section2 {
+    grid-area: section2;
+    background-color: antiquewhite;
+    padding: 25px;
+    border: 1px solid #e8dfc8;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(70, 80, 45, 0.08);  
+}
+
+.section3 {
+    grid-area: section3;
+    background-color: antiquewhite;
+    padding: 25px;
+    border: 1px solid #e8dfc8;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(70, 80, 45, 0.08);
+}
+
+.section4 {
+    grid-area: section4;
+    background-color: antiquewhite;
+    padding: 30px;
+    border: 1px solid #e8dfc8;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(70, 80, 45, 0.08);
+}
+
+.aside {
+    grid-area: aside;
+    background-color: antiquewhite;
+    padding: 22px;
+    border: 1px solid #e8dfc8;
+    border-radius: 10px;
+
+}
 
 
  @media screen  and (min-width: 700px) {
