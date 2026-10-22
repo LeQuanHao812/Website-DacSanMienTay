@@ -3,9 +3,9 @@
 }
 
 .section {
-    flex: 1 60%;
+    flex: 1 80%;
 }
 
 .aside{
-    flex: 2 40%;
+    flex: 2 60%;
 }
