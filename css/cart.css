@@ -65,11 +65,34 @@ th {
     padding: 10px;
     border: none;
     border-bottom: 2px solid #ccc;
+    white-space: nowrap;
 }
 
 td {
     padding: 10px;
     border: none;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #ddd; 
 }
 
+button {
+    background-color: #5b9364;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+}
+
+.aside button {
+    background-color: #d35400;
+    color: white;
+    width: 100%;
+    padding: 14px;
+    font-weight: bold;
+}
+
+.section td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.section td:nth-child(1) {
+    white-space: nowrap;
+}
