@@ -1,5 +1,64 @@
+/* Dùng chung */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #40513B;
+    background-color: #FFFDF7;
+}
+
+.box {
+    border: 1px dashed black;
+}
+
+/* Mobile-first */
+
+.container-body {
+    display: grid;
+    grid-template-columns: repeat(1,1fr);
+    grid-template-rows: repeat(3,auto);
+
+    grid-template-areas: 
+    "header"
+    "main"
+    "footer";
+}
+
+.header {
+    grid-area: header;
+    display: flex;
+    flex-flow: row wrap;
+    background-color: #FEFAF3;
+}
+
+@media screen and (max-width: 576px) {
+    .header__content>:nth-child(n+2) {
+    display: none;
+    }
+}
+
+.header__content {
+    flex: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+
 @media screen and (min-width: 767px) {
-    
+ 
+
+
 .body {
     width: 95%;
     margin: 0 auto;
@@ -210,7 +269,5 @@
     flex: 30%;
 }
 
-.box {
-    border: 2px dashed black;
-}
+
 }
