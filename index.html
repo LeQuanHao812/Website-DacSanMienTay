@@ -9,31 +9,30 @@
     <link rel="stylesheet" href="/css/index.css">
     <title>Trang chủ</title>
 </head>
-<body class="body box">
-    <header class="header box">
-        <div class="header__content box">
+<body class="body">
+    <header class="header">
+        <div class="header-content">
             <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
-
-        <div class="header__info">
-            <img class="header__logo box" src="/assets/images/logo.jpg" alt="logo">
-            <h4 class="header__title">VỊ PHÙ SA</h4>
+        
+        <div class="header-info">
+            <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
+            <h4 class="header-info__title">VỊ PHÙ SA</h4>
         </div>
         
-        <div class="header__search box">
-            <label for="search"></label>
-            <input class="header__input" type="text" id="search" name="search" placeholder="Tìm kiếm ngay...">
-            <button>⌕</button>
+        <div class="header-search">
+            <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
+            <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
         </div>
 
-        <nav class="header_nav1 box">
-            <a href="/pages/cart.html">Giỏ hàng</a>
-            <a href="">Tài khoản</a>
+        <nav class="header-nav1">
+            <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
+            <a class="header-nav1__link" href="" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
 
-         <nav class="header__nav2 box">
+         <nav class="header-nav2">
             <a href="/index.html">Trang chủ</a>
             <a href="/pages/products.html">Sản phẩm</a>
             <a href="/pages/about.html">Liên hệ</a>
@@ -42,6 +41,9 @@
 
        
     </header>
+
+    <hr>
+
     <main class="main box">
         <section class="main__banner box">
             <img class="main__banner__img box" src="" alt="">
