@@ -34,7 +34,7 @@ body {
     "main"
     "footer";
 }
-
+/* HEADER-MOBILE */
 .header {
     grid-area: header;
     
@@ -49,6 +49,8 @@ body {
     "nav2 nav2";
 
     background-color: #F5f5f5;
+    border-bottom: 3px solid #395144;
+
 }
 
 @media screen and (max-width: 576px) {
@@ -250,6 +252,8 @@ body {
 }
 
 .header-nav2__link{
+    position: relative;
+
     min-height: 50px;
     padding: 8px 12px;
     color: #40513B;
@@ -272,10 +276,17 @@ body {
     height: 2px;
     background-color: #52734D;
 
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.4s ease;
+}
+
+.header-nav2__link:hover::after{
+    transform: scaleX(1);
 }
 
 
-
+/* HEADER-MOBILE */
 
 .main {
     grid-area: main;
@@ -392,24 +403,46 @@ body {
 
 }
 
+/* FOOTER_MOBILE */
+
 .footer {
     grid-area: footer;
-    display: flex;
-    flex-direction: column;    
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(3,auto);
+
+    grid-template-areas: 
+    "div1 div2"
+    "div3 div4"
+    "div5 div5";
+    
+    gap: 15px;
+    padding: 10px 10px 12px;
+    font-size: 12px;
+    color: #FFFFFF;
+    background-color: #395144;
+    border-top: 4px solid #91c788;
 }
 
-.footer__div1 {
-    flex: 40%;
+.footer-div1 {
+    grid-area: div1;
 }
 
-.footer__div2 {
-    flex: 30%;
+.footer-div2 {
+    grid-area: div2;
 }
 
-.footer__div3 {
-    flex: 30%;
+.footer-div3 {
+    grid-area: div3;
 }
 
+.footer-div4{
+    grid-area: div4;
+}
+
+.footer-div5{
+    grid-area: div5;
+}
 
 @media screen and (min-width: 767px) {
  
