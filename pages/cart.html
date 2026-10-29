@@ -2,127 +2,150 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Giỏ hàng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/index.css">
     <link rel="stylesheet" href="/css/cart.css">
+    <title>Giỏ hàng</title>
 </head>
-<body>
-    <header>
-      <div class="header__content box">
-            <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!    </h3>
+<body class="body">
+    <header class="header">
+        <div class="header-content">
+            <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
 
-        <div class="header__info">
-        <img class="header__logo box" src="/assets/images/logo.jpg" alt="logo">
-        <h4>VỊ PHÙ SA</h4>
-        </div>
-        
-        <div class="header__search box">
-            <label for="search"></label>
-            <input class="header__input" type="text" id="search" name="search" placeholder="Tìm kiếm ngay...">
-            <button></button>
+        <div class="header-info">
+            <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
+            <h4 class="header-info__title">VỊ PHÙ SA</h4>
         </div>
 
-         <nav class="header_nav1 box">
-            <a href="/pages/cart.html">Giỏ hàng</a>
-            <a href="">Tài khoản</a>
+        <div class="header-search">
+            <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
+            <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
+        </div>
+
+        <nav class="header-nav1">
+            <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
+            <a class="header-nav1__link" href="" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
 
-         <nav class="header__nav2 box">
-            <a href="/index.html">Trang chủ</a>
-            <a href="/pages/products.html">Sản phẩm</a>
-            <a href="/pages/about.html">Liên hệ</a>
-            <a href="/pages/about.html">Về chúng tôi</a>
+        <nav class="header-nav2">
+            <a class="header-nav2__link" href="/index.html">Trang chủ</a>
+            <a class="header-nav2__link" href="/pages/products.html">Sản phẩm</a>
+            <a class="header-nav2__link" href="/pages/about.html">Liên hệ</a>
+            <a class="header-nav2__link" href="/pages/about.html">Về chúng tôi</a>
         </nav>
     </header>
 
     <hr>
 
-    <main class="main">
-        <h1>Giỏ hàng của bạn</h1>
+     <main class="cart">
+        <h1 class="cart__title">Giỏ hàng của bạn</h1>
 
-        <section class="section">
-            <h2>Sản phẩm trong giỏ hàng (3)</h2>
+        <!-- Danh sách sản phẩm -->
+        <section class="cart__items">
+            <h2 class="cart__heading">Sản phẩm trong giỏ hàng (0)</h2>
 
-            <table border="1" cellpadding="10">
-                <tr>
-                    <th>Tên món</th>
-                    <th>Đơn giá</th>
-                    <th>Số lượng</th>
-                    <th>Thành tiền</th>
-                    <th>Xóa</th>
-                </tr>
-                <tr>
-                    <td>
-                        <!-- <img src="images/Bánh xèo.jpg" alt="Bánh xèo miền tây" width="80"><br> -->
-                        Bánh xèo miền tây</td>
-                    <td>25.000đ</td>
-                    <td>
-                        <button>-</button>
-                        <input type="text" value="1" size="2">
-                        <button>+</button>
-                    </td>
-                    <td>25.000đ</td>
-                    <td><button>Xóa</button></td>
-                </tr>
-                <tr>
-                    <td>
-                        <!-- <img src="images/ khô cá lóc.jpg" alt="Khô cá lóc" width="80"><br> -->
-                        Khô cá lóc (500g/kg)</td>
-                    <td>150.000đ</td>
-                    <td>
-                        <button>-</button>
-                        <input type="text" value="2" size="2">
-                        <button>+</button>
-                    </td>
-                    <td>300.000đ</td>
-                    <td><button>Xóa</button></td>
-                </tr>
-                <tr>
-                    <td>
-                        <!-- <img src="images/ tét lá cẩm.jpg" alt="Bánh tét lá cẩm" width="80"><br> -->
-                        Bánh tét lá cẩm</td>
-                    <td>95.000đ</td>
-                    <td>
-                        <button>-</button>
-                        <input type="text" value="1" size="2">
-                        <button>+</button>
-                    </td>
-                    <td>95.000đ</td>
-                    <td><button>Xóa</button></td>
-                </tr>
-            </table>
+            <div class="cart__table-wrap">
+                <table class="cart__table cart__table--items">
+                    <thead>
+                        <tr>
+                            <th class="cart__th" scope="col">Tên món</th>
+                            <th class="cart__th" scope="col">Đơn giá</th>
+                            <th class="cart__th" scope="col">Số lượng</th>
+                            <th class="cart__th" scope="col">Thành tiền</th>
+                            <th class="cart__th" scope="col">Xóa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="cart__td cart__td--nowrap">Tên món</td>
+                            <td class="cart__td cart__td--nowrap cart__td--strong">0đ</td>
+                            <td class="cart__td cart__td--nowrap">
+                                <div class="cart__qty">
+                                    <button class="cart__btn cart__btn--qty" type="button" aria-label="Giảm số lượng">-</button>
+                                    <input class="cart__qty-input" type="number" value="1" min="1" aria-label="Số lượng">
+                                    <button class="cart__btn cart__btn--qty" type="button" aria-label="Tăng số lượng">+</button>
+                                </div>
+                            </td>
+                            <td class="cart__td cart__td--nowrap cart__td--strong">0đ</td>
+                            <td class="cart__td">
+                                <button class="cart__btn cart__btn--outline" type="button" aria-label="Xóa sản phẩm">Xóa</button>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
 
-            <p><button>Xóa tất cả</button></p>
+            <button class="cart__btn cart__btn--soft cart__clear" type="button">Xóa tất cả</button>
         </section>
 
-        <aside class="aside">
-            <h2>Tổng đơn hàng</h2>
-            <table border="1" cellpadding="10">
-                <tr>
-                    <td>Tạm tính (3 sản phẩm)</td>
-                    <td>420.000đ</td>
-                </tr>
-                <tr>
-                    <td>Phí vận chuyển</td>
-                    <td>30.000đ</td>
-                </tr>
-                <tr>
-                    <td><b>Tổng tiền</b></td>
-                    <td><b>420.000đ</b></td>
-                </tr>
+        <aside class="cart__summary">
+            <h2 class="cart__heading">Tổng đơn hàng</h2>
+
+            <table class="cart__table cart__table--summary">
+                <tbody>
+                    <tr>
+                        <td class="cart__td">Tạm tính (0 sản phẩm)</td>
+                        <td class="cart__td cart__td--right">0đ</td>
+                    </tr>
+                    <tr>
+                        <td class="cart__td">Phí vận chuyển</td>
+                        <td class="cart__td cart__td--right">0đ</td>
+                    </tr>
+                    <tr class="cart__row cart__row--total">
+                        <td class="cart__td">Tổng tiền</td>
+                        <td class="cart__td cart__td--right">0đ</td>
+                    </tr>
+                </tbody>
             </table>
-            <p><button>Tiến hành đặt hàng</button></p>
-            <p><a href="sanpham.html">&larr; Tiếp tục mua sắm</a></p>
+
+            <button class="cart__btn cart__btn--primary cart__checkout" type="button">Tiến hành đặt hàng</button>
+            <a class="cart__link" href="/pages/products.html">&larr; Tiếp tục mua sắm</a>
         </aside>
     </main>
 
-    <footer>
-    <p>Copyright @ 2026 - Vị phù sa - Mang hạnh phúc đến từng bữa ăn của gia đình bạn!</p>
-    <p>Gmail: viphusa@gmail.com</p>
+    <footer class="footer box">
+        <div class="footer-div1">
+            <h3>Một vài lưu ý nhỏ</h3>
+            <ul>
+                <li>Kiểm tra kỹ thông tin</li>
+                <li>Bảo quản đúng cách</li>
+                <li>Lưu ý hạn sử dụng</li>
+                <li>Liên hệ ngay nếu gặp vấn đề</li>
+            </ul>
+        </div>
+        <div class="footer-div2">
+            <h3>Điều khoản và chính sách</h3>
+            <ul>
+                <li>Chính sách giao hàng</li>
+                <li>Chính sách thanh toán</li>
+                <li>Chính sách đổi trả</li>
+                <li>Điều khoản sử dụng</li>
+            </ul>
+        </div>
+        <div class="footer-div3">
+            <h3>Liên hệ đặt hàng</h3>
+            <ul>
+                <li>Thương hiệu: Vị phù sa</li>
+                <li>Email: viphusa@gmail.com</li>
+                <li>SDT:0333844222</li>
+            </ul>
+        </div>
+        <div class="footer-div4">
+            <h3>Để lại SĐT để được tư vấn</h3>
+            <input type="text">
+            <button></button>
+        </div>
+        <div class="footer-div5">
+            <p>Copyright &copy; 2026 - Vị phù sa - Mang hạnh phúc đến từng bữa ăn của gia đình bạn!</p>
+        </div>
     </footer>
-
-    
 </body>
 </html>
