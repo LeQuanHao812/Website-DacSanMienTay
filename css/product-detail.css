@@ -67,7 +67,7 @@ body {
 .section1 {
     grid-area: section1;
     background-color: #fffaf1;
-    padding: 20px;
+    padding: 12px;
 }
 
 .main-image {
@@ -81,7 +81,7 @@ body {
 .section2 {
     grid-area: section2;
     background-color: #fffaf1;
-    padding: 30px;
+    padding: 16px;
 }
 
 .breadcrumb {
@@ -229,7 +229,7 @@ body {
 .section3 {
     grid-area: section3;
     background-color: #fffaf1;
-    padding: 30px;
+    padding: 16px;
 }
 
 .section3 h2 {
@@ -261,7 +261,7 @@ body {
 .section4 {
     grid-area: section4;
     background-color: #fffaf1;
-    padding: 30px;
+    padding: 14px;
 }
 
 .recent-title {
