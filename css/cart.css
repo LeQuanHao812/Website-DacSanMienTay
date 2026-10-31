@@ -1,75 +1,209 @@
-.main{
-    display:flex;
-    gap: 40px;
-    padding: 0 40px;
+.cart {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    background-color: #FFFDF7;
+    color: #40513B;
+    font-family: 'Roboto', Arial, sans-serif;
 }
 
-.section {
-    flex: 2;
-}
-
-.aside{
-    flex: 1 ;
-}
-
-body {
-    background-color: white;
-    color: #333;
+.cart__title {
     margin: 0;
-}
-
-header {
-    background-color: #5eb353;
-    color: white;
-    padding: 5px 40px;
-}
-
-header a {
-    color: white;
-}
-
-header h2 {
-    color: white;
-}
-
-footer {
-    background-color: #5eb353;
-    color: white;
+    font-size: 1.5rem;
     text-align: center;
-    padding: 5px 20px;
-    margin-top: 30px;
 }
 
-h1 {
-    text-align: center;
-    color: #5eb353;
-}
-
-h2 {
-    color: #5eb353;
+.cart__heading {
+    margin: 0;
     font-size: 18px;
     text-transform: uppercase;
 }
 
-table {
+.cart__items,
+.cart__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #91C788;
+    border-radius: 6px;
+}
+
+.cart__summary {
+    background-color: #EDF1D6;
+}
+
+.cart__clear {
+    align-self: flex-start;
+}
+
+.cart__table-wrap {
+    overflow-x: auto;
+}
+
+.cart__table {
     width: 100%;
     border-collapse: collapse;
-    border: none;
 }
 
-th {
-    background-color: white;
-    color: #222;
+.cart__th,
+.cart__td {
+    padding: 8px 16px;
+    border-bottom: 1px solid #EDF1D6;
     text-align: left;
+    vertical-align: middle;
+}
+
+.cart__th {
+    border-bottom: 2px solid #91C788;
     text-transform: uppercase;
-    padding: 10px;
-    border: none;
-    border-bottom: 2px solid #ccc;
+    white-space: nowrap;
 }
 
-td {
-    padding: 10px;
-    border: none;
-    border-bottom: 1px solid #ddd;
+.cart__td--nowrap {
+    white-space: nowrap;
 }
 
+.cart__td--strong {
+    font-weight: 700;
+}
+
+.cart__td--right {
+    text-align: right;
+}
+
+.cart__row--total .cart__td {
+    border-bottom: none;
+    font-weight: 700;
+}
+
+.cart__qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart__qty-input {
+    width: 3rem;
+    padding: 8px;
+    border: 1px solid #91C788;
+    border-radius: 6px;
+    background-color: #FFFDF7;
+    color: #40513B;
+    font: inherit;
+    text-align: center;
+}
+
+.cart__btn {
+    padding: 8px 16px;
+    border: 1px solid #40513B;
+    border-radius: 6px;
+    background-color: #40513B;
+    color: #FFFDF7;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cart__btn:hover:not(:disabled) {
+    background-color: #91C788;
+    color: #40513B;
+}
+
+.cart__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cart__btn--primary {
+    border-color: #52734D;
+    background-color: #52734D;
+}
+
+.cart__btn--primary:hover:not(:disabled) {
+    background-color: #40513B;
+    color: #FFFDF7;
+}
+
+.cart__btn--soft {
+    border-color: #91C788;
+    background-color: #91C788;
+    color: #40513B;
+}
+
+.cart__btn--soft:hover:not(:disabled) {
+    background-color: #EDF1D6;
+}
+
+.cart__btn--outline {
+    border-color: #40513B;
+    background-color: transparent;
+    color: #40513B;
+}
+
+.cart__btn--outline:hover:not(:disabled) {
+    background-color: #EDF1D6;
+}
+
+.cart__btn--qty {
+    padding: 8px;
+    border-color: #91C788;
+    background-color: #EDF1D6;
+    color: #40513B;
+}
+
+.cart__checkout {
+    width: 100%;
+    padding: 16px;
+}
+
+/* 7. Liên kết */
+.cart__link {
+    color: #40513B;
+    font-weight: 700;
+}
+
+.cart__link:hover {
+    color: #52734D;
+}
+
+.cart__btn:focus-visible,
+.cart__qty-input:focus-visible,
+.cart__link:focus-visible {
+    outline: 3px solid #52734D;
+    outline-offset: 2px;
+}
+
+.cart__image {
+    display: block;
+    width: 80px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+@media (min-width: 767px) {
+    .cart {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: start;
+        padding: 24px;
+    }
+
+    .cart__title {
+        grid-column: 1 / -1;
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .cart__items,
+    .cart__summary {
+        padding: 24px;
+    }
+}

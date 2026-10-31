@@ -1,43 +1,49 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/index.css">
     <title>Trang chủ</title>
 </head>
-<body class="body box">
-    <header class="header box">
-        <div class="header__content box">
-            <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!    </h3>
+<body class="body">
+    <header class="header">
+        <div class="header-content">
+            <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
-
-        <div class="header__info">
-        <img class="header__logo box" src="/assets/images/logo.jpg" alt="logo">
-        <h4>VỊ PHÙ SA</h4>
+        
+        <div class="header-info">
+            <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
+            <h4 class="header-info__title">VỊ PHÙ SA</h4>
         </div>
         
-        <div class="header__search box">
-            <label for="search"></label>
-            <input class="header__input" type="text" id="search" name="search" placeholder="Tìm kiếm ngay...">
-            <button></button>
+        <div class="header-search">
+            <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
+            <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
         </div>
 
-         <nav class="header_nav1 box">
-            <a href="/pages/cart.html">Giỏ hàng</a>
-            <a href="">Tài khoản</a>
+        <nav class="header-nav1">
+            <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
+            <a class="header-nav1__link" href="" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
 
-         <nav class="header__nav2 box">
-            <a href="/index.html">Trang chủ</a>
-            <a href="/pages/products.html">Sản phẩm</a>
-            <a href="/pages/about.html">Liên hệ</a>
-            <a href="/pages/about.html">Về chúng tôi</a>
+         <nav class="header-nav2">
+            <a class="header-nav2__link" href="/index.html">Trang chủ</a>
+            <a class="header-nav2__link" href="/pages/products.html">Sản phẩm</a>
+            <a class="header-nav2__link" href="/pages/about.html">Liên hệ</a>
+            <a class="header-nav2__link" href="/pages/about.html">Về chúng tôi</a>
         </nav>
 
        
     </header>
+
+    <hr>
+
     <main class="main box">
         <section class="main__banner box">
             <img class="main__banner__img box" src="" alt="">
@@ -55,35 +61,33 @@
             </article>
             <aside class="section2__aside box">
                 <h3>Phần nội dung</h3>
+                           
             </aside>
         </section>
 
          <h2 style="text-align: center;">Sản phẩm bán chạy</h2>
-        <section class="section3 box">
+        <section class="section3 box  section3-div1--fit">
            
-            <div class="section3-div1">
-                <article class="section3-div1__article1 box">
-                    <h3>Sản phẩm 1</h3>
-                </article>
-                <article class="section3-div1__article2 box">
-                    <h3>Sản phần 2</h3>
-                </article>
-                <article class="section3-div1__article3  box">
-                    <h3>Sản phẩm 3</h3>
-                </article>
-                
-            </div>
-            <div class="section3-div2">
-                <article class="section3-div1__article4 box">
-                    <h3>Sản phẩm 4</h3>
-                </article>
-            </div>
+            
+            <article class="section3__article1 box">
+                <h3>Sản phẩm 1</h3>
+            </article>
+            <article class="section3__article2 box">
+                <h3>Sản phần 2</h3>
+            </article>
+            <article class="section3__article3  box">                   
+                <h3>Sản phẩm 3</h3>
+            </article>
+            <article class="section3__article4 box">
+                <h3>Sản phẩm 4</h3>
+            </article>       
+          
         </section>
 
         <hr>
         <h2 style="text-align: center;">Sản phẩm mới</h2>
 
-        <section class="section4">
+        <section class="section4 section4--fit">
             <article class="box">
                     <h3>Sản phẩm 1</h3>
             </article>
@@ -122,19 +126,40 @@
     </main>
 
     <footer class="footer box">
-        <div class="footer__div1">
+        <div class="footer-div1">
             <h3>Một vài lưu ý nhỏ</h3>
+            <ul>
+                <li>Kiểm tra kỹ thông tin</li>
+                <li>Bảo quản đúng cách</li>
+                <li>Lưu ý hạn sử dụng</li>
+                <li>Liên hệ ngay nếu gặp vấn đề</li>
+            </ul>
 
         </div>
-        <div class="footer__div2">
+        <div class="footer-div2">
             <h3>Điều khoản và chính sách</h3>
+            <ul>
+                <li>Chính sách giao hàng</li>
+                <li>Chính sách thanh toán</li>
+                <li>Chính sách đổi trả</li>
+                <li>Điều khoản sử dụng</li>
+            </ul>
         </div>
-        <div class="footer__div3">
+        <div class="footer-div3">
             <h3>Liên hệ đặt hàng</h3>
+            <ul>
+                <li>Thương hiệu: Vị phù sa</li>
+                <li>Email: viphusa@gmail.com</li>
+                <li>SDT:0333844222</li>
+            </ul>
         </div>
-        <div>
-            <p>Copyright @ 2026 - Vị phù sa - Mang hạnh phúc đến từng bữa ăn của gia đình bạn!</p>
-            <p>Gmail: viphusa@gmail.com</p>
+        <div class="div4">
+            <h3>Để lại SĐT để được tư vấn</h3>
+            <input type="text">
+            <button></button>
+        </div>
+        <div class="footer-div5">
+            <p>Copyright &copy; 2026 - Vị phù sa - Mang hạnh phúc đến từng bữa ăn của gia đình bạn!</p>
         </div>
     </footer>
 </body>
