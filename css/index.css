@@ -290,21 +290,32 @@ body {
 
 .main {
     grid-area: main;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
 }
 
 
-.main__banner {
+.main-banner {
     display: flex;
-    height: 400px;
     justify-content: center;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    height: auto;
+    overflow: hidden;
 }
 
-.main__banner__img
-{
-    width: 200px ;
+.main-banner__img
+{  
+    display: block;
+    width: 100%;
     height: auto;
 }
+
+
 
 .main__nav__ul{
     display: flex;
