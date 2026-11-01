@@ -1,35 +1,282 @@
-.box {
-    border: 2px dashed black;
+:root {
+    --nen: #eef2e7;         
+    --chu: #050605;         
+    --chu-nhat: #070000;    
+    --la-dua: #319f50;
+    --la-dua-dam: #187235;
+    --nghe: #c1b207;     
+    --phu-sa: #645741;    
+    --vien: #037303;
+    --the: #eceef3;
+}`
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+ 
+html {
+    -webkit-text-size-adjust: 100%;
+}
+ 
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+
+    nav a, button, .section1 > div {
+        transition: background-color .2s, border-color .2s, color .2s;
+    }
+}
+ 
+body {
+    margin: 0;
+    background: var(--nen);
+    color: var(--chu);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+ 
+h1, h2, h3, h4 {
+    margin: 0;
+    line-height: 1.25;
+}
+ 
+input, button {
+    font: inherit;
+}
+ 
+:focus-visible {
+    outline: 3px solid var(--nghe);
+    outline-offset: 2px;
+}
+ 
+main :focus-visible {
+    outline-color: var(--la-dua);
 }
 
+[id] {
+    scroll-margin-top: 1rem;
+}
 
-@media screen and (min-width:767px) {
-    .main{
-        display: flex;
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem .5rem;
+    padding: 1rem 1.25rem 1.1rem;
+    background: var(--la-dua-dam);
+    color: #fff;
+}
+
+header h1 {
+    flex: 1 1 100%;
+    font-size: clamp(1.6rem, 4vw + .6rem, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--nghe);
+}
+
+header input[type="search"] {
+    flex: 1 1 12rem;
+    max-width: 22rem;
+    padding: .55rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: var(--the);
+    color: var(--chu);
+}
+
+header input::placeholder {
+    color: var(--chu-nhat);
+}
+
+button {
+    padding: .55rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--nghe);
+    color: var(--chu);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffc247;
+}
+
+header nav {
+    flex: 1 1 100%;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: .3rem 1rem;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: var(--nghe);
+    border-color: var(--nghe);
+    color: var(--chu);
+}
+
+hr {
+    height: 4px;
+    margin: 0;
+    border: 0;
+    background: var(--nghe);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 2rem;
+}
+
+.h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--la-dua-dam);
+}
+
+.box {
+    border: 1px solid var(--vien);
+    border-bottom: 4px solid var(--nghe);
+    border-radius: 4px;
+    background: var(--the);
+}
+
+.section1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.section1 > div {
+    padding: .35rem .85rem;
+    border-left: 4px solid var(--vien);
+}
+
+.section1 > div:hover {
+    background: rgba(45, 106, 62, .1);
+    border-left-color: var(--la-dua);
+}
+
+/* Mục đang chọn từ thanh nav (nhờ id khớp href) */
+.section1 > div:target {
+    background: var(--the);
+    border-left-color: var(--nghe);
+}
+
+.section1 h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.section2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.section2 > article {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    padding: .75rem;
+}
+
+.section2 > article:not(:has(img))::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--phu-sa);
+}
+
+.section2 img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.section2 h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.section2 p {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--chu-nhat);
+}
+
+footer {
+    padding: 1.25rem 1.5rem;
+    background: var(--la-dua-dam);
+    color: #e6eadc;
+    font-size: .9rem;
+}
+
+footer p {
+    margin: 0;
+    max-width: 70ch;
+}
+
+@media screen and (min-width: 768px) {
+    header h1 {
+        flex: 1 1 auto;
+    }
+
+    .main {
         flex-direction: row;
         flex-wrap: wrap;
+        gap: 1.5rem;
     }
 
     .h2 {
         flex: 0 0 100%;
-        
     }
 
     .section1 {
-        flex: 0 0 20%;
+        flex: 0 0 220px;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-self: flex-start;
+        position: sticky;
+        top: 1rem;
     }
 
     .section2 {
-        flex: 0 0 70%;
-        display: flex;
-        flex-wrap: wrap;
+        flex: 1 1 0;
+        min-width: 0;
+        --so-cot: 5; 
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(max(170px, calc((100% - (var(--so-cot) - 1) * 1rem) / var(--so-cot))), 1fr)
+        );
     }
 
-    .section2>* {
-        flex: 1 1 150px;
-
+    .main > footer {
+        flex: 0 0 100%;
     }
-
-
-    
 }
