@@ -317,16 +317,40 @@ body {
 
 
 
-.main__nav__ul{
+.main-nav__ul{
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px;
+    list-style: none;
 }
 
-.main__nav__ul>li{
-    flex:1;
-    min-width: 30%;
+.main-nav__ul>li{
+    flex:2 ;
 }
+
+.main-nav__ul > li > a{
+    display: block;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #40513B;
+    font-size: 12px;
+    font-weight: 700;
+    background-color: white;
+    border-radius: 15px;
+    border: 2px solid #999999;
+    border-color: #9999;
+    box-shadow: #F5f5f5;
+    transition: all 0.25s ease;
+}
+
+.main-nav__ul > li > a:hover{
+    color: #FFFFFF;
+    background-color: #52734D;
+}
+
 
 .section2{
     display: flex;
