@@ -32,14 +32,28 @@
             <a class="header-nav1__link" href="" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
 
-         <nav class="header-nav2">
+        <nav class="header-nav2">
             <a class="header-nav2__link" href="/index.html">Trang chủ</a>
-            <a class="header-nav2__link" href="/pages/products.html">Sản phẩm</a>
+
+            <div class="header-nav2__dropdown">
+
+                <a class="header-nav2__link header-nav2__dropdown-toggle" href="/pages/products.html">Sản phẩm
+                     <span class="header-nav2__arrow" aria-hidden="true"></span>
+                </a>
+
+               
+                <div class="header-nav2__dropdown-menu">
+
+                    <a href="/pages/products.html?category=banh">Bánh</a>
+                    <a href="/pages/products.html?category=keo">Kẹo</a>
+                    <a href="/pages/products.html?category=mut">Mứt</a>
+                    <a href="/pages/products.html?category=kho-mam">Khô - mắm</a>
+                    <a href="/pages/products.html?category=trai-cay-say">Trái cây sấy</a>
+                </div>
+            </div>
             <a class="header-nav2__link" href="/pages/about.html">Liên hệ</a>
             <a class="header-nav2__link" href="/pages/about.html">Về chúng tôi</a>
         </nav>
-
-       
     </header>
 
     <hr>
@@ -455,13 +469,24 @@
         </ul>
     </div>
 
+
     <div class="footer-div4">
-        <h3>Để lại SĐT để được tư vấn</h3>
-        <form class="footer-form">
-            <input type="tel" placeholder="Nhập số điện thoại">
-            <button type="submit"><img src="/assets/icon/search.png" alt="gui"></button>
-        </form>
+        <a href="/pages/about.html" class="footer-div4__link">
+            <img src="/assets/icon/white-phone-icon.png" alt="">
+            <span>Gọi điện tư vấn</span>
+        </a>
+
+        <a href="/pages/about.html" class="footer-div4__link">
+            <img src="/assets/icon/email-icon.jpg" alt="">
+            <span>Gửi email</span>
+        </a>
+
+        <a href="/pages/about.html" class="footer-div4__link">
+            <img src="/assets/icon/fb.png" alt="">
+            <span>Trang Facebook</span>
+        </a>
     </div>
+</div>
 
     <div class="footer-div5">
         <p>
