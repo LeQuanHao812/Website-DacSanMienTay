@@ -54,18 +54,16 @@ body {
         "search search"
         "nav2 nav2";
 
-    background-color: #F5F5F5;
+    background-color: #FFFFFF;
     border-bottom: 3px solid #395144;
 }
 
-/* Ẩn nội dung phụ trên màn hình nhỏ */
 @media screen and (max-width: 576px) {
     .header-content > :nth-child(n+2) {
         display: none;
     }
 }
 
-/* HEADER CONTENT */
 .header-content {
     grid-area: content;
 
@@ -90,7 +88,6 @@ body {
     line-height: 1.5;
 }
 
-/* HEADER INFO */
 .header-info {
     grid-area: info;
 
@@ -123,7 +120,6 @@ body {
     letter-spacing: 1px;
 }
 
-/* HEADER SEARCH */
 .header-search {
     grid-area: search;
 
@@ -209,7 +205,6 @@ body {
     box-shadow: none;
 }
 
-/* HEADER NAV 1 */
 .header-nav1 {
     grid-area: nav1;
 
@@ -254,9 +249,7 @@ body {
     transform: scale(0.95);
 }
 
-/* ================================
-   HEADER NAV 2
-================================ */
+
 
 .header-nav2 {
     grid-area: nav2;
@@ -269,7 +262,6 @@ body {
     padding: 5px 12px;
 }
 
-/* Liên kết điều hướng */
 .header-nav2__link {
     position: relative;
 
@@ -293,7 +285,6 @@ body {
         transform 0.25s ease;
 }
 
-/* Hiệu ứng gạch chân */
 .header-nav2__link::after {
     content: "";
     position: absolute;
@@ -315,11 +306,7 @@ body {
     transform: scaleX(1);
 }
 
-/* ================================
-   DROPDOWN SẢN PHẨM
-================================ */
 
-/* Khung chứa dropdown */
 .header-nav2__dropdown {
     position: relative;
 
@@ -329,7 +316,6 @@ body {
     min-height: 50px;
 }
 
-/* Nút Sản phẩm */
 .header-nav2__dropdown-toggle {
     display: inline-flex;
     align-items: center;
@@ -339,7 +325,6 @@ body {
     font-weight: 800;
 }
 
-/* Mũi tên chevron CSS */
 .header-nav2__arrow {
     display: inline-block;
 
@@ -354,7 +339,6 @@ body {
     transition: transform 0.25s ease;
 }
 
-/* Khung menu xổ xuống */
 .header-nav2__dropdown-menu {
     position: absolute;
     top: 100%;
@@ -384,7 +368,6 @@ body {
     z-index: 100;
 }
 
-/* Các danh mục */
 .header-nav2__dropdown-menu a {
     display: block;
     padding: 11px 14px;
@@ -402,7 +385,6 @@ body {
         padding-left 0.25s ease;
 }
 
-/* Hover danh mục */
 .header-nav2__dropdown-menu a:hover {
     background-color: #EDF1D6;
     color: #52734D;
@@ -410,7 +392,6 @@ body {
     padding-left: 20px;
 }
 
-/* Hiển thị menu khi hover hoặc focus */
 .header-nav2__dropdown:hover .header-nav2__dropdown-menu,
 .header-nav2__dropdown:focus-within .header-nav2__dropdown-menu {
     opacity: 1;
@@ -418,18 +399,11 @@ body {
     transform: translateY(0);
 }
 
-/* Xoay mũi tên khi mở menu */
 .header-nav2__dropdown:hover .header-nav2__arrow,
 .header-nav2__dropdown:focus-within .header-nav2__arrow {
     transform: rotate(225deg);
 }
 
-/* Focus bàn phím */
-.header-nav2__link:focus-visible,
-.header-nav2__dropdown-menu a:focus-visible {
-    outline: 3px solid #91C788;
-    outline-offset: 3px;
-}
 
 /* HEADER-MOBILE */
 
@@ -1217,20 +1191,27 @@ box{
     grid-area: footer;
     display: grid;
     grid-template-columns: repeat(3,1fr);
-    grid-template-rows: ;
+    grid-template-rows: repeat(2,1fr);
+
+    grid-template-areas: 
+        "div1 div2 div3"
+        "div5 div5 div5";
 }
 
 .footer-div1 {
-    
+    grid-area: div1;
 }
 
 .footer-div2 {
-    
+    grid-area: div2;
 }
 
 .footer-div3 {
-    
+grid-area: div3;    
 }
 
+.footer-div5{
+    grid-area: div5;
+}
 
 }
