@@ -578,16 +578,22 @@ body {
     transform: translateX(5px);
 }
 
-.section3{
-    
+.section3 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 25px;
 
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 15px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+    .section3 > :nth-child(4) {
+        display: none;
+    }
 }
 
 /* SẢN PHẨM */
@@ -909,29 +915,30 @@ body {
 /* CỤM LIÊN HỆ CỐ ĐỊNH */
 .footer-div4 {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: 0px;
+    bottom: 0px;
     z-index: 1000;
 
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 5px;
 
-    padding: 10px 15px;
+    padding: 3px;
 
-    background-color: #395144;
-    border: 1px solid #91C788;
-    border-radius: 40px;
+    background-color: #52734D;
+    border: 1px solid black;
+   
 
     box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
 }
 
-/* TỪNG NÚT LIÊN HỆ */
+
 .footer-div4__link {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 5px;
 
     padding: 8px 10px;
 
@@ -940,7 +947,6 @@ body {
     font-weight: 600;
     text-decoration: none;
 
-    border-radius: 25px;
 
     transition:
         background-color 0.25s ease,
@@ -982,6 +988,10 @@ body {
     line-height: 1.7;
 }
 
+box{
+    border: 2px solid black;
+}
+
 @media screen and (min-width: 767px) {
  
 
@@ -1001,12 +1011,24 @@ body {
 /*HEADER*/
 .header {
     grid-area: header;
-    display: flex;
-    flex-flow: row wrap;
-    background-color: #FEFAF3;
+    display: grid;
+
+    grid-template-rows: repeat(3,auto);
+    grid-template-columns: 1fr 1.5fr 1fr;
+
+    grid-template-areas:
+        "content content content"
+        "info search nav1"
+        "nav2 nav2 nav2";
+
+    
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 10px;
 }
 
 .header__content {
+    grid-area: content;
     flex: 100%;
     display: flex;
     justify-content: space-evenly
@@ -1021,38 +1043,39 @@ body {
 
 
 .header__info {
-    height: 70px;
-    flex: 2 25%;
+    grid-area: info;
+    
     display: flex;
     border: 2px dashed black;
     align-items: center;
 }
 
 .header__search {
-    height: 70px;
-    flex: 7 50%;
+    grid-area: search;
     display: flex;
     justify-content: center;
     align-items: center;
-}
+    padding: 10px;
+    transform: translateY(15px)}
 
-.header__input{
+.header__input {
+    width: 95%;
+    height: 40px;
+    padding: 20px;
     border-radius: 10px;
-    width: 70%;
     outline: auto;
+    box-sizing: border-box;
 }
 
 .header_nav1 {
-    height: 70px;
-    flex: 3 10%;
+    grid-area: nav1;
      display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .header__nav2 {
-    height: 50px;
-    flex: 3 100%;
+    grid-area: nav2;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
@@ -1083,13 +1106,45 @@ body {
     height: 400px;
     margin-left: 10%;
     margin-right: 10%;
-}
+}.section2 {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 30px;
 
-.section2__article{
+        margin: 30px auto;
+        padding: 25px;
+    }
+
+.section2-article {
+        flex: 1 1 55%;
+        min-width: 0;
+    }
+
+.section2-article__img {
+        width: 100%;
+        height: 100%;
+        min-height: 350px;
+        object-fit: cover;
+    }
+
+.section2-aside {
+        flex: 1 1 45%;
+        justify-content: center;
+        padding: 30px;
+    }
+
+.section2-aside__h3 {
+        font-size: 26px;
+    }
+
+.section2-aside__p {
+        font-size: 16px;
+    }
+.section2-article{
     flex: 1 50%;
 }
 
-.section2__aside{
+.section2-aside{
     flex: 1 30%;
 
 }
@@ -1149,31 +1204,32 @@ body {
     outline: 3px solid red;
 }
 
-.section6__article{
+.section6-article{
     flex: 1 50%;
 }
 
-.section6__aside{
+.section6-aside{
     flex: 1 30%;
 
 }
 
 .footer {
     grid-area: footer;
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: ;
 }
 
-.footer__div1 {
-    flex: 40%;
+.footer-div1 {
+    
 }
 
-.footer__div2 {
-    flex: 30%;
+.footer-div2 {
+    
 }
 
-.footer__div3 {
-    flex: 30%;
+.footer-div3 {
+    
 }
 
 
