@@ -6,7 +6,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/index.css">
     <link rel="stylesheet" href="/css/cart.css">
     <title>Giỏ hàng</title>
 </head>
@@ -17,12 +16,12 @@
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
-
+        
         <div class="header-info">
             <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
             <h4 class="header-info__title">VỊ PHÙ SA</h4>
         </div>
-
+        
         <div class="header-search">
             <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
             <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
@@ -35,11 +34,28 @@
 
         <nav class="header-nav2">
             <a class="header-nav2__link" href="/index.html">Trang chủ</a>
-            <a class="header-nav2__link" href="/pages/products.html">Sản phẩm</a>
-            <a class="header-nav2__link" href="/pages/about.html">Liên hệ</a>
-            <a class="header-nav2__link" href="/pages/about.html">Về chúng tôi</a>
+
+            <div class="header-nav2__dropdown">
+
+                <a class="header-nav2__link header-nav2__dropdown-toggle" href="/pages/products.html">Sản phẩm
+                     <span class="header-nav2__arrow" aria-hidden="true"></span>
+                </a>
+
+               
+                <div class="header-nav2__dropdown-menu">
+
+                    <a href="/pages/products.html?category=banh">Bánh</a>
+                    <a href="/pages/products.html?category=keo">Kẹo</a>
+                    <a href="/pages/products.html?category=mut">Mứt</a>
+                    <a href="/pages/products.html?category=kho-mam">Khô - mắm</a>
+                    <a href="/pages/products.html?category=trai-cay-say">Trái cây sấy</a>
+                </div>
+            </div>
+            <a class="header-nav2__link" href="/pages/about.html#about">Liên hệ</a>
+            <a class="header-nav2__link" href="/pages/about.html#contact">Về chúng tôi</a>
         </nav>
     </header>
+
 
     <hr>
 
@@ -111,40 +127,60 @@
         </aside>
     </main>
 
-    <footer class="footer box">
-        <div class="footer-div1">
-            <h3>Một vài lưu ý nhỏ</h3>
-            <ul>
-                <li>Kiểm tra kỹ thông tin</li>
-                <li>Bảo quản đúng cách</li>
-                <li>Lưu ý hạn sử dụng</li>
-                <li>Liên hệ ngay nếu gặp vấn đề</li>
-            </ul>
+    <footer class="footer">
+    <div class="footer-div1">
+        <h3>Một vài lưu ý nhỏ</h3>
+        <ul>
+            <li>Kiểm tra kỹ thông tin</li>
+            <li>Bảo quản đúng cách</li>
+            <li>Lưu ý hạn sử dụng</li>
+            <li>Liên hệ ngay nếu gặp vấn đề</li>
+        </ul>
+    </div>
+
+    <div class="footer-div2">
+        <h3>Điều khoản và chính sách</h3>
+        <ul>
+            <li>Chính sách giao hàng</li>
+            <li>Chính sách thanh toán</li>
+            <li>Chính sách đổi trả</li>
+            <li>Điều khoản sử dụng</li>
+        </ul>
+    </div>
+
+    <div class="footer-div3">
+        <h3>Liên hệ đặt hàng</h3>
+        <ul>
+            <li>Thương hiệu: Vị Phù Sa</li>
+            <li>Email: viphusa@gmail.com</li>
+            <li>SĐT: 0333844222</li>
+        </ul>
+    </div>
+
+
+    <div class="footer-div4">
+        <a href="/pages/about.html" class="footer-div4__link">
+            <img src="/assets/icon/white-phone-icon.png" alt="phone">
+            <span>Gọi điện tư vấn</span>
+        </a>
+
+        <a href="/pages/about.html" class="footer-div4__link">
+            <img src="/assets/icon/email-icon-removebg-preview.png" alt="email">
+            <span>Gửi email</span>
+        </a>
+
+        <a href="/pages/about.html" class="footer-div4__link">
+            <img src="/assets/icon/fb_-_Copy-removebg-preview.png" alt="fb">
+            <span>Trang Facebook</span>
+          </a>
         </div>
-        <div class="footer-div2">
-            <h3>Điều khoản và chính sách</h3>
-            <ul>
-                <li>Chính sách giao hàng</li>
-                <li>Chính sách thanh toán</li>
-                <li>Chính sách đổi trả</li>
-                <li>Điều khoản sử dụng</li>
-            </ul>
-        </div>
-        <div class="footer-div3">
-            <h3>Liên hệ đặt hàng</h3>
-            <ul>
-                <li>Thương hiệu: Vị phù sa</li>
-                <li>Email: viphusa@gmail.com</li>
-                <li>SDT:0333844222</li>
-            </ul>
-        </div>
-        <div class="footer-div4">
-            <h3>Để lại SĐT để được tư vấn</h3>
-            <input type="text">
-            <button></button>
-        </div>
+    </div>
+
         <div class="footer-div5">
-            <p>Copyright &copy; 2026 - Vị phù sa - Mang hạnh phúc đến từng bữa ăn của gia đình bạn!</p>
+            <p>
+                Copyright &copy; 2026 - Vị Phù Sa -
+                Mang hạnh phúc đến từng bữa ăn của gia đình bạn!
+            </p>
         </div>
     </footer>
 </body>
