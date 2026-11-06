@@ -52,12 +52,11 @@ body {
 
 .sign-in-form-wrapper {
     border: 2px solid var(--color-primary-dark);
-    margin-top: 100px;
-    margin-bottom: 100px;
-    margin-right: 150px;
-    margin-left: 80px;
+    margin: 100px auto;
     padding: 75px;
-    width: 100%;
+    width: 90%;
+    max-width: 1500px;
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -68,6 +67,7 @@ body {
     font-size: 2rem;
     color: var(--color-secondary-dark);
     font-weight: 700;
+    align-self: center;
 }
 
 .sign-in-form {
@@ -108,7 +108,7 @@ body {
 }
 
 .btn--submit {
-    align-self: flex-start;
+    align-self: center;
     background-color: var(--color-primary-dark);
     color: var(--color-white);
     border: none;
