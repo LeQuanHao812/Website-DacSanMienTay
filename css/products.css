@@ -269,7 +269,7 @@ footer p {
     .section2 {
         flex: 1 1 0;
         min-width: 0;
-        --so-cot: 5; 
+        --so-cot: 4; 
         grid-template-columns: repeat(
             auto-fill,
             minmax(max(170px, calc((100% - (var(--so-cot) - 1) * 1rem) / var(--so-cot))), 1fr)
