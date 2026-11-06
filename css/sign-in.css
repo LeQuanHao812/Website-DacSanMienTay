@@ -1,0 +1,200 @@
+:root {
+    --color-bg: #FFFDF7;
+    --color-primary-light: #EDF1D6;
+    --color-primary-mid: #91C788;
+    --color-primary-dark: #52734D;
+    --color-secondary-dark: #40513B;
+    --color-text: #31352E;
+    --color-white: #FFFFFF;
+    
+    --spacing-unit: 1.5rem;
+    --border-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+}
+
+
+.main {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem var(--spacing-unit);
+}
+
+
+.main > section {
+    margin-bottom: 4rem;
+}
+
+.contact-section {
+    padding: 1rem 0;
+    width: 100%;
+}
+
+/* Khung chứa dùng Grid/Flex dàn đều 2 cột trên desktop */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: 100%;
+}
+
+.sign-in-form-wrapper {
+    border: 2px solid var(--color-primary-dark);
+    margin: 100px auto;
+    padding: 75px;
+    width: 90%;
+    max-width: 1500px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.sign-in-form-wrapper__title {
+    font-size: 2rem;
+    color: var(--color-secondary-dark);
+    font-weight: 700;
+    align-self: center;
+}
+
+.sign-in-form {
+    
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.sign-in-form__group {
+    width: 100%;
+}
+
+.sign-in-form__input,
+.sign-in-form__textarea {
+    font-family: 'Roboto', Arial, sans-serif;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    box-sizing: border-box;
+}
+
+.sign-in-form__input:focus,
+.sign-in-form__textarea:focus {
+    outline: none;
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 0 0 3px rgba(82, 115, 77, 0.15);
+}
+
+.sign-in-form__textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.btn--submit {
+    align-self: center;
+    background-color: var(--color-primary-dark);
+    color: var(--color-white);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn--submit:hover:not(:disabled) {
+    background-color: var(--color-secondary-dark);
+    transform: translateY(-1px);
+}
+
+.btn--submit:focus-visible {
+    outline: 3px solid var(--color-primary-mid);
+    outline-offset: 2px;
+}
+
+.btn--submit:disabled {
+    background-color: #D1D5DB;
+    color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+/* Thẻ card thông tin bên phải */
+.contact-card {
+    width: 100%;
+    background-color: var(--color-white);
+    border: 1px solid #F3F4F6;
+    border-radius: var(--border-radius);
+    padding: 2rem 1.75rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.contact-card__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.contact-card__item:first-child { padding-top: 0; }
+.contact-card__item:last-child { padding-bottom: 0; border-bottom: none; }
+
+.contact-card__icon {
+    font-size: 1.6rem;
+    color: var(--color-secondary-dark);
+    margin-top: 0.15rem;
+}
+
+.contact-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.contact-card__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-secondary-dark);
+}
+
+.contact-card__text {
+    font-size: 0.9rem;
+    color: var(--color-text);
+    opacity: 0.85;
+}
+
+.contact-card__link {
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        align-items: start;
+        gap: 3rem;
+    }
+}
