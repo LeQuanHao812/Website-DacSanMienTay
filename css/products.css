@@ -8,6 +8,8 @@
     --phu-sa: #645741;    
     --vien: #037303;
     --the: #eceef3;
+    --danh-muc: #dcead0;   /* nền khối danh mục */
+    --khung-sp: #ffffff;   /* nền khối sản phẩm */
 }
 
 *, *::before, *::after {
@@ -162,24 +164,42 @@ hr {
     display: flex;
     flex-wrap: wrap;
     gap: .35rem;
-    border: 0;
-    border-radius: 0;
-    background: none;
+    padding-bottom: .6rem;
+    border: 1px solid var(--vien);
+    border-bottom: 4px solid var(--nghe);
+    border-radius: 8px;
+    background: var(--danh-muc);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+
+/* Tiêu đề khối danh mục */
+.section1::before {
+    content: "Danh mục sản phẩm";
+    flex: none;
+    width: 100%;
+    margin-bottom: .25rem;
+    padding: .6rem .85rem;
+    background: var(--la-dua-dam);
+    color: #fff;
+    font-weight: 700;
 }
 
 .section1 > div {
+    margin: 0 .5rem;
     padding: .35rem .85rem;
-    border-left: 4px solid var(--vien);
+    border-left: 4px solid var(--la-dua);
+    border-radius: 0 4px 4px 0;
 }
 
 .section1 > div:hover {
-    background: rgba(45, 106, 62, .1);
-    border-left-color: var(--la-dua);
+    background: rgba(255, 255, 255, .7);
+    border-left-color: var(--la-dua-dam);
 }
 
-/* Mục đang chọn từ thanh nav (nhờ id khớp href) */
+/* Mục đang chọn từ thanh nav */
 .section1 > div:target {
-    background: var(--the);
+    background: #fff;
     border-left-color: var(--nghe);
 }
 
@@ -192,9 +212,10 @@ hr {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 1rem;
-    border: 0;
-    border-radius: 0;
-    background: none;
+    padding: 1rem;
+    border: 1px solid #cfd8c3;
+    border-radius: 8px;
+    background: var(--khung-sp);
 }
 
 .section2 > article {
@@ -202,6 +223,8 @@ hr {
     flex-direction: column;
     gap: .6rem;
     padding: .75rem;
+    border-radius: 6px;      
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
 }
 
 .section2 > article:not(:has(img))::before {
