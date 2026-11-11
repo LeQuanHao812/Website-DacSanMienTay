@@ -136,60 +136,6 @@ body {
     cursor: not-allowed;
 }
 
-/* Thẻ card thông tin bên phải */
-.contact-card {
-    width: 100%;
-    background-color: var(--color-white);
-    border: 1px solid #F3F4F6;
-    border-radius: var(--border-radius);
-    padding: 2rem 1.75rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-}
-
-.contact-card__item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid #F3F4F6;
-}
-
-.contact-card__item:first-child { padding-top: 0; }
-.contact-card__item:last-child { padding-bottom: 0; border-bottom: none; }
-
-.contact-card__icon {
-    font-size: 1.6rem;
-    color: var(--color-secondary-dark);
-    margin-top: 0.15rem;
-}
-
-.contact-card__content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.contact-card__title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--color-secondary-dark);
-}
-
-.contact-card__text {
-    font-size: 0.9rem;
-    color: var(--color-text);
-    opacity: 0.85;
-}
-
-.contact-card__link {
-    font-size: 0.9rem;
-    color: var(--color-primary-dark);
-    text-decoration: underline;
-}
-
 @media (min-width: 768px) {
     .contact-container {
         display: grid;
