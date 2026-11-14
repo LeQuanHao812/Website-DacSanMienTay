@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="/css/about.css">
+    <script src="/js/about.js"></script>
 </head>
 <body>
     <header class="header">
@@ -51,8 +52,8 @@
                     <a href="/pages/products.html?category=trai-cay-say">Trái cây sấy</a>
                 </div>
             </div>
-            <a class="header-nav2__link" href="/pages/about.html">Liên hệ</a>
-            <a class="header-nav2__link" href="/pages/about.html">Về chúng tôi</a>
+                <a class="header-nav2__link" href="/pages/about.html#about">Liên hệ</a>
+                <a class="header-nav2__link" href="/pages/about.html#contact">Về chúng tôi</a>
         </nav>
     </header>
 
@@ -120,7 +121,7 @@
                             <span class="quality-card__number">4.9</span>
                             <i class="fa-solid fa-star quality-card__star"></i>
                         </div>
-                        <h3 class="quality-card__title">12K+ Đánh Giá</h3>
+                        <h3 class="quality-card__title">12.000+ Đánh Giá</h3>
                         <p class="quality-card__desc">Trải nghiệm và sự tin tưởng từ hàng ngàn khách hàng đồng hành.</p>
                     </article>
                     <article class="quality-card">
@@ -138,17 +139,29 @@
                     <h2 class="contact-form-wrapper__title">Gửi Tin Nhắn Cho Chúng Tôi</h2>
                     <p class="contact-form-wrapper__desc">Hãy để lại thông tin hoặc thắc mắc của bạn về đặc sản miền Tây, chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
 
-                    <form class="contact-form" onsubmit="event.preventDefault();">
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <!-- Ô nhập Họ và tên -->
                         <div class="contact-form__group">
-                            <input class="contact-form__input" type="text" id="name" placeholder="Họ và tên*" required>
+                            <input class="contact-form__input" type="text" id="name" placeholder="Họ và tên*">
+                            <span class="contact-form__error" id="nameError"></span>
                         </div>
+
+                        <!-- Ô nhập Email hoặc Số điện thoại -->
                         <div class="contact-form__group">
-                            <input class="contact-form__input" type="email" id="email" placeholder="Email hoặc Số điện thoại*" required>
+                            <input class="contact-form__input" type="text" id="email" placeholder="Email hoặc Số điện thoại*">
+                            <span class="contact-form__error" id="contactError"></span>
                         </div>
+
+                        <!-- Ô nhập Lời nhắn -->
                         <div class="contact-form__group">
                             <textarea class="contact-form__textarea" id="message" placeholder="Lời nhắn..."></textarea>
                         </div>
+
+                        <!-- Nút gửi tin nhắn (giữ nguyên style, không dính hiệu ứng đổi màu cuộn) -->
                         <button class="btn btn--submit" type="submit">Gửi tin nhắn</button>
+                        
+                        <!-- Khu vực hiển thị thông báo kết quả thành công -->
+                        <div class="contact-form__result" id="formResult"></div>
                     </form>
                 </div>
 
