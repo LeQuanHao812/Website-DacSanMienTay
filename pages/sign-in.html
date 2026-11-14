@@ -60,47 +60,38 @@
          src="/assets/images/cho-noi-nhin-tu-tren-cao.jpg"
          alt="Phong cảnh miền Tây">
 
-    <div class="auth-wrapper">
+    <div class="main-wrapper">
 
         <!-- FORM ĐĂNG NHẬP -->
-        <section class="auth-form auth-form--login" id="login-form">
-            <h2 class="auth-form__title">Chào mừng trở lại!</h2>
-            <p class="auth-form__desc">
+        <section class="form form-login" id="login-form">
+            <h2 class="form__title">Chào mừng trở lại!</h2>
+            <p class="form__desc">
                 Đăng nhập để tiếp tục khám phá đặc sản miền Tây.
             </p>
 
-            <form class="auth-form__content">
-                <div class="auth-form__group">
-                    <input class="auth-form__input"
-                           type="text"
-                           placeholder="Email hoặc số điện thoại*"
-                           required>
-                    <small></small>
-                </div>
-
-                <div class="auth-form__group">
-                    <input class="auth-form__input"
-                           type="password"
-                           placeholder="Mật khẩu*"
-                           required>
-                </div>
-
-                <div class="auth-form__options">
-                    <label>
-                        <input type="checkbox">
-                        Ghi nhớ đăng nhập
+            <form class=form__content">
+                <div class="formRow">
+                    <label for="email"> Nhập email:
+                        <input class="form__input" id="email" type="text" placeholder="Email của bạn..." required>
                     </label>
-                    <a href="#">Quên mật khẩu?</a>
+                    <small class="notification"></small>
                 </div>
 
-                <button class="auth-form__submit" type="submit">
+                <div class="formRow">
+                    <label for="password"> Nhập mật khẩu:
+                        <input class="form__input" type="password" id="password" placeholder="Mật khẩu của bạn..." required>
+                    </label>
+                    <small class="notification"></small>
+                </div>
+
+                <button class="form__submit" type="submit">
                     Đăng nhập
                 </button>
             </form>
 
-            <p class="auth-form__switch">
+            <p class="form__switch">
                 Chưa có tài khoản?
-                <button type="button" class="auth-form__switch-btn"
+                <button type="button" class="form__switch-btn"
                         id="show-register">
                     Đăng ký ngay
                 </button>
@@ -108,49 +99,49 @@
         </section>
 
         
-        <section class="auth-form auth-form--register" id="register-form" hidden>
-            <h2 class="auth-form__title">Tạo tài khoản</h2>
-            <p class="auth-form__desc">
+        <section class="form form--register" id="register-form" hidden>
+            <h2 class="form__title">Tạo tài khoản</h2>
+            <p class="form__desc">
                 Tham gia cùng Vị Phù Sa để khám phá hương vị miền Tây.
             </p>
 
-            <form class="auth-form__content">
-                <div class="auth-form__group">
-                    <input class="auth-form__input"
-                           type="text"
-                           placeholder="Họ và tên*"
-                           required>
+            <form class="form__content">
+                <div class="formRow">
+                    <label for="name">
+                        <input class="form__input" id="name" type="text" placeholder="Họ và tên*" required>
+                    </label>
+                    <small class="notification"></small>
                 </div>
 
-                <div class="auth-form__group">
-                    <input class="auth-form__input"
-                           type="email"
-                           placeholder="Email*"
-                           required>
+                <div class="formRow">
+                    <label for="emailRe">
+                        <input class="form__input" id="emailRe" type="email" placeholder="Email*" required>
+                    </label>
+                    <small class="notification"></small>
                 </div>
 
-                <div class="auth-form__group">
-                    <input class="auth-form__input"
-                           type="tel"
-                           placeholder="Số điện thoại*"
-                           required>
+                <div class="formRow">
+                   <label for="phone">
+                     <input class="form__input" id="phone" type="tel" placeholder="Số điện thoại*" required>
+                   </label>
+                   <small class="notification"></small>
                 </div>
 
-                <div class="auth-form__group">
-                    <input class="auth-form__input"
-                           type="password"
-                           placeholder="Mật khẩu*"
-                           required>
+                <div class="formRow">
+                    <label for="password">
+                        <input class="form__input" id="passwordRe" type="password" placeholder="Mật khẩu*" required>
+                    </label>
+                    <small class="notification"></small>
                 </div>
 
-                <div class="auth-form__group">
-                    <input class="auth-form__input"
-                           type="password"
-                           placeholder="Xác nhận mật khẩu*"
-                           required>
+                <div class="formRow">
+                    <label for="checkpassword">
+                        <input class="form__input" id="checkpassword" type="password" placeholder="Xác nhận mật khẩu*" equired>
+                    </label>
+                    <small class="notification"></small>
                 </div>
 
-                <label class="auth-form__terms">
+                <label class="form__terms">
                     <input type="checkbox" required>
                     <span>
                         Tôi đồng ý với
@@ -160,14 +151,14 @@
                     </span>
                 </label>
 
-                <button class="auth-form__submit" type="submit">
+                <button class="form__submit" type="submit">
                     Đăng ký
                 </button>
             </form>
 
-            <p class="auth-form__switch">
+            <p class="form__switch">
                 Đã có tài khoản?
-                <button type="button" class="auth-form__switch-btn"
+                <button type="button" class="form__switch-btn"
                         id="show-login">
                     Đăng nhập
                 </button>
