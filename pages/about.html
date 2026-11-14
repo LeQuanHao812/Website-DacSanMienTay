@@ -140,27 +140,18 @@
                     <p class="contact-form-wrapper__desc">Hãy để lại thông tin hoặc thắc mắc của bạn về đặc sản miền Tây, chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
 
                     <form class="contact-form" id="contactForm" novalidate>
-                        <!-- Ô nhập Họ và tên -->
                         <div class="contact-form__group">
-                            <input class="contact-form__input" type="text" id="name" placeholder="Họ và tên*" required>
+                            <input class="contact-form__input" type="text" id="name" placeholder="Họ và tên*">
                             <span class="contact-form__error" id="nameError"></span>
                         </div>
-
-                        <!-- Ô nhập Email hoặc Số điện thoại -->
                         <div class="contact-form__group">
-                            <input class="contact-form__input" type="email" id="email" placeholder="Email hoặc Số điện thoại*" required>
+                            <input class="contact-form__input" type="email" id="email" placeholder="Email hoặc Số điện thoại*">
                             <span class="contact-form__error" id="contactError"></span>
                         </div>
-
-                        <!-- Ô nhập Lời nhắn -->
                         <div class="contact-form__group">
                             <textarea class="contact-form__textarea" id="message" placeholder="Lời nhắn..."></textarea>
                         </div>
-
-                        <!-- Nút gửi tin nhắn (giữ nguyên style, không dính hiệu ứng đổi màu cuộn) -->
                         <button class="btn btn--submit" type="submit">Gửi tin nhắn</button>
-                        
-                        <!-- Khu vực hiển thị thông báo kết quả thành công -->
                         <div class="contact-form__result" id="formResult"></div>
                     </form>
                 </div>
