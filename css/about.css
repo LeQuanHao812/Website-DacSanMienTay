@@ -785,6 +785,10 @@ body {
     box-shadow: 0 0 0 3px rgba(82, 115, 77, 0.15);
 }
 
+.contact-form__input.error {
+    border: 1px solid red !important;
+}
+
 .contact-form__textarea {
     resize: vertical;
     min-height: 140px;
