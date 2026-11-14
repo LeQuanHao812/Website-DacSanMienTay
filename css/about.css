@@ -1,3 +1,4 @@
+/* base */
 :root {
     --color-bg: #FFFDF7;
     --color-primary-light: #EDF1D6;
@@ -9,6 +10,7 @@
     
     --spacing-unit: 1.5rem;
     --border-radius: 8px;
+    scroll-behavior: smooth;
 }
 
 * {
@@ -719,13 +721,12 @@ body {
     color: var(--color-text);
 }
 
-/* ================= SECTION LIÊN HỆ ================= */
+/* contact */
 .contact-section {
     padding: 1rem 0;
     width: 100%;
 }
 
-/* Khung chứa dùng Grid/Flex dàn đều 2 cột trên desktop */
 .contact-container {
     display: flex;
     flex-direction: column;
@@ -872,6 +873,41 @@ body {
     text-decoration: underline;
 }
 
+/* Thông báo lỗi nhập liệu */
+.contact-form__error {
+    display: block;
+    color: #DC2626;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    min-height: 1.1rem;
+}
+
+.contact-form__error:empty {
+    display: none;
+    margin-top: 0;
+}
+
+/* Viền input khi bị lỗi */
+.contact-form__input.is-invalid {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* Thông báo kết quả thành công */
+.contact-form__result {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.contact-form__result--success {
+    padding: 0.85rem 1rem;
+    background-color: var(--color-primary-light);
+    color: var(--color-secondary-dark);
+    border-left: 4px solid var(--color-primary-dark);
+    border-radius: 4px;
+}
+
 @media (min-width: 768px) {
     .contact-container {
         display: grid;
@@ -879,6 +915,70 @@ body {
         align-items: start;
         gap: 3rem;
     }
+}
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes colorShift {
+    0% {
+        background-color: var(--color-primary-dark);
+        border-color: var(--color-primary-dark);
+    }
+    33% {
+        background-color: var(--color-primary-mid);
+        border-color: var(--color-primary-mid);
+    }
+    66% {
+        background-color: var(--color-secondary-dark);
+        border-color: var(--color-secondary-dark);
+    }
+    100% {
+        background-color: #D97706;
+        border-color: #D97706;
+    }
+}
+
+.intro-section__content,
+.intro-section .intro-content,
+.contact-form-wrapper,
+.mission-card:nth-child(odd),
+.region-card:nth-child(odd),
+.quality-card:nth-child(odd) {
+    animation: slideFromLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+}
+
+.intro-section__banner,
+.intro-section__banner-img,
+.intro-section .intro-image,
+.contact-card,
+.mission-card:nth-child(even),
+.region-card:nth-child(even),
+.quality-card:nth-child(even) {
+    animation: slideFromRight linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
 }
 
 @keyframes slideFromLeft {
@@ -919,22 +1019,6 @@ body {
     animation: slideFromRight linear both;
     animation-timeline: view();
     animation-range: entry 10% cover 30%;
-}
-
-@supports not (animation-timeline: view()) {
-    .contact-form-wrapper,
-    .mission-card:nth-child(odd),
-    .region-card:nth-child(odd),
-    .quality-card:nth-child(odd) {
-        animation: slideFromLeft 0.8s ease-out forwards;
-    }
-
-    .contact-card,
-    .mission-card:nth-child(even),
-    .region-card:nth-child(even),
-    .quality-card:nth-child(even) {
-        animation: slideFromRight 0.8s ease-out forwards;
-    }
 }
 
 .box,
