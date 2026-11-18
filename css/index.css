@@ -15,12 +15,9 @@ body {
     font-size: 1rem;
     line-height: 1.5;
     color: #40513B;
-    background-color: #FFFFFF;
+    background-color: #FFFDF7;
 }
 
-.box {
-    border: 1px dashed black;
-}
 
 /* Mobile-first */
 
@@ -459,8 +456,7 @@ body {
     font-weight: 700;
     background-color: white;
     border-radius: 15px;
-    border: 2px solid #999999;
-    border-color: #9999;
+    border: 2px solid #91C788;
     box-shadow: #F5f5f5;
     transition: all 0.25s ease;
 }
@@ -482,7 +478,7 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #f6f7f1;
+    background-color: #FFFFFF;
     border-radius: 12px;
 }
 
@@ -561,6 +557,7 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     padding: 15px;
+    background-color: #FFFFFF;
     box-sizing: border-box;
 }
 
@@ -579,7 +576,7 @@ body {
     min-width: 0;
     overflow: hidden;
 
-    background-color: #FFFDF7;
+    background-color: #FFFFFF;
     border: 1px solid #E7EcE3;
     border-radius: 12px;
 
@@ -704,6 +701,7 @@ body {
     max-width: 1100px;
     margin: 0 auto;
     padding: 15px;
+    background-color: #FFFFFF;
 }
 
 .section4--fit{
@@ -717,6 +715,7 @@ body {
     max-width: 1100px;
     margin: 0 auto;
     padding: 15px;
+    background-color: #FFFFFF;
 }
 
 
@@ -753,7 +752,7 @@ body {
     max-width: 1100px;
     margin: 0 auto;
     padding: 20px 15px;
-    background-color: #FFFDF7;
+    background-color: #FFFFFF;
 }
 
 .section6-article{
@@ -1216,7 +1215,6 @@ body {
 
 .section6 {
     flex-direction: row;
-    outline: 3px solid red;
 }
 
 .section6-article{
