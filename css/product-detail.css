@@ -1,7 +1,4 @@
-    .box {
-        border: 2px dashed black;
-    }
-    .header {
+        .header {
         
     }
 
@@ -16,22 +13,48 @@
         border-radius: 8px;
     }
 
+    /* HEADER DESKTOP */
+    .header-info {
+        min-width: 0;
+        height: 76px;
+    }
+
+    .header-info__title {
+        font-size: 22px;
+    }
+
+    .header-search {
+        width: 100%;
+        max-width: 520px;
+    }
+
+    .header-nav1 {
+        justify-content: flex-end;
+    }
+
+    .header-nav2 {
+        justify-content: center;
+        gap: 28px;
+    }
+
     /* HEADER-MOBILE */
 
     .header {
         grid-area: header;
 
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(4, auto);
+        grid-template-columns: 1.2fr 1.5fr 1fr 1fr;
+        grid-template-rows: auto auto auto;
         grid-template-areas:
-            "content content"
-            "info nav1"
-            "search search"
-            "nav2 nav2";
-
+            "content content content content"
+            "info search nav1 nav1"
+            "nav2 nav2 nav2 nav2";
+        gap: 8px 18px;
+        align-items: center;
+        padding: 0 3%;
         background-color: #FFFFFF;
         border-bottom: 3px solid #395144;
+        box-sizing: border-box;
     }
 
     .header-content {
@@ -530,7 +553,7 @@
     }
     .quantity button:hover {
         background-color: #b2bea3;
-        transition: translateY(-2px);
+        transform: translateY(-2px);
     }
 
     .quantity input {
@@ -568,7 +591,7 @@
 
     .add-cart:hover {
         background-color: #40513B;
-        transition: translateY(-2px);
+        transform: translateY(-2px);
     }
 
     /* ASIDE: DANH MỤC */
@@ -721,9 +744,6 @@
     }
 
     
-/* =========================
-   RESPONSIVE MOBILE
-   ========================= */
 
 @media screen and (max-width: 767px) {
 
@@ -969,4 +989,215 @@
         font-size: 12px;
     }
 
+}
+
+
+/* =====================================
+   13. RESPONSIVE - TABLET
+===================================== */
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+
+    /* HEADER */
+
+    .header {
+        grid-template-columns: 1fr 1.4fr 0.8fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "content content content"
+            "info search nav1"
+            "nav2 nav2 nav2";
+        padding: 0 2%;
+        gap: 8px 12px;
+    }
+
+    .header-info__title {
+        font-size: 17px;
+    }
+
+    .header-info__logo {
+        width: 42px;
+    }
+
+    .header-nav2 {
+        gap: 5px;
+    }
+
+    .header-nav2__link {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    /* MAIN */
+
+    .main {
+        width: 95%;
+        grid-template-columns: 1fr 1.3fr;
+        grid-template-areas:
+            "section1 section2"
+            "aside aside"
+            "section3 section4";
+        gap: 15px;
+    }
+
+    .section1,
+    .section2,
+    .section3,
+    .section4 {
+        padding: 15px;
+    }
+
+    .main-image {
+        height: 280px;
+    }
+
+    .section2 h1 {
+        font-size: 22px;
+    }
+
+    .purchase {
+        grid-template-columns: 1fr;
+    }
+
+    .add-cart {
+        width: 100%;
+    }
+
+    .aside {
+        padding: 15px;
+    }
+}
+
+
+/* =====================================
+   14. RESPONSIVE - LAPTOP
+===================================== */
+
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+    .header {
+        grid-template-columns: 1fr 1.4fr 0.8fr 0.8fr;
+        grid-template-areas:
+            "content content content content"
+            "info search nav1 nav1"
+            "nav2 nav2 nav2 nav2";
+        padding: 0 2%;
+        gap: 8px 12px;
+    }
+
+    .header-nav2 {
+        gap: 16px;
+    }
+
+
+    .main {
+        width: 95%;
+        grid-template-columns: 1fr 1.3fr 0.8fr;
+        gap: 15px;
+    }
+
+    .section1,
+    .section2,
+    .section3,
+    .section4 {
+        padding: 16px;
+    }
+
+    .main-image {
+        height: 300px;
+    }
+
+    .section2 h1 {
+        font-size: 23px;
+    }
+
+    .purchase {
+        gap: 8px;
+    }
+
+    .add-cart {
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================
+   15. RESPONSIVE - PC MÀN HÌNH LỚN
+===================================== */
+
+@media screen and (min-width: 1280px) {
+    .header {
+        grid-template-columns: 1.2fr 1.6fr 1fr 1fr;
+        grid-template-areas:
+            "content content content content"
+            "info search nav1 nav1"
+            "nav2 nav2 nav2 nav2";
+        padding: 0 4%;
+        gap: 10px 22px;
+    }
+
+    .header-nav2 {
+        gap: 32px;
+    }
+
+
+    .main {
+        width: 92%;
+        max-width: 1400px;
+        grid-template-columns: 1fr 1.4fr 0.8fr;
+        gap: 20px;
+    }
+
+    .section1,
+    .section2,
+    .section3,
+    .section4 {
+        padding: 20px;
+    }
+
+    .main-image {
+        height: 350px;
+    }
+
+    .section2 h1 {
+        font-size: 27px;
+    }
+
+    .price {
+        font-size: 29px;
+    }
+}
+
+
+
+.main > *,
+.header > * {
+    min-width: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+@media screen and (max-width: 767px) {
+    .header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "content content"
+            "info nav1"
+            "search search"
+            "nav2 nav2";
+    }
+
+    .header-nav2 {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .header-nav2__dropdown-menu {
+        max-width: calc(100vw - 30px);
+    }
+
+    .main {
+        overflow: hidden;
+    }
 }
