@@ -14,61 +14,45 @@
          1. HEADER - PHẦN ĐẦU TRANG WEB
     ========================================== -->
     <header class="header">
-
-        <!-- Thông tin giới thiệu và liên hệ cửa hàng -->
         <div class="header-content">
             <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
-
-        <!-- Logo và tên thương hiệu -->
+     
         <div class="header-info">
             <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
             <h4 class="header-info__title">VỊ PHÙ SA</h4>
         </div>
-
-        <!-- Thanh tìm kiếm sản phẩm -->
-        <div class="header-search">
-            <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
-
-            <!-- Nút thực hiện tìm kiếm -->
-            <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
+        
+        <div class="header-maintitle">
+            <h1> VỊ PHÙ SA</h2>
+            <h3>Một chút miền Tây – Ngàn điều thương nhớ.</h3>
         </div>
 
-        <!-- Thanh điều hướng chứa giỏ hàng và tài khoản -->
         <nav class="header-nav1">
-
-            <!-- Liên kết đến trang giỏ hàng -->
-            <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng">
-                <img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart">
-            </a>
-
-            <!-- Liên kết đến trang tài khoản -->
-            <a class="header-nav1__link" href="" aria-label="Tài khoản">
-                <img src="/assets/icon/account_circle_icon.svg" alt="user">
-            </a>
+            <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
+            <a class="header-nav1__link" href="/pages/sign-in.html" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
 
-        <!-- Thanh menu điều hướng chính của website -->
-        <nav class="header-nav2">
+        <button class="header-menu" type="button"
+                    aria-label="Mở menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
 
-            <!-- Liên kết đến trang chủ -->
+        <nav class="header-nav2">
             <a class="header-nav2__link" href="/index.html">Trang chủ</a>
 
-            <!-- Menu sản phẩm có danh sách danh mục con -->
             <div class="header-nav2__dropdown">
 
-                <!-- Nút liên kết đến trang sản phẩm và biểu tượng mũi tên -->
-                <a class="header-nav2__link header-nav2__dropdown-toggle" href="/pages/products.html">
-                    Sản phẩm
-                    <span class="header-nav2__arrow" aria-hidden="true"></span>
+                <a class="header-nav2__link header-nav2__dropdown-toggle" href="/pages/products.html">Sản phẩm
+                     <span class="header-nav2__arrow" aria-hidden="true"></span>
                 </a>
 
-                <!-- Danh sách danh mục sản phẩm xổ xuống -->
+               
                 <div class="header-nav2__dropdown-menu">
 
-                    <!-- Các liên kết đến từng danh mục sản phẩm -->
                     <a href="/pages/products.html?category=banh">Bánh</a>
                     <a href="/pages/products.html?category=keo">Kẹo</a>
                     <a href="/pages/products.html?category=mut">Mứt</a>
@@ -76,13 +60,10 @@
                     <a href="/pages/products.html?category=trai-cay-say">Trái cây sấy</a>
                 </div>
             </div>
-
-            <!-- Liên kết đến trang liên hệ -->
-            <a class="header-nav2__link" href="/pages/about.html">Liên hệ</a>
-
-            <!-- Liên kết đến trang giới thiệu cửa hàng -->
-            <a class="header-nav2__link" href="/pages/about.html">Về chúng tôi</a>
+            <a class="header-nav2__link" href="/pages/about.html#about">Liên hệ</a>
+            <a class="header-nav2__link" href="/pages/about.html#contact">Về chúng tôi</a>
         </nav>
+        
     </header>
 
 
