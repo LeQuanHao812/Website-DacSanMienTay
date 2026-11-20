@@ -148,3 +148,174 @@ passwordRe.addEventListener('blur', checkPasswordLength, false);
 checkPassword.addEventListener('blur', checkConfirmPassword, false);
 
 agree.addEventListener('change', checkAgree, false);
+
+
+
+
+
+// ========================================
+// 1. LẤY CÁC PHẦN TỬ FORM
+// ========================================
+
+const loginFormElement = document.getElementById('loginForm');
+const registerFormElement = document.getElementById('registerForm');
+
+// ========================================
+// 2. CÁC HÀM LÀM VIỆC VỚI LOCAL STORAGE
+// ========================================
+
+// Lấy danh sách tài khoản đã đăng ký
+function getUsers() {
+    try {
+        return JSON.parse(localStorage.getItem('users')) || [];
+    } catch {
+        return [];
+    }
+}
+
+// Lưu danh sách tài khoản vào LocalStorage
+function saveUsers(users) {
+    localStorage.setItem('users', JSON.stringify(users));
+}
+
+// ========================================
+// 3. XỬ LÝ ĐĂNG KÝ
+// ========================================
+
+registerFormElement.addEventListener('submit', function(e) {
+
+    // Ngăn form tải lại trang
+    e.preventDefault();
+
+    // Kiểm tra thông tin đăng ký
+    if (
+        name.value.trim() === '' ||
+        emailRe.value.trim() === '' ||
+        phone.value.trim() === '' ||
+        passwordRe.value === '' ||
+        checkPassword.value === ''
+    ) {
+        alert('Vui lòng nhập đầy đủ thông tin!');
+        return;
+    }
+
+    // Kiểm tra email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!emailRegex.test(emailRe.value.trim())) {
+        alert('Email không hợp lệ!');
+        return;
+    }
+
+    // Kiểm tra số điện thoại
+    if (!validatePhone(phone)) {
+        alert('Số điện thoại không hợp lệ!');
+        return;
+    }
+
+    // Kiểm tra độ dài mật khẩu
+    if (passwordRe.value.length < 8) {
+        alert('Mật khẩu phải có ít nhất 8 ký tự!');
+        return;
+    }
+
+    // Kiểm tra mật khẩu xác nhận
+    if (passwordRe.value !== checkPassword.value) {
+        alert('Mật khẩu xác nhận không khớp!');
+        return;
+    }
+
+    // Kiểm tra đồng ý điều khoản
+    if (!agree.checked) {
+        alert('Bạn phải đồng ý với điều khoản!');
+        return;
+    }
+
+    // Lấy danh sách tài khoản
+    const users = getUsers();
+
+    // Kiểm tra email đã tồn tại chưa
+    const existedUser = users.find(function(user) {
+        return user.email === emailRe.value.trim();
+    });
+
+    if (existedUser) {
+        alert('Email này đã được đăng ký!');
+        return;
+    }
+
+    // Tạo đối tượng tài khoản mới
+    const newUser = {
+        name: name.value.trim(),
+        email: emailRe.value.trim(),
+        phone: phone.value.trim(),
+        password: passwordRe.value
+    };
+
+    // Thêm tài khoản mới vào danh sách
+    users.push(newUser);
+
+    // Lưu danh sách tài khoản
+    saveUsers(users);
+
+    alert('Đăng ký tài khoản thành công!');
+
+    // Chuyển sang form đăng nhập
+    email.value = newUser.email;
+
+    registerFormElement.reset();
+    showLoginForm.click();
+
+}, false);
+
+
+// ========================================
+// 4. XỬ LÝ ĐĂNG NHẬP
+// ========================================
+
+loginFormElement.addEventListener('submit', function(e) {
+
+    // Ngăn form tải lại trang
+    e.preventDefault();
+
+    // Lấy thông tin người dùng nhập
+    const inputEmail = email.value.trim();
+    const inputPassword = password.value;
+
+    // Kiểm tra dữ liệu đầu vào
+    if (inputEmail === '' || inputPassword === '') {
+        alert('Vui lòng nhập email và mật khẩu!');
+        return;
+    }
+
+    // Lấy danh sách tài khoản
+    const users = getUsers();
+
+    // Tìm tài khoản có email và mật khẩu trùng khớp
+    const currentUser = users.find(function(user) {
+        return user.email === inputEmail &&
+               user.password === inputPassword;
+    });
+
+    // Kiểm tra kết quả
+    if (currentUser) {
+
+        alert('Đăng nhập thành công! Xin chào ' + currentUser.name);
+
+        // Chuyển về trang chủ
+        window.location.href = '../index.html';
+
+    } else {
+
+        // Hiển thị lỗi đăng nhập
+        const passwordRow = password.parentElement.parentElement;
+
+        passwordRow.classList.remove('success');
+        passwordRow.classList.add('failure');
+
+        passwordRow.lastElementChild.textContent =
+            '❌ Tài khoản hoặc mật khẩu không đúng!';
+
+    }
+
+}, false);
