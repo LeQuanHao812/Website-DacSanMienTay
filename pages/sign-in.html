@@ -69,10 +69,10 @@
                 Đăng nhập để tiếp tục khám phá đặc sản miền Tây.
             </p>
 
-            <form class=form__content">
+            <form class="form__content" id="loginForm">
                 <div class="formRow">
                     <label for="email"> Nhập email:
-                        <input class="form__input" id="email" type="text" placeholder="Email của bạn..." required>
+                        <input class="form__input" id="email" type="email" placeholder="Email của bạn..." required>
                     </label>
                     <small class="notification"></small>
                 </div>
@@ -105,7 +105,7 @@
                 Tham gia cùng Vị Phù Sa để khám phá hương vị miền Tây.
             </p>
 
-            <form class="form__content">
+            <form class="form__content" id="registerForm">
                 <div class="formRow">
                     <label for="name">
                         <input class="form__input" id="name" type="text" placeholder="Họ và tên*" required>
@@ -136,20 +136,23 @@
 
                 <div class="formRow">
                     <label for="checkpassword">
-                        <input class="form__input" id="checkpassword" type="password" placeholder="Xác nhận mật khẩu*" equired>
+                        <input class="form__input" id="checkpassword" type="password" placeholder="Xác nhận mật khẩu*" required>
                     </label>
                     <small class="notification"></small>
                 </div>
 
-                <label class="form__terms">
-                    <input type="checkbox" required>
-                    <span>
-                        Tôi đồng ý với
-                        <a href="#">Điều khoản dịch vụ</a>
-                        và
-                        <a href="#">Chính sách bảo mật</a>.
-                    </span>
-                </label>
+                <div class="formRow">
+                    <label class="form__terms">
+                        <input type="checkbox" id="agree" required>
+                        <span>
+                            Tôi đồng ý với
+                            <a href="#">Điều khoản dịch vụ</a>
+                            và
+                            <a href="#">Chính sách bảo mật</a>.
+                        </span>
+                    </label>
+                    <small class="notification"></small>
+                </div>
 
                 <button class="form__submit" type="submit">
                     Đăng ký

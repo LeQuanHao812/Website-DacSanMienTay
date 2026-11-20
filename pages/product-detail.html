@@ -7,42 +7,68 @@
     <title>Bánh Pía Sóc Trăng</title>
     <link rel="stylesheet" href="/css/product-detail.css">
 </head>
+
 <body>
 
+    <!-- =========================================
+         1. HEADER - PHẦN ĐẦU TRANG WEB
+    ========================================== -->
     <header class="header">
+
+        <!-- Thông tin giới thiệu và liên hệ cửa hàng -->
         <div class="header-content">
             <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
-        
+
+        <!-- Logo và tên thương hiệu -->
         <div class="header-info">
             <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
             <h4 class="header-info__title">VỊ PHÙ SA</h4>
         </div>
-        
+
+        <!-- Thanh tìm kiếm sản phẩm -->
         <div class="header-search">
             <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
+
+            <!-- Nút thực hiện tìm kiếm -->
             <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
         </div>
 
+        <!-- Thanh điều hướng chứa giỏ hàng và tài khoản -->
         <nav class="header-nav1">
-            <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
-            <a class="header-nav1__link" href="" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
+
+            <!-- Liên kết đến trang giỏ hàng -->
+            <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng">
+                <img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart">
+            </a>
+
+            <!-- Liên kết đến trang tài khoản -->
+            <a class="header-nav1__link" href="" aria-label="Tài khoản">
+                <img src="/assets/icon/account_circle_icon.svg" alt="user">
+            </a>
         </nav>
 
+        <!-- Thanh menu điều hướng chính của website -->
         <nav class="header-nav2">
+
+            <!-- Liên kết đến trang chủ -->
             <a class="header-nav2__link" href="/index.html">Trang chủ</a>
 
+            <!-- Menu sản phẩm có danh sách danh mục con -->
             <div class="header-nav2__dropdown">
 
-                <a class="header-nav2__link header-nav2__dropdown-toggle" href="/pages/products.html">Sản phẩm
-                     <span class="header-nav2__arrow" aria-hidden="true"></span>
+                <!-- Nút liên kết đến trang sản phẩm và biểu tượng mũi tên -->
+                <a class="header-nav2__link header-nav2__dropdown-toggle" href="/pages/products.html">
+                    Sản phẩm
+                    <span class="header-nav2__arrow" aria-hidden="true"></span>
                 </a>
 
-               
+                <!-- Danh sách danh mục sản phẩm xổ xuống -->
                 <div class="header-nav2__dropdown-menu">
 
+                    <!-- Các liên kết đến từng danh mục sản phẩm -->
                     <a href="/pages/products.html?category=banh">Bánh</a>
                     <a href="/pages/products.html?category=keo">Kẹo</a>
                     <a href="/pages/products.html?category=mut">Mứt</a>
@@ -50,15 +76,29 @@
                     <a href="/pages/products.html?category=trai-cay-say">Trái cây sấy</a>
                 </div>
             </div>
+
+            <!-- Liên kết đến trang liên hệ -->
             <a class="header-nav2__link" href="/pages/about.html">Liên hệ</a>
+
+            <!-- Liên kết đến trang giới thiệu cửa hàng -->
             <a class="header-nav2__link" href="/pages/about.html">Về chúng tôi</a>
         </nav>
     </header>
 
+
+    <!-- =========================================
+         2. MAIN - NỘI DUNG CHÍNH
+    ========================================== -->
     <main class="main">
 
-        <!-- Hình ảnh sản phẩm -->
+        <!-- =====================================
+             2.1. SECTION 1 - HÌNH ẢNH SẢN PHẨM
+        ====================================== -->
+
+        <!-- Khu vực hiển thị hình ảnh chính của sản phẩm -->
         <section class="section1 box">
+
+            <!-- Hình ảnh bánh Pía, sử dụng ID để JavaScript có thể truy cập -->
             <img
                 id="main-image"
                 class="main-image"
@@ -68,9 +108,14 @@
 
         </section>
 
-        <!-- Thông tin sản phẩm -->
+
+        <!-- =====================================
+             2.2. SECTION 2 - THÔNG TIN SẢN PHẨM
+        ====================================== -->
+
         <section class="section2 box">
 
+            <!-- Breadcrumb: Hiển thị đường dẫn vị trí hiện tại -->
             <div class="breadcrumb">
                 <a href="#">Trang chủ</a>
                 <span>/</span>
@@ -79,82 +124,124 @@
                 <span>Bánh Pía</span>
             </div>
 
+            <!-- Tên sản phẩm -->
             <h1>Bánh Pía Sóc Trăng</h1>
 
+            <!-- Đường kẻ phân cách nội dung -->
             <div class="line"></div>
 
+            <!-- Giá bán sản phẩm -->
             <div class="price">75.000đ</div>
 
+            <!-- Tiêu đề thông tin nhanh -->
             <h3 class="quick-title">THÔNG TIN NHANH</h3>
 
+            <!-- Khu vực chứa các thông tin cơ bản của sản phẩm -->
             <div class="details">
+
+                <!-- Mã nhận diện sản phẩm -->
                 <div class="detail-row">
                     <strong>Mã sản phẩm:</strong>
                     <span>DT001</span>
                 </div>
 
-                
+                <!-- Trạng thái còn hàng hoặc hết hàng -->
                 <div class="detail-row">
                     <strong>Trạng thái:</strong>
                     <span class="available">Còn hàng</span>
                 </div>
             </div>
 
+            <!-- Khu vực chọn số lượng và thêm sản phẩm vào giỏ hàng -->
             <div class="purchase">
+
+                <!-- Bộ điều chỉnh số lượng sản phẩm -->
                 <div class="quantity">
-                    <button onclick="changeQuantity(-1)">-</button>
-                    <input id="quantity" type="number"
-                           value="1" min="1">
-                    <button onclick="changeQuantity(1)">+</button>
+
+                    <!-- Nút giảm số lượng -->
+                    <button id="decrease-quantity" type="button">-</button>
+
+                    <!-- Ô nhập số lượng, mặc định là 1 và tối thiểu là 1 -->
+                    <input id="quantity" type="number" value="1" min="1">
+
+                    <!-- Nút tăng số lượng -->
+                    <button id="increase-quantity" type="button">+</button>
                 </div>
 
-                <button class="add-cart" onclick="addToCart()">
+                <!-- Nút thêm sản phẩm vào giỏ hàng -->
+                <button class="add-cart" id="add-cart" type="button">
                     THÊM VÀO GIỎ HÀNG
                 </button>
             </div>
 
-
         </section>
 
 
-       <!-- Thong tin san pham  -->
-<section class="section3 box">
-    <h2>CHI TIẾT SẢN PHẨM</h2>
-    <div class="detail-item">
-        <strong>Xuất xứ</strong>
-        <span>Sóc Trăng</span>
-    </div>
+        <!-- =====================================
+             2.3. SECTION 3 - CHI TIẾT SẢN PHẨM
+        ====================================== -->
 
-    <div class="detail-item">
-        <strong>Quy Cách</strong>
-        <span>Hộp 4 bánh</span>
-    </div>
+        <!-- Hiển thị thông tin chi tiết về sản phẩm -->
+        <section class="section3 box">
 
-    <div class="detail-item">
-        <strong>Thành Phần</strong>
-        <span>Bột mì, đậu xanh, sầu riêng, trứng muối</span>
-    </div>
+            <!-- Tiêu đề phần chi tiết sản phẩm -->
+            <h2>CHI TIẾT SẢN PHẨM</h2>
 
-    <div class="detail-item">
-        <strong>Bảo quản</strong>
-        <span>Nơi khô ráo, thoáng mát</span>
-    </div>
+            <!-- Thông tin nguồn gốc sản phẩm -->
+            <div class="detail-item">
+                <strong>Xuất xứ</strong>
+                <span>Sóc Trăng</span>
+            </div>
 
-    <div class="detail-item">
-        <strong>Hạn sử dụng</strong>
-        <span>....</span>
-    </div>
-</section>
+            <!-- Thông tin quy cách đóng gói -->
+            <div class="detail-item">
+                <strong>Quy Cách</strong>
+                <span>Hộp 4 bánh</span>
+            </div>
+
+            <!-- Thông tin thành phần nguyên liệu -->
+            <div class="detail-item">
+                <strong>Thành Phần</strong>
+                <span>Bột mì, đậu xanh, sầu riêng, trứng muối</span>
+            </div>
+
+            <!-- Hướng dẫn bảo quản sản phẩm -->
+            <div class="detail-item">
+                <strong>Bảo quản</strong>
+                <span>Nơi khô ráo, thoáng mát</span>
+            </div>
+
+            <!-- Thông tin hạn sử dụng -->
+            <div class="detail-item">
+                <strong>Hạn sử dụng</strong>
+                <span>....</span>
+            </div>
+        </section>
 
 
-        <!-- Danh mục sản phẩm -->
+        <!-- =====================================
+             2.4. ASIDE - DANH MỤC SẢN PHẨM
+        ====================================== -->
+
+        <!-- Thanh bên hiển thị các danh mục sản phẩm -->
         <aside class="aside box">
+
+            <!-- Tiêu đề danh mục -->
             <h2>DANH MỤC SẢN PHẨM</h2>
+
+            <!-- Đường kẻ trang trí bên dưới tiêu đề -->
             <div class="sidebar-line"></div>
 
+            <!-- Danh sách các danh mục sản phẩm -->
             <ul class="category-list">
+
+                <!-- Liên kết đến trang bánh Pía -->
                 <li><a href="banhpia.html">Bánh Pía</a></li>
+
+                <!-- Liên kết đến trang kẹo Dừa -->
                 <li><a href="keodua.html">Kẹo Dừa</a></li>
+
+                <!-- Các danh mục sản phẩm khác -->
                 <li><a href="#">Nem Lai Vung</a></li>
                 <li><a href="#">Khô Cá</a></li>
                 <li><a href="#">Các loại mắm</a></li>
@@ -162,20 +249,37 @@
             </ul>
         </aside>
 
+
+        <!-- =====================================
+             2.5. SECTION 4 - SẢN PHẨM NỔI BẬT
+        ====================================== -->
+
+        <!-- Khu vực giới thiệu những sản phẩm nổi bật -->
         <section class="section4 box">
+
+            <!-- Tiêu đề sản phẩm nổi bật -->
             <h2 class="recent-title">SẢN PHẨM NỔI BẬT</h2>
+
+            <!-- Sản phẩm nổi bật thứ nhất: Kẹo dừa -->
             <div class="recent-product">
-                <img src="images/keodua.jpg"
-                     alt="Kẹo dừa Bến Tre">
+
+                <!-- Hình ảnh kẹo dừa Bến Tre -->
+                <img src="images/keodua.jpg" alt="Kẹo dừa Bến Tre">
+
+                <!-- Tên và giá sản phẩm -->
                 <div>
                     <a href="keodua.html">Kẹo Dừa Bến Tre</a>
                     <p>50.000đ</p>
                 </div>
             </div>
 
+            <!-- Sản phẩm nổi bật thứ hai: Nem Lai Vung -->
             <div class="recent-product">
-                <img src="images/nem-lai-vung.jpg"
-                     alt="Nem Lai Vung">
+
+                <!-- Hình ảnh nem Lai Vung -->
+                <img src="images/nem-lai-vung.jpg" alt="Nem Lai Vung">
+
+                <!-- Tên và giá sản phẩm -->
                 <div>
                     <a href="#">Nem Lai Vung</a>
                     <p>60.000đ</p>
@@ -185,12 +289,26 @@
 
     </main>
 
+
+    <!-- =========================================
+         3. FOOTER - CHÂN TRANG
+    ========================================== -->
+
+    <!-- Khu vực cuối trang, chứa nội dung giới thiệu -->
     <footer class="footer box">
+
+        <!-- Đoạn văn bản giới thiệu ở cuối website -->
         <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dicta et quia ducimus nihil eum fugit consequuntur magnam omnis exercitationem necessitatibus possimus, eaque temporibus aliquam adipisci consectetur, tempore at optio saepe.</p>
     </footer>
 
-    
-</body>
 
-<script src="/js/product-detail.js"></script>
+    <!-- =========================================
+         4. JAVASCRIPT
+    ========================================== -->
+
+    <!-- Liên kết file JavaScript để xử lý các chức năng:
+         tăng giảm số lượng và thêm sản phẩm vào giỏ hàng -->
+    <script src="/js/product-detail.js"></script>
+
+</body>
 </html>
