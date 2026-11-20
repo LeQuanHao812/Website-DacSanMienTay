@@ -1,33 +1,59 @@
+/* =====================================================
+   GIAO DIỆN TRANG SẢN PHẨM - VỊ PHÙ SA
+   -----------------------------------------------------
+   Mục lục:
+     0. Biến màu + thiết lập chung
+     1. Header (giao diện điện thoại)
+     2. Kiểu chung: nút, link menu, đường kẻ
+     3. Bố cục main + khối danh mục (section1)
+     4. Khối sản phẩm (section2): thanh công cụ, nhóm, thông báo rỗng
+     5. Ô sản phẩm (product-card)
+     6. Footer
+     7. Màn hình từ 768px trở lên (máy tính bảng, máy tính)
+   Cách làm: viết cho điện thoại trước (mobile-first),
+   sau đó dùng @media ở cuối file để chỉnh cho màn hình lớn.
+   ===================================================== */
+
+
+/* =====================================================
+   0. BIẾN MÀU + THIẾT LẬP CHUNG
+   ===================================================== */
+
+/* Biến màu: đổi ở đây thì cả trang đổi theo. Dùng: var(--ten-bien) */
 :root {
-    --nen: #eef2e7;         
-    --chu: #050605;         
-    --chu-nhat: #070000;    
-    --la-dua: #319f50;
-    --la-dua-dam: #187235;
-    --nghe: #c1b207;     
-    --phu-sa: #645741;    
-    --vien: #037303;
+    --nen: #eef2e7;        /* nền cả trang */
+    --chu: #050605;        /* màu chữ chính */
+    --chu-nhat: #070000;   /* chữ phụ (xuất xứ, quy cách) */
+    --la-dua: #319f50;     /* xanh lá dừa */
+    --la-dua-dam: #187235; /* xanh lá đậm: tiêu đề */
+    --nghe: #c1b207;       /* vàng nghệ: điểm nhấn, viền dưới */
+    --phu-sa: #645741;     /* nâu phù sa: ô thiếu ảnh */
+    --vien: #037303;       /* màu viền khung */
     --the: #eceef3;
     --danh-muc: #dcead0;   /* nền khối danh mục */
     --khung-sp: #ffffff;   /* nền khối sản phẩm */
 }
 
+/* width/height tính cả padding + border -> dễ canh kích thước */
 *, *::before, *::after {
     box-sizing: border-box;
 }
- 
+
+/* Không cho điện thoại tự phóng to chữ khi xoay ngang */
 html {
     -webkit-text-size-adjust: 100%;
 }
- 
+
+/* Chỉ bật hiệu ứng chuyển động khi người dùng KHÔNG tắt animation trong máy */
 @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; }   /* cuộn mượt khi bấm link # */
 
     nav a, button, .section1 > div {
         transition: background-color .2s, border-color .2s, color .2s;
     }
 }
- 
+
+/* Nền, màu chữ, font cho cả trang */
 body {
     margin: 0;
     background: var(--nen);
@@ -37,29 +63,41 @@ body {
     line-height: 1.6;
 }
  
+/* Bỏ khoảng cách mặc định của tiêu đề */
 h1, h2, h3, h4 {
     margin: 0;
     line-height: 1.25;
 }
- 
+
+/* Ô nhập và nút dùng cùng font với trang (mặc định trình duyệt dùng font khác) */
 input, button {
     font: inherit;
 }
- 
+
+/* Viền nổi bật khi di chuyển bằng phím Tab (hỗ trợ người không dùng chuột) */
 :focus-visible {
     outline: 3px solid var(--nghe);
     outline-offset: 2px;
 }
- 
+
 main :focus-visible {
     outline-color: var(--la-dua);
 }
 
+/* Khi cuộn tới phần tử có id, chừa khoảng 1rem phía trên */
 [id] {
     scroll-margin-top: 1rem;
 }
 
-/* HEADER-MOBILE */
+
+/* =====================================================
+   1. HEADER (giao diện điện thoại)
+   Chia lưới 2 cột x 4 hàng bằng grid-template-areas:
+     content content   <- dòng giới thiệu
+     info    nav1      <- logo | giỏ hàng, tài khoản
+     search  search    <- ô tìm kiếm
+     nav2    nav2      <- menu chính
+   ===================================================== */
 
 .header {
     grid-area: header;
@@ -77,12 +115,14 @@ main :focus-visible {
     border-bottom: 3px solid #395144;
 }
 
+/* Điện thoại nhỏ (<= 576px): chỉ giữ dòng giới thiệu đầu tiên, ẩn dòng 2, 3 */
 @media screen and (max-width: 576px) {
     .header-content > :nth-child(n+2) {
         display: none;
     }
 }
 
+/* --- Dòng giới thiệu trên cùng (nền xanh đậm) --- */
 .header-content {
     grid-area: content;
 
@@ -107,6 +147,7 @@ main :focus-visible {
     line-height: 1.5;
 }
 
+/* --- Logo + tên thương hiệu --- */
 .header-info {
     grid-area: info;
 
@@ -139,6 +180,7 @@ main :focus-visible {
     letter-spacing: 1px;
 }
 
+/* --- Ô tìm kiếm (khung bo tròn chứa input + nút) --- */
 .header-search {
     grid-area: search;
 
@@ -173,11 +215,13 @@ main :focus-visible {
     color: #40513B;
 }
 
+/* Rê chuột vào ô tìm kiếm: viền đậm + đổ bóng */
 .header-search:hover {
     border-color: #52734D;
     box-shadow: 0 3px 10px #40513B;
 }
 
+/* Đang gõ trong ô (input bên trong được focus): viền sáng + nhích lên 1px */
 .header-search:focus-within {
     border-color: #52734D;
     box-shadow: 0 0 0 3px rgb(145 199 136 / 25%);
@@ -189,6 +233,7 @@ main :focus-visible {
     transition: color 0.3s ease;
 }
 
+/* Nút kính lúp tròn */
 .header-search__button {
     flex-shrink: 0;
 
@@ -213,6 +258,7 @@ main :focus-visible {
         box-shadow 0.3s ease;
 }
 
+/* Rê chuột: phóng to + xoay nhẹ; bấm (active): thu nhỏ lại */
 .header-search__button:hover {
     background-color: #40513B;
     transform: scale(1.1) rotate(8deg);
@@ -224,6 +270,7 @@ main :focus-visible {
     box-shadow: none;
 }
 
+/* --- Biểu tượng giỏ hàng + tài khoản (nút tròn 40px) --- */
 .header-nav1 {
     grid-area: nav1;
 
@@ -269,7 +316,7 @@ main :focus-visible {
 }
 
 
-
+/* --- Menu chính: Trang chủ, Sản phẩm, Liên hệ, Về chúng tôi --- */
 .header-nav2 {
     grid-area: nav2;
 
@@ -304,6 +351,7 @@ main :focus-visible {
         transform 0.25s ease;
 }
 
+/* Gạch chân dưới link: mặc định co lại (scaleX 0), rê chuột thì kéo dài ra */
 .header-nav2__link::after {
     content: "";
     position: absolute;
@@ -325,9 +373,9 @@ main :focus-visible {
     transform: scaleX(1);
 }
 
-
+/* --- Menu thả xuống "Sản phẩm" --- */
 .header-nav2__dropdown {
-    position: relative;
+    position: relative;     /* làm mốc cho menu con position: absolute */
 
     display: flex;
     align-items: center;
@@ -344,6 +392,7 @@ main :focus-visible {
     font-weight: 800;
 }
 
+/* Mũi tên nhỏ: vẽ bằng 2 cạnh viền rồi xoay 45 độ */
 .header-nav2__arrow {
     display: inline-block;
 
@@ -358,6 +407,7 @@ main :focus-visible {
     transition: transform 0.25s ease;
 }
 
+/* Khung menu con: mặc định trong suốt + ẩn, nằm ngay dưới chữ "Sản phẩm" */
 .header-nav2__dropdown-menu {
     position: absolute;
     top: 100%;
@@ -411,6 +461,7 @@ main :focus-visible {
     padding-left: 20px;
 }
 
+/* Rê chuột hoặc Tab vào "Sản phẩm" -> hiện menu con, mũi tên lật lên */
 .header-nav2__dropdown:hover .header-nav2__dropdown-menu,
 .header-nav2__dropdown:focus-within .header-nav2__dropdown-menu {
     opacity: 1;
@@ -424,9 +475,11 @@ main :focus-visible {
 }
 
 
-/* HEADER-MOBILE */
+/* =====================================================
+   2. KIỂU CHUNG: NÚT, LINK MENU, ĐƯỜNG KẺ
+   ===================================================== */
 
-
+/* Nút mặc định: bo tròn, nền vàng nghệ (VD: nút "Xem tất cả sản phẩm") */
 button {
     padding: .55rem 1.2rem;
     border: 0;
@@ -454,6 +507,8 @@ nav ul {
     list-style: none;
 }
 
+/* Link trong mọi thẻ <nav>: chữ trắng, viền bo tròn.
+   (Khối danh mục .ds cũng là <nav> nên phải ghi đè lại ở mục 3) */
 nav a {
     display: inline-block;
     padding: .3rem 1rem;
@@ -469,6 +524,7 @@ nav a:hover {
     color: var(--chu);
 }
 
+/* Đường kẻ vàng giữa header và nội dung */
 hr {
     height: 4px;
     margin: 0;
@@ -476,6 +532,11 @@ hr {
     background: var(--nghe);
 }
 
+/* =====================================================
+   3. BỐ CỤC MAIN + KHỐI DANH MỤC
+   ===================================================== */
+
+/* Điện thoại: các khối xếp dọc (tiêu đề -> danh mục -> sản phẩm -> footer) */
 .main {
     display: flex;
     flex-direction: column;
@@ -483,12 +544,14 @@ hr {
     padding: 1.5rem 1.25rem 2rem;
 }
 
+/* Tiêu đề "Shop" */
 .h2 {
     font-size: 1.75rem;
     font-weight: 700;
     color: var(--la-dua-dam);
 }
 
+/* Khung chung: viền xanh, viền dưới vàng (khối sản phẩm dùng class này) */
 .box {
     border: 1px solid var(--vien);
     border-bottom: 4px solid var(--nghe);
@@ -496,6 +559,7 @@ hr {
     background: var(--the);
 }
 
+/* --- Khối danh mục (<details class="section1">) --- */
 .section1 {
     border: 1px solid var(--vien);
     border-bottom: 4px solid var(--nghe);
@@ -518,6 +582,7 @@ hr {
     list-style: none;
 }
 
+/* Ẩn tam giác mặc định của <summary> trên Safari (dùng mũi tên tự vẽ bên dưới) */
 .section1 summary::-webkit-details-marker {
     display: none;
 }
@@ -532,7 +597,8 @@ hr {
     transform: rotate(-90deg);
 }
 
-/* Danh sách các mục bên trong (giữ cách xếp cũ của bạn) */
+/* Danh sách các mục bên trong.
+   Điện thoại: xếp ngang, tự xuống dòng; máy tính: xếp dọc (xem mục 7) */
 .ds {
     display: flex;
     flex-wrap: wrap;
@@ -566,15 +632,24 @@ hr {
     color: var(--la-dua-dam);
 }
 
-/* Phần tử bị products.js ẩn đi */
+/* Phần tử có thuộc tính hidden (products.js ẩn đi) thì luôn ẩn.
+   Cần !important vì .product-card { display: flex } sẽ đè lên hidden mặc định */
 [hidden] {
     display: none !important;
 }
 
+/* Chữ của từng mục danh mục */
 .section1 h3 {
     font-size: 1rem;
     font-weight: 600;
 }
+
+
+/* =====================================================
+   4. KHỐI SẢN PHẨM (<section class="section2">)
+   Xếp dọc: thanh công cụ -> nhóm 1 -> nhóm 2 -> ...
+   Dùng gap thay margin để nhóm bị ẩn không để lại khoảng trống
+   ===================================================== */
 
 .section2 {
     display: flex;
@@ -586,6 +661,8 @@ hr {
     background: var(--khung-sp);
 }
 
+/* (Kiểu cũ cho <article> nằm trực tiếp trong section2.
+   Hiện các ô đã nằm trong .product-group nên 2 quy tắc này không còn tác dụng) */
 .section2 > article {
     display: flex;
     flex-direction: column;
@@ -603,6 +680,7 @@ hr {
     background: var(--phu-sa);
 }
 
+/* Ảnh trong khối sản phẩm: tỉ lệ 4:3, cắt vừa khung không bị méo */
 .section2 img {
     display: block;
     width: 100%;
@@ -615,13 +693,14 @@ hr {
     font-weight: 600;
 }
 
+/* Đoạn chữ nhỏ (xuất xứ, quy cách...) */
 .section2 p {
     margin: 0;
     font-size: .9rem;
     color: var(--chu-nhat);
 }
 
-/* Thanh công cụ: số lượng + sắp xếp */
+/* --- Thanh công cụ: số lượng (trái) + sắp xếp (phải) --- */
 .product-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -630,6 +709,7 @@ hr {
     gap: .5rem 1rem;
 }
 
+/* Dòng "30 sản phẩm" (viết .section2 phía trước để thắng quy tắc .section2 p) */
 .section2 .product-toolbar__count {
     color: var(--la-dua-dam);
     font-weight: 600;
@@ -642,6 +722,7 @@ hr {
     font-size: .9rem;
 }
 
+/* Hộp chọn cách sắp xếp */
 .product-toolbar__sort select {
     padding: .35rem .6rem;
     border: 1px solid #91C788;
@@ -652,13 +733,16 @@ hr {
     cursor: pointer;
 }
 
-/* Mỗi nhóm sản phẩm là một lưới */
+/* --- Mỗi nhóm sản phẩm là một lưới ---
+   Điện thoại: 2 cột; máy tính: 3 cột (xem mục 7).
+   minmax(0, 1fr) = các cột chia đều, không bị chữ dài đẩy rộng ra */
 .product-group {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
 }
 
+/* Tiêu đề nhóm (VD: "Mứt"), gạch chân vàng */
 .product-group__title {
     grid-column: 1 / -1;    /* tiêu đề chiếm hết chiều ngang */
     padding-bottom: .4rem;
@@ -668,7 +752,7 @@ hr {
     font-weight: 700;
 }
 
-/* Thông báo không tìm thấy */
+/* --- Thông báo "Không tìm thấy sản phẩm phù hợp" --- */
 .product-empty {
     padding: 2rem 1rem;
     text-align: center;
@@ -679,8 +763,14 @@ hr {
     font-size: 1rem;
 }
 
-/* SẢN PHẨM */
+/* =====================================================
+   5. Ô SẢN PHẨM (product-card)
+   Khung thẻ: ảnh trên, thông tin giữa, nút "Thêm vào giỏ" dưới cùng.
+   LƯU Ý: không đổi tên các class .product-card__... vì cart.js
+   và products.js đang dùng chúng để đọc dữ liệu.
+   ===================================================== */
 
+/* Khung thẻ: xếp dọc (flex column) để đẩy nút xuống đáy */
 .product-card{
     display: flex;
     flex-direction: column;
@@ -698,11 +788,13 @@ hr {
 
 }
 
+/* Rê chuột vào thẻ: nhấc lên 5px + đổ bóng */
 .product-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 6px 18px rgb(64 81 59 / 15%);
 }
 
+/* Link bao quanh ảnh + thông tin (bấm vào -> trang chi tiết), bỏ gạch chân */
 .product-card__link{
     display: block;
 
@@ -711,9 +803,9 @@ hr {
 }
 
 
-
+/* --- Khung ảnh 4:3. Hai ảnh chồng lên nhau, rê chuột thì đổi ảnh --- */
 .product-card__banner{
-    position: relative;
+    position: relative;     /* làm mốc cho 2 ảnh position: absolute */
 
     width: 100%;
     aspect-ratio: 4/3;
@@ -721,6 +813,7 @@ hr {
     background-color: #EDF1D6;
 }
 
+/* Cả 2 ảnh phủ kín khung (inset: 0 = top/right/bottom/left đều 0) */
 .product-card__banner__img {
     position: absolute;
     inset: 0;
@@ -730,12 +823,12 @@ hr {
     transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-
+/* Ảnh 2 mặc định trong suốt (ẩn) */
 .product-card__banner__img2 {
     opacity: 0;
 }
 
-
+/* Rê chuột vào thẻ: ảnh 1 mờ đi, ảnh 2 hiện ra và phóng to nhẹ */
 .product-card:hover .product-card__banner__img1 {
     opacity: 0;
 }
@@ -745,11 +838,12 @@ hr {
     transform: scale(1.05);
 }
 
-
+/* --- Phần thông tin: tên, xuất xứ, quy cách, giá --- */
 .product-card__content{
     padding: 12px;
 }
 
+/* Tên sản phẩm */
 .product-card__name{
     margin: 0 0 10px;
 
@@ -759,6 +853,7 @@ hr {
     line-height: 1.4;
 }
 
+/* Giá: màu cam đất, chữ to đậm */
 .product-card__price {
     margin: 0;
     color: #C46A3A;
@@ -766,11 +861,14 @@ hr {
     font-weight: 700;
 }
 
+/* --- Vùng nút. margin-top: auto đẩy nút xuống đáy thẻ,
+   nhờ vậy nút các ô trong cùng hàng luôn thẳng hàng --- */
 .product-card__actions {
     margin-top: auto;
     padding: 0 12px 12px;
 }
 
+/* Nút "Thêm vào giỏ": rộng hết thẻ, nền xanh */
 .product-card__button {
     width: 100%;
     padding: 10px;
@@ -792,7 +890,7 @@ hr {
         transform 0.25s ease;
 }
 
-
+/* Rê chuột vào nút: đậm màu + nhích lên 2px */
 .product-card__button:hover {
     background-color: #40513B;
     border-color: #40513B;
@@ -800,10 +898,11 @@ hr {
 }
 
 
-/* SẢN PHẨM */
+/* =====================================================
+   6. FOOTER (giao diện điện thoại: 1 cột)
+   ===================================================== */
 
-
-/* FOOTER_MOBILE */
+/* padding-bottom lớn để nội dung không bị cụm nút liên hệ cố định che mất */
 .footer {
     display: grid;
     grid-template-columns: 1fr;
@@ -851,7 +950,7 @@ hr {
 
 
 
-/* CỤM LIÊN HỆ CỐ ĐỊNH */
+/* CỤM LIÊN HỆ CỐ ĐỊNH: position: fixed -> luôn dính góc dưới phải khi cuộn */
 .footer-div4 {
     position: fixed;
     right: 0px;
@@ -910,6 +1009,8 @@ hr {
     outline: 2px solid #FEFFDE;
     outline-offset: 3px;
 }
+
+/* Dòng bản quyền cuối trang */
 .footer-div5 {
     width: 100%;
     padding-top: 15px;
@@ -928,7 +1029,16 @@ hr {
 }
 
 
+/* =====================================================
+   7. MÀN HÌNH TỪ 768px TRỞ LÊN (máy tính bảng, máy tính)
+   Chỉ ghi những gì KHÁC so với giao diện điện thoại ở trên.
+   ===================================================== */
 @media screen and (min-width: 768px) {
+
+    /* Header: 3 cột x 3 hàng
+         content content content
+         info    search  nav1      <- logo | tìm kiếm | giỏ hàng
+         nav2    nav2    nav2                                    */
         .header {
         grid-area: header;
         display: grid;
@@ -947,6 +1057,9 @@ hr {
         row-gap: 10px;
     }
 
+    /* LƯU Ý: các class .header__content, .header__info, .header__search,
+       .header__input, .header_nav1, .header__nav2 bên dưới KHÔNG có trong HTML
+       (HTML dùng .header-content, .header-info...) nên hiện không có tác dụng. */
     .header__content {
         grid-area: content;
         flex: 100%;
@@ -1001,17 +1114,19 @@ hr {
         align-items: center;
     }
 
-
+    /* Main: xếp ngang - danh mục bên trái, sản phẩm bên phải */
     .main {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 1.5rem;
     }
 
+    /* Tiêu đề "Shop" chiếm nguyên 1 hàng */
     .h2 {
         flex: 0 0 100%;
     }
 
+    /* Danh mục: rộng cố định 220px, dính lại khi cuộn trang (sticky) */
     .section1 {
         flex: 0 0 220px;
         align-self: flex-start;
@@ -1019,20 +1134,24 @@ hr {
         top: 1rem;
     }
 
+    /* Các mục danh mục xếp dọc */
     .ds {
         flex-direction: column;
         flex-wrap: nowrap;
     }
 
+    /* Khối sản phẩm chiếm hết phần còn lại */
     .section2 {
          flex: 1 1 0;
         min-width: 0;
     }
 
+    /* Mỗi nhóm hiện 3 cột */
     .product-group {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    /* Footer: 3 cột nội dung + dòng bản quyền bên dưới */
     .footer {
     grid-area: footer;
     display: grid;
