@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang=" en">
+<html lang="vi">
     <head>
         <meta charset="UTF-8">
         <title>Đặc Sản Miền Tây</title>
@@ -57,39 +57,59 @@
             <details class="section1" open>
     <summary>Danh mục sản phẩm</summary>
 
-    <nav class="ds">
-    <a href="#TatCa" >
+    <nav class="ds" aria-label="Danh mục sản phẩm">
+    <a href="#TatCa" data-group="all">
         <h3>Tất cả</h3>
     </a>
 
-    <a href="#BanhKeo" >
+    <a href="#BanhKeo" data-group="BanhKeo">
         <h3>Bánh kẹo</h3>
     </a>
 
-    <a href="#ChaLapXuongMonMan" >
+    <a href="#ChaLapXuongMonMan" data-group="ChaLapXuongMonMan">
         <h3>Chả & Lạp xưởng, món mặn</h3>
     </a>
 
-    <a href="#Mut">
+    <a href="#Mut" data-group="Mut">
         <h3>Mứt</h3>
     </a>
 
-    <a href="#KhoMam">
+    <a href="#KhoMam" data-group="KhoMam">
         <h3>Khô mắm</h3>
     </a>
 
-    <a href="#TraiCaySay">
+    <a href="#TraiCaySay" data-group="TraiCaySay">
         <h3>Trái cây sấy</h3>
     </a>
 </nav>
-    </div>
 </details>
             
 
             <!-- O San Pham -->
-        <section class="section2 box">
+        <section class="section2 box" id="TatCa">
+            <!-- Thanh công cụ: số lượng + sắp xếp -->
+            <div class="product-toolbar">
+                <p class="product-toolbar__count" id="product-count" aria-live="polite">30 sản phẩm</p>
+                <label class="product-toolbar__sort">
+                    Sắp xếp:
+                    <select id="product-sort">
+                        <option value="default">Mặc định</option>
+                        <option value="price-asc">Giá thấp → cao</option>
+                        <option value="price-desc">Giá cao → thấp</option>
+                        <option value="name-asc">Tên A → Z</option>
+                    </select>
+                </label>
+            </div>
+
+            <!-- Thông báo khi không có sản phẩm phù hợp -->
+            <div class="product-empty" id="product-empty" hidden>
+                <p>Không tìm thấy sản phẩm phù hợp.</p>
+                <button type="button" class="product-empty__reset" id="product-reset">Xem tất cả sản phẩm</button>
+            </div>
+
             <!-- SP001 -->
-            <div id="BanhKeo">
+            <div id="BanhKeo" class="product-group">
+                <h3 class="product-group__title">Bánh kẹo</h3>
                 <article class="product-card" data-category="banh">
                     <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                         <div class="product-card__banner">
@@ -228,7 +248,8 @@
                 </article>
             </div>
 
-            <div id="ChaLapXuongMonMan">
+            <div id="ChaLapXuongMonMan" class="product-group">
+                    <h3 class="product-group__title">Chả & Lạp xưởng, món mặn</h3>
                     <!-- SP007 -->
                     <article class="product-card" data-category="cha-lap-xuong">
                         <a href="/pages/product-detail.html?id=SP007" class="product-card__link">
@@ -369,7 +390,8 @@
                     </article>
             </div>
 
-            <div id="Mut">
+            <div id="Mut" class="product-group">
+                <h3 class="product-group__title">Mứt</h3>
                  <!-- SP013 -->
                 <article class="product-card" data-category="mut">
                     <a href="/pages/product-detail.html?id=SP013" class="product-card__link">
@@ -509,7 +531,8 @@
                 </article>       
             </div>
 
-            <div id="KhoMam">
+            <div id="KhoMam" class="product-group">
+                <h3 class="product-group__title">Khô mắm</h3>
                 <!-- SP019 -->
                 <article class="product-card" data-category="kho-mam">
                     <a href="/pages/product-detail.html?id=SP019" class="product-card__link">
@@ -649,7 +672,8 @@
                 </article>
             </div>
 
-            <div id="TraiCaySay">
+            <div id="TraiCaySay" class="product-group">
+            <h3 class="product-group__title">Trái cây sấy</h3>
             <!-- SP025 -->
             <article class="product-card" data-category="trai-cay-say">
                 <a href="/pages/product-detail.html?id=SP025" class="product-card__link">
