@@ -16,21 +16,29 @@
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
-        
+     
         <div class="header-info">
-            <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
-            <h4 class="header-info__title">VỊ PHÙ SA</h4>
+            <a href="/index.html" class="header-info__link">
+                <img class="header-info__logo" src="/assets/images/logo.jpg" alt="Logo">
+                <h4 class="header-info__title">VỊ PHÙ SA</h4>
+            </a>
         </div>
         
-        <div class="header-search">
-            <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
-            <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
+        <div class="header-maintitle">
+            <h1> VỊ PHÙ SA</h2>
+            <h3>Một chút miền Tây – Ngàn điều thương nhớ.</h3>
         </div>
 
         <nav class="header-nav1">
             <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
             <a class="header-nav1__link" href="/pages/sign-in.html" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
+
+        <button class="header-menu" type="button"
+                    aria-label="Mở menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
 
         <nav class="header-nav2">
             <a class="header-nav2__link" href="/index.html">Trang chủ</a>
@@ -54,13 +62,17 @@
             <a class="header-nav2__link" href="/pages/about.html#about">Liên hệ</a>
             <a class="header-nav2__link" href="/pages/about.html#contact">Về chúng tôi</a>
         </nav>
+        
     </header>
 
     <hr>
 
     <main class="main">
         <section class="main-banner">
-            <img class="main-banner__img" src="/assets/images/banner1.png" alt="">
+            <a href="/pages/products.html">
+                <img class="main-banner__img main-banner__img--first" src="/assets/images/banner1.png" alt="banner2">
+                <img class="main-banner__img main-banner__img--second" src="/assets/images/Banner2.png" alt="banner2">
+            </a>
         </section>
         <nav class="main-nav">
             <ul class="main-nav__ul">
@@ -72,16 +84,16 @@
         <section class="section2">
             <article class="section2-article">
                 
-                <img class="section2-article__img" src="/assets/images/bun_nuoc_leo.jpg" alt="">
+                <img class="section2-article__img" src="/assets/images/bun_nuoc_leo-removebg-preview.png" alt="bnl">
             </article>
             <aside class="section2-aside">
                 <h3 class="section2-aside__h3">Bún nước lèo Sóc Trăng</h3>
                 <p class="section2-aside__p">Bún nước lèo Sóc Trăng là món ăn đặc sản nổi tiếng của miền Tây Nam Bộ, mang đậm nét văn hóa ẩm thực của người Kinh, Khmer và Hoa. Món ăn gây ấn tượng bởi nước lèo được nấu từ mắm cá đặc trưng, kết hợp với sả, ngải bún và các loại gia vị tạo nên hương thơm hấp dẫn. Một tô bún thường có cá, tôm, thịt heo quay cùng rau sống tươi ngon.</p>
-                <a class="section2-aside__a" href="/pages/product-detail.html">Xem chi tiết sản phẩm</a>
+                <a class="section2-aside__a" href="/pages/products.html">Xem sản phẩm</a>
             </aside>
         </section>
 
-         <h2 id="spbanchay" style="text-align: center;">Sản phẩm bán chạy</h2>
+         <h2 id="spbanchay" class="main-title">Sản phẩm bán chạy</h2>
         <section class="section3 section3-div1--fit">
            
             
@@ -93,8 +105,11 @@
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP001</p>
+                        <h3 class="product-card__name">Bánh Pía Sóc Trăng</h3>
+                        <p class="product-card__meta">Xuất xứ: Sóc Trăng</p>
+                        <p class="product-card__meta">Quy cách: 4 cái/ hộp</p>
+                        <h3 class="product-card__price">75.000đ</h3>
                     </div>
 
                  </a>
@@ -103,10 +118,7 @@
                     <button
                         type="button"
                         class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+>
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -117,13 +129,16 @@
             <article class="product-card section3-article2">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP002_1.webp" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP002_2.webp" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP002</p>
+                        <h3 class="product-card__name">Kẹo Dừa Bến Tre</h3>
+                        <p class="product-card__meta">Xuất xứ: Bến Tre</p>
+                        <p class="product-card__meta">Quy cách: 300g/ hộp</p>
+                        <h3 class="product-card__price">45.000đ</h3>
                     </div>
 
                  </a>
@@ -131,11 +146,7 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -146,13 +157,16 @@
             <article class="product-card section3-article3">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP003_1.jpg" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP003_2.jpg" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP003</p>
+                        <h3 class="product-card__name">Kẹo Chuối Miền Tây</h3>
+                        <p class="product-card__meta">Xuất xứ: Bến Tre</p>
+                        <p class="product-card__meta">Quy cách: 250g/ túi</p>
+                        <h3 class="product-card__price">40.000đ</h3>                 
                     </div>
 
                  </a>
@@ -160,11 +174,7 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -175,13 +185,16 @@
             <article class="product-card  section3-article4">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP006_1.jpg" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP006_2.webp" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP006</p>
+                        <h3 class="product-card__name">Bánh Tráng Sữa</h3>
+                        <p class="product-card__meta">Xuất xứ: Bến Tre</p>
+                        <p class="product-card__meta">Quy cách: 10 cái/ hộp</p>
+                        <h3 class="product-card__price">35.000đ</h3>
                     </div>
 
                  </a>
@@ -189,11 +202,7 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -204,19 +213,22 @@
         </section>
 
         <hr>
-        <h2 id="goiyhomnay" style="text-align: center;">Gợi ý hôm nay</h2>
+        <h2 id="goiyhomnay" class="main-title">Gợi ý hôm nay</h2>
 
         <section class="section4 section4--fit">
             <article class="product-card">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP008_1.jpg" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP008_2.jpg" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP008</p>
+                        <h3 class="product-card__name">Chả Cá Thác Lác</h3>
+                        <p class="product-card__meta">Xuất xứ: Cần Thơ</p>
+                        <p class="product-card__meta">Quy cách: 500g/ gói</p>
+                        <h3 class="product-card__price">120.000đ</h3>                   
                     </div>
 
                  </a>
@@ -224,11 +236,7 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -239,13 +247,16 @@
            <article class="product-card">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP012_1.jpg" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP012_2.jpg" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP012</p>
+                        <h3 class="product-card__name">Lạp Xưởng Bò</h3>
+                        <p class="product-card__meta">Xuất xứ: An Giang</p>
+                        <p class="product-card__meta">Quy cách: 500g/ gói</p>
+                        <h3 class="product-card__price">140.000đ</h3>
                     </div>
 
                  </a>
@@ -253,11 +264,7 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -268,13 +275,16 @@
             <article class="product-card">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP017_1.jpg" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP017_2.jpg" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP017</p>
+                        <h3 class="product-card__name">Mứt Me</h3>
+                        <p class="product-card__meta">Xuất xứ: Cần Thơ</p>
+                        <p class="product-card__meta">Quy cách: 200g/ hộp</p>
+                        <h3 class="product-card__price">45.000đ</h3>
                     </div>
 
                  </a>
@@ -282,11 +292,8 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
+                        
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -297,13 +304,16 @@
             <article class="product-card">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP015_1.webp" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP015_2.jpg" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP015</p>
+                        <h3 class="product-card__name">Mứt Khóm</h3>
+                        <p class="product-card__meta">Xuất xứ: Hậu Giang</p>
+                        <p class="product-card__meta">Quy cách: 250g/ hộp</p>
+                        <h3 class="product-card__price">65.000đ</h3>
                     </div>
 
                  </a>
@@ -311,11 +321,8 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
+                        
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -326,13 +333,16 @@
             <article class="product-card">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP021_1.jpg" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP021_2.jpg" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP021</p>
+                        <h3 class="product-card__name">Mắm Cá Linh Châu Đốc</h3>
+                        <p class="product-card__meta">Xuất xứ: An Giang</p>
+                        <p class="product-card__meta">Quy cách: 500g/ hũ</p>
+                        <h3 class="product-card__price">100.000đ</h3>
                     </div>
 
                  </a>
@@ -340,11 +350,8 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
+                        
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -355,13 +362,16 @@
             <article class="product-card">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
-                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh pía Sóc Trăng">
-                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/banh-pia2.jpg" alt="">
+                        <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP014_1.jpg" alt="Bánh pía Sóc Trăng">
+                        <img class="product-card__banner__img product-card__banner__img2" src="/assets/images/SP014_2.jpg" alt="">
                     </div>
 
                     <div class="product-card__content">
-                        <h3 class="product-card__name"> Bánh pía Sóc Trăng</h3>
-                        <p class="product-card__price">50.000đ</p>
+                        <p hidden>SP014</p>
+                        <h3 class="product-card__name">Mứt Chùm Ruột</h3>
+                        <p class="product-card__meta">Xuất xứ: Cà Mau</p>
+                        <p class="product-card__meta">Quy cách: 225g/ hộp</p>
+                        <h3 class="product-card__price">70.000đ</h3>
                     </div>
 
                  </a>
@@ -369,11 +379,7 @@
                 <div class="product-card__actions">
                     <button
                         type="button"
-                        class="product-card__button"
-                        data-id="SP001"
-                        data-name="Bánh pía Sóc Trăng"
-                        data-price="50000"
-                        data-image="/assets/images/banh-pia.jpg">
+                        class="product-card__button">
                         <span aria-hidden="true">+</span>
                         Thêm vào giỏ
                     </button>
@@ -393,10 +399,10 @@
 
 </section>
 
-        <h2 id="cauchuyen">Câu chuyện về cửa hàng</h2>
+        <h2 id="cauchuyen" class="main-title">Câu chuyện về cửa hàng</h2>
         <section class="section6">
             <article class="section6-article">
-                <img class="section6-article__img" src="/assets/images/cauchuyen.png" alt="cauchuyen">
+                <img class="section6-article__img" src="/assets/images/cho-noi-o-mien-tay-9.jpeg" alt="cauchuyen">
             </article>
             <aside class="section6-aside">
                 <h2 class="section6-aside__title ">
@@ -471,17 +477,17 @@
 
 
     <div class="footer-div4">
-        <a href="/pages/about.html" class="footer-div4__link">
+        <a href="/pages/about.html#contact" class="footer-div4__link">
             <img src="/assets/icon/white-phone-icon.png" alt="phone">
             <span>Gọi điện tư vấn</span>
         </a>
 
-        <a href="/pages/about.html" class="footer-div4__link">
+        <a href="/pages/about.html#contact" class="footer-div4__link">
             <img src="/assets/icon/email-icon-removebg-preview.png" alt="email">
             <span>Gửi email</span>
         </a>
 
-        <a href="/pages/about.html" class="footer-div4__link">
+        <a href="/pages/about.html#contact" class="footer-div4__link">
             <img src="/assets/icon/fb_-_Copy-removebg-preview.png" alt="fb">
             <span>Trang Facebook</span>
         </a>
@@ -495,5 +501,7 @@
         </p>
     </div>
 </footer>
+<script src="/js/cart.js"></script>
+<script src="/js/index.js"></script>
 </body>
 </html>

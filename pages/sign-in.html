@@ -15,21 +15,27 @@
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
-        
+     
         <div class="header-info">
             <img class="header-info__logo" src="/assets/images/logo.jpg" alt="logo">
             <h4 class="header-info__title">VỊ PHÙ SA</h4>
         </div>
         
-        <div class="header-search">
-            <input class="header-search__input" type="search" id="search" name="search" placeholder="Tìm kiếm ngay...">
-            <button class="header-search__button" type="submit" aria-label="Tìm kiếm">⌕</button>
+        <div class="header-maintitle">
+            <h1> VỊ PHÙ SA</h2>
+            <h3>Một chút miền Tây – Ngàn điều thương nhớ.</h3>
         </div>
 
         <nav class="header-nav1">
             <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
             <a class="header-nav1__link" href="/pages/sign-in.html" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
+
+        <button class="header-menu" type="button"
+                    aria-label="Mở menu"
+                    aria-expanded="false">
+                    ☰
+                </button>
 
         <nav class="header-nav2">
             <a class="header-nav2__link" href="/index.html">Trang chủ</a>
@@ -53,7 +59,8 @@
             <a class="header-nav2__link" href="/pages/about.html#about">Liên hệ</a>
             <a class="header-nav2__link" href="/pages/about.html#contact">Về chúng tôi</a>
         </nav>
-</header>
+        
+    </header>
 <main class="main">
 
     <img class="main__background"
@@ -69,10 +76,10 @@
                 Đăng nhập để tiếp tục khám phá đặc sản miền Tây.
             </p>
 
-            <form class=form__content">
+            <form class="form__content" id="loginForm">
                 <div class="formRow">
                     <label for="email"> Nhập email:
-                        <input class="form__input" id="email" type="text" placeholder="Email của bạn..." required>
+                        <input class="form__input" id="email" type="email" placeholder="Email của bạn..." required>
                     </label>
                     <small class="notification"></small>
                 </div>
@@ -105,7 +112,7 @@
                 Tham gia cùng Vị Phù Sa để khám phá hương vị miền Tây.
             </p>
 
-            <form class="form__content">
+            <form class="form__content" id="registerForm">
                 <div class="formRow">
                     <label for="name">
                         <input class="form__input" id="name" type="text" placeholder="Họ và tên*" required>
@@ -136,20 +143,23 @@
 
                 <div class="formRow">
                     <label for="checkpassword">
-                        <input class="form__input" id="checkpassword" type="password" placeholder="Xác nhận mật khẩu*" equired>
+                        <input class="form__input" id="checkpassword" type="password" placeholder="Xác nhận mật khẩu*" required>
                     </label>
                     <small class="notification"></small>
                 </div>
 
-                <label class="form__terms">
-                    <input type="checkbox" required>
-                    <span>
-                        Tôi đồng ý với
-                        <a href="#">Điều khoản dịch vụ</a>
-                        và
-                        <a href="#">Chính sách bảo mật</a>.
-                    </span>
-                </label>
+                <div class="formRow">
+                    <label class="form__terms">
+                        <input type="checkbox" id="agree" required>
+                        <span>
+                            Tôi đồng ý với
+                            <a href="#">Điều khoản dịch vụ</a>
+                            và
+                            <a href="#">Chính sách bảo mật</a>.
+                        </span>
+                    </label>
+                    <small class="notification"></small>
+                </div>
 
                 <button class="form__submit" type="submit">
                     Đăng ký
