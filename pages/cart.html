@@ -10,6 +10,9 @@
     <title>Giỏ hàng</title>
 </head>
 <body class="body">
+    <!-- ========================================
+         1. HEADER-PHẦN ĐẦU TRANG WEB
+    ======================================== -->
     <header class="header">
         <div class="header-content">
             <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
@@ -64,20 +67,22 @@
     </header>
 
 
-    <hr>
-
+    <hr> <!-- Đường kẻ ngang ngăn cách header và nội dung -->
+    <!-- ========================================
+         2. MAIN-NỘI DUNG CHÍNH GIỎ HÀNG 
+    ======================================== -->
      <main class="cart">
         <h1 class="cart__title">Giỏ hàng của bạn</h1>
 
-        <!-- Danh sách sản phẩm -->
+        <!-- Danh sách sản phẩm trong giỏ hàng-->
         <section class="cart__items">
             <h2 class="cart__heading">Sản phẩm trong giỏ hàng (0)</h2>
-
+            <!-- Số trong ngoặc (0) là số sản phẩm, JS sẽ cập nhật lại khi thêm/xóa -->
             <div class="cart__table-wrap">
                 <table class="cart__table cart__table--items">
-                    <thead>
+                    <thead> <!-- Hàng tiêu đề của bảng--> 
                         <tr>
-                            <th class="cart__th" scope="col">Tên món</th>
+                            <th class="cart__th" scope="col">Tên món</th> <!-- scope="col" cho biết đây là tiêu đề cột -->
                             <th class="cart__th" scope="col">Đơn giá</th>
                             <th class="cart__th" scope="col">Số lượng</th>
                             <th class="cart__th" scope="col">Thành tiền</th>
@@ -86,7 +91,7 @@
                     </thead>
                     <tbody>
                         
-                        <tr>
+                        <!--Dòng sản phẩm mẫu <tr>
                             <td class="cart__td cart__td--nowrap">Tên món</td>
                             <td class="cart__td cart__td--nowrap cart__td--strong">50.000đ</td>
                             <td class="cart__td cart__td--nowrap">
@@ -100,32 +105,35 @@
                             <td class="cart__td">
                                 <button class="cart__btn cart__btn--outline" type="button" aria-label="Xóa sản phẩm">Xóa</button>
                             </td>
-                        </tr>
+                        </tr>-->
                         
                     </tbody>
                 </table>
             </div>
-
+             <!-- Nút xóa toàn bộ sản phẩm trong giỏ -->
             <button class="cart__btn cart__btn--soft cart__clear" type="button">Xóa tất cả</button>
         </section>
-
+        <!-- Cột bên: tóm tắt đơn hàng -->
         <aside class="cart__summary">
             <h2 class="cart__heading">Tổng đơn hàng</h2>
 
             <table class="cart__table cart__table--summary">
                 <tbody>
+                    <!-- Dòng tổng tiền cả giỏ hàng -->
                     <tr class="cart__row cart__row--total">
                         <td class="cart__td">Tổng tiền</td>
                         <td class="cart__td cart__td--right">0đ</td>
                     </tr>
                 </tbody>
             </table>
-
+             <!-- Nút đặt hàng và liên kết quay lại trang sản phẩm -->
             <button class="cart__btn cart__btn--primary cart__checkout" type="button">Tiến hành đặt hàng</button>
             <a class="cart__link" href="/pages/products.html">&larr; Tiếp tục mua sắm</a>
         </aside>
     </main>
-
+    <!-- ========================================
+         3. FOOTER-PHẦN CUỐI TRANG WEB
+    ======================================== -->
     <footer class="footer">
     <div class="footer-div1">
         <h3>Một vài lưu ý nhỏ</h3>
@@ -172,7 +180,6 @@
             <img src="/assets/icon/fb_-_Copy-removebg-preview.png" alt="fb">
             <span>Trang Facebook</span>
           </a>
-        </div>
     </div>
 
         <div class="footer-div5">
@@ -182,6 +189,7 @@
             </p>
         </div>
     </footer>
+    <!-- Liên kết file JavaScript để xử lý các chức năng trong giỏ hàng -->
     <script src="/js/cart.js"></script>
 </body>
 </html>
