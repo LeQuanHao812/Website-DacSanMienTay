@@ -21,17 +21,20 @@
 
 /* Biến màu: đổi ở đây thì cả trang đổi theo. Dùng: var(--ten-bien) */
 :root {
-    --nen: #eef2e7;        /* nền cả trang */
-    --chu: #050605;        /* màu chữ chính */
-    --chu-nhat: #070000;   /* chữ phụ (xuất xứ, quy cách) */
-    --la-dua: #319f50;     /* xanh lá dừa */
-    --la-dua-dam: #187235; /* xanh lá đậm: tiêu đề */
-    --nghe: #c1b207;       /* vàng nghệ: điểm nhấn, viền dưới */
-    --phu-sa: #645741;     /* nâu phù sa: ô thiếu ảnh */
-    --vien: #037303;       /* màu viền khung */
-    --the: #eceef3;
-    --danh-muc: #dcead0;   /* nền khối danh mục */
-    --khung-sp: #ffffff;   /* nền khối sản phẩm */
+    --nen: #FFFDF7;          /* nền tổng thể: kem trắng */
+    --chu: #31352E;          /* chữ chính: xám đen */
+    --chu-nhat: #66765B;     /* chữ phụ: xanh xám */
+
+    --la-dua: #91C788;       /* xanh lá nhạt: điểm nhấn */
+    --la-dua-dam: #40513B;   /* xanh lá đậm: tiêu đề */
+    --nghe: #91C788;         /* vàng nghệ: đường viền, nhấn */
+
+    --phu-sa: #104b22;       /* nâu phù sa: ô thiếu ảnh */
+    --vien: #B2BEA3;         /* xanh xám: đường viền */
+
+    --the: #F0F3E9;          /* nền thẻ phụ */
+    --danh-muc: #EDF1D6;     /* nền khối danh mục */
+    --khung-sp: #FFFFFF;     /* nền khối sản phẩm */
 }
 
 /* width/height tính cả padding + border -> dễ canh kích thước */
