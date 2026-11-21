@@ -116,6 +116,7 @@ clearBtn.addEventListener('click', function () {
     }
 }, false);
 
+//Đặt hàng
 checkoutBtn.addEventListener('click', function () {
     if (getItemRows().length === 0) {
         alert('Giỏ hàng đang trống, vui lòng chọn sản phẩm trước khi đặt hàng.');
