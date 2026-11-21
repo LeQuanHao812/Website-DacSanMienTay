@@ -792,7 +792,7 @@ body {
     }
 }
 
-/* Trượt từ trái sang (không áp dụng cho 3 thẻ .box dịch vụ) */
+/* Trượt từ trái sang  */
 .intro-section__content,
 .contact-form-wrapper,
 .quality-card:nth-child(odd) {
@@ -801,7 +801,7 @@ body {
     animation-range: entry 10% cover 30%;
 }
 
-/* Trượt từ phải sang (không áp dụng cho 3 thẻ .box dịch vụ) */
+/* Trượt từ phải sang */
 .intro-section__banner-wrapper,
 .contact-card,
 .quality-card:nth-child(even) {
