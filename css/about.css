@@ -77,23 +77,45 @@ body {
     grid-area: info;
 
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
 
     height: 70px;
 }
 
+
+
+.header-info__link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    width: fit-content;
+    height: 100%;
+
+    color: inherit;
+    text-decoration: none;
+}
+
 .header-info__logo {
+    display: block;
+    flex: 0 0 50px;
+
     width: 50px;
-    height: auto;
+    height: 50px;
+    object-fit: cover;
     border-radius: 50%;
 }
 
 .header-info__title {
-    flex: 1;
-    width: 60%;
+    display: block;
+    flex: 0 0 auto;
+
     margin: 0;
+    white-space: nowrap;
 
     font-family: 'Tinos', Georgia, serif;
     font-size: 20px;
@@ -104,7 +126,6 @@ body {
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-
 .header-maintitle{
     display: none;
 }
@@ -341,8 +362,14 @@ body {
     display: flex;
     flex-direction: column;
 }
-/* HEADER-MOBILE */
 
+hr {
+    height: 4px;
+    margin: 0;
+    border: 0;
+    background: #91C788;
+}
+/* HEADER-MOBILE */
 
 .main {
     max-width: 1200px;
@@ -862,6 +889,131 @@ body {
     border-radius: 4px;
 }
 
+/* FOOTER_MOBILE */
+.footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+
+    width: 100%;
+    padding: 30px 20px 15px;
+    padding-bottom: 5px;
+
+    background-color: #395144;
+    color: #FFFDF7;
+}
+
+.footer-div1,
+.footer-div2,
+.footer-div3,
+.footer-div4 {
+    width: 100%;
+}
+
+.footer h3 {
+    margin: 0 0 15px;
+
+    color: #FEFFDE;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.footer li {
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+
+/* CỤM LIÊN HỆ CỐ ĐỊNH */
+.footer-div4 {
+    position: fixed;
+    right: 0px;
+    bottom: 0px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    padding: 3px;
+
+    background-color: #52734D;
+    border: 1px solid black;
+   
+
+    box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
+}
+
+
+.footer-div4__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 8px 10px;
+
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* ICON */
+.footer-div4__link img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* HOVER */
+.footer-div4__link:hover {
+    background-color: #52734D;
+    transform: translateY(-3px);
+}
+
+/* FOCUS */
+.footer-div4__link:focus-visible {
+    outline: 2px solid #FEFFDE;
+    outline-offset: 3px;
+}
+.footer-div5 {
+    width: 100%;
+    padding-top: 15px;
+
+    border-top: 1px solid #91C788;
+
+    text-align: center;
+}
+
+.footer-div5 p {
+    margin: 0;
+
+    color: #EDF1D6;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
 @media (min-width: 768px) {
     .contact-container {
         display: grid;
@@ -1048,6 +1200,8 @@ body {
     align-items: center;
 }
 
+
+
 /* ================================
    TÊN THƯƠNG HIỆU VÀ SLOGAN
 ================================ */
@@ -1149,6 +1303,34 @@ body {
     .contact-card {
         flex: 1;
     }
+
+    .footer {
+    grid-area: footer;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(2,1fr);
+
+    grid-template-areas: 
+        "div1 div2 div3"
+        "div5 div5 div5";
+}
+
+    .footer-div1 {
+        grid-area: div1;
+    }
+
+    .footer-div2 {
+        grid-area: div2;
+    }
+
+    .footer-div3 {
+    grid-area: div3;    
+    }
+
+    .footer-div5{
+        grid-area: div5;
+    }
+
 }
 
 @media (min-width: 992px) {

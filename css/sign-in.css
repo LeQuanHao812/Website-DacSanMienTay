@@ -186,6 +186,12 @@ body {
     color: #C46A3A;
 }
 
+hr {
+    height: 4px;
+    margin: 0;
+    border: 0;
+    background: #91C788;
+}
 
 
 /* RESPONSIVE */

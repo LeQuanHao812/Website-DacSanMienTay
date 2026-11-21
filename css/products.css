@@ -61,7 +61,7 @@ body {
     margin: 0;
     background: var(--nen);
     color: var(--chu);
-    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Roboto', Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
 }
@@ -93,39 +93,29 @@ main :focus-visible {
 }
 
 
-/* =====================================================
-   1. HEADER (giao diện điện thoại)
-   Chia lưới 2 cột x 4 hàng bằng grid-template-areas:
-     content content   <- dòng giới thiệu
-     info    nav1      <- logo | giỏ hàng, tài khoản
-     search  search    <- ô tìm kiếm
-     nav2    nav2      <- menu chính
-   ===================================================== */
+/* HEADER-MOBILE */
 
 .header {
     grid-area: header;
 
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(4, auto);
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, auto);
     grid-template-areas:
-        "content content"
-        "info nav1"
-        "search search"
-        "nav2 nav2";
+        "content content content"
+        "info title nav1"
+        "nav2 nav2 nav2";
 
     background-color: #FFFFFF;
     border-bottom: 3px solid #395144;
 }
 
-/* Điện thoại nhỏ (<= 576px): chỉ giữ dòng giới thiệu đầu tiên, ẩn dòng 2, 3 */
 @media screen and (max-width: 576px) {
     .header-content > :nth-child(n+2) {
         display: none;
     }
 }
 
-/* --- Dòng giới thiệu trên cùng (nền xanh đậm) --- */
 .header-content {
     grid-area: content;
 
@@ -150,28 +140,49 @@ main :focus-visible {
     line-height: 1.5;
 }
 
-/* --- Logo + tên thương hiệu --- */
 .header-info {
     grid-area: info;
 
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
 
     height: 70px;
 }
 
+
+
+.header-info__link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    width: fit-content;
+    height: 100%;
+
+    color: inherit;
+    text-decoration: none;
+}
+
 .header-info__logo {
+    display: block;
+    flex: 0 0 50px;
+
     width: 50px;
-    height: auto;
+    height: 50px;
+    object-fit: cover;
     border-radius: 50%;
 }
 
 .header-info__title {
-    flex: 1;
-    width: 60%;
+    display: block;
+    flex: 0 0 auto;
+
     margin: 0;
+    white-space: nowrap;
 
     font-family: 'Tinos', Georgia, serif;
     font-size: 20px;
@@ -182,98 +193,11 @@ main :focus-visible {
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-
-/* --- Ô tìm kiếm (khung bo tròn chứa input + nút) --- */
-.header-search {
-    grid-area: search;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-    max-width: 100%;
-    height: 40px;
-    padding: 3px;
-    margin-inline: auto;
-
-    border: 1px solid #91C788;
-    border-radius: 25px;
-
-    background-color: #FFFFFF;
-    overflow: hidden;
+.header-maintitle{
+    display: none;
 }
 
-.header-search__input {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    padding: 0 10px;
 
-    border: none;
-    outline: none;
-
-    background: transparent;
-    font: inherit;
-    color: #40513B;
-}
-
-/* Rê chuột vào ô tìm kiếm: viền đậm + đổ bóng */
-.header-search:hover {
-    border-color: #52734D;
-    box-shadow: 0 3px 10px #40513B;
-}
-
-/* Đang gõ trong ô (input bên trong được focus): viền sáng + nhích lên 1px */
-.header-search:focus-within {
-    border-color: #52734D;
-    box-shadow: 0 0 0 3px rgb(145 199 136 / 25%);
-    transform: translateY(-1px);
-}
-
-.header-search__input::placeholder {
-    color: #999999;
-    transition: color 0.3s ease;
-}
-
-/* Nút kính lúp tròn */
-.header-search__button {
-    flex-shrink: 0;
-
-    width: 30px;
-    height: 30px;
-    padding: 0;
-
-    border: none;
-    border-radius: 50%;
-
-    background-color: #52734D;
-    color: #FFFFFF;
-
-    font-size: 22px;
-    line-height: 1;
-    text-align: center;
-    cursor: pointer;
-
-    transition:
-        background-color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-/* Rê chuột: phóng to + xoay nhẹ; bấm (active): thu nhỏ lại */
-.header-search__button:hover {
-    background-color: #40513B;
-    transform: scale(1.1) rotate(8deg);
-    box-shadow: 0 3px 8px rgb(64 81 59 / 25%);
-}
-
-.header-search__button:active {
-    transform: scale(0.9);
-    box-shadow: none;
-}
-
-/* --- Biểu tượng giỏ hàng + tài khoản (nút tròn 40px) --- */
 .header-nav1 {
     grid-area: nav1;
 
@@ -319,7 +243,7 @@ main :focus-visible {
 }
 
 
-/* --- Menu chính: Trang chủ, Sản phẩm, Liên hệ, Về chúng tôi --- */
+
 .header-nav2 {
     grid-area: nav2;
 
@@ -354,7 +278,6 @@ main :focus-visible {
         transform 0.25s ease;
 }
 
-/* Gạch chân dưới link: mặc định co lại (scaleX 0), rê chuột thì kéo dài ra */
 .header-nav2__link::after {
     content: "";
     position: absolute;
@@ -376,9 +299,9 @@ main :focus-visible {
     transform: scaleX(1);
 }
 
-/* --- Menu thả xuống "Sản phẩm" --- */
+
 .header-nav2__dropdown {
-    position: relative;     /* làm mốc cho menu con position: absolute */
+    position: relative;
 
     display: flex;
     align-items: center;
@@ -395,7 +318,6 @@ main :focus-visible {
     font-weight: 800;
 }
 
-/* Mũi tên nhỏ: vẽ bằng 2 cạnh viền rồi xoay 45 độ */
 .header-nav2__arrow {
     display: inline-block;
 
@@ -410,7 +332,6 @@ main :focus-visible {
     transition: transform 0.25s ease;
 }
 
-/* Khung menu con: mặc định trong suốt + ẩn, nằm ngay dưới chữ "Sản phẩm" */
 .header-nav2__dropdown-menu {
     position: absolute;
     top: 100%;
@@ -464,7 +385,6 @@ main :focus-visible {
     padding-left: 20px;
 }
 
-/* Rê chuột hoặc Tab vào "Sản phẩm" -> hiện menu con, mũi tên lật lên */
 .header-nav2__dropdown:hover .header-nav2__dropdown-menu,
 .header-nav2__dropdown:focus-within .header-nav2__dropdown-menu {
     opacity: 1;
@@ -476,6 +396,48 @@ main :focus-visible {
 .header-nav2__dropdown:focus-within .header-nav2__arrow {
     transform: rotate(225deg);
 }
+
+
+/* ================================
+   HAMBURGER MENU - MOBILE
+================================ */
+
+.header-menu {
+    grid-area: nav2;
+    justify-self: end;
+    align-self: center;
+
+    display: block;
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+    font-size: 22px;
+
+    color: #40513B;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+
+}
+
+.header-nav2 {
+    display: none;
+}
+
+/* Khi menu được mở */
+.header-nav2.is-open {
+    display: flex;
+    flex-direction: column;
+}
+
+hr {
+    height: 4px;
+    margin: 0;
+    border: 0;
+    background: #91C788;
+}
+/* HEADER-MOBILE */
 
 
 /* =====================================================
@@ -521,11 +483,6 @@ nav a {
     text-decoration: none;
 }
 
-nav a:hover {
-    background: var(--nghe);
-    border-color: var(--nghe);
-    color: var(--chu);
-}
 
 /* Đường kẻ vàng giữa header và nội dung */
 hr {
@@ -741,7 +698,7 @@ hr {
    minmax(0, 1fr) = các cột chia đều, không bị chữ dài đẩy rộng ra */
 .product-group {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 1rem;
 }
 
@@ -913,7 +870,7 @@ hr {
 
     width: 100%;
     padding: 30px 20px 15px;
-    padding-bottom: 200px;
+    padding-bottom: 20px;
 
     background-color: #395144;
     color: #FFFDF7;
@@ -1031,6 +988,12 @@ hr {
     line-height: 1.7;
 }
 
+/* Tablet: 2 sản phẩm mỗi hàng */
+@media screen and (min-width: 576px) {
+    .product-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 /* =====================================================
    7. MÀN HÌNH TỪ 768px TRỞ LÊN (máy tính bảng, máy tính)
@@ -1038,83 +1001,114 @@ hr {
    ===================================================== */
 @media screen and (min-width: 768px) {
 
-    /* Header: 3 cột x 3 hàng
-         content content content
-         info    search  nav1      <- logo | tìm kiếm | giỏ hàng
-         nav2    nav2    nav2                                    */
-        .header {
-        grid-area: header;
-        display: grid;
+    /*HEADER*/
+.header {
+    grid-area: header;
+    display: grid;
 
-        grid-template-rows: repeat(3,auto);
-        grid-template-columns: 1fr 1.5fr 1fr;
+    grid-template-rows: repeat(3,auto);
+    grid-template-columns: 1fr 1.5fr 1fr;
 
-        grid-template-areas:
-            "content content content"
-            "info search nav1"
-            "nav2 nav2 nav2";
+    grid-template-areas:
+        "content content content"
+        "info maintitle nav1"
+        "nav2 nav2 nav2";
 
-        
-        align-items: center;
-        column-gap: 10px;
-        row-gap: 10px;
+    
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 10px;
+}
+
+.header__content {
+    grid-area: content;
+    flex: 100%;
+    display: flex;
+    justify-content: space-evenly
+}
+.header__content>* {
+    color: white;
+    font-size: 10px;
+    margin: 3px;
+}
+
+
+
+
+.header__info {
+    grid-area: info;
+    
+    display: flex;
+    border: 2px dashed black;
+    align-items: center;
+}
+
+
+
+/* ================================
+   TÊN THƯƠNG HIỆU VÀ SLOGAN
+================================ */
+
+
+
+
+.header-maintitle {
+    grid-area: maintitle;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    text-align: center;
+}
+
+/* Tên thương hiệu */
+.header-maintitle h1 {
+    margin: 0;
+
+    font-family: 'Tinos', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: #40513B;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Slogan */
+.header-maintitle h3 {
+    margin: 0;
+
+    font-family: 'Tinos', Georgia, serif;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+
+    color: #66765B;
+    letter-spacing: 0.5px;
+}
+.header_nav1 {
+    grid-area: nav1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header__nav2 {
+    grid-area: nav2;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.header-menu {
+        display: none;
     }
-
-    /* LƯU Ý: các class .header__content, .header__info, .header__search,
-       .header__input, .header_nav1, .header__nav2 bên dưới KHÔNG có trong HTML
-       (HTML dùng .header-content, .header-info...) nên hiện không có tác dụng. */
-    .header__content {
-        grid-area: content;
-        flex: 100%;
+.header-nav2 {
         display: flex;
-        justify-content: space-evenly
-    }
-    .header__content>* {
-        color: white;
-        font-size: 10px;
-        margin: 3px;
-    }
-
-
-
-
-    .header__info {
-        grid-area: info;
-        
-        display: flex;
-        border: 2px dashed black;
-        align-items: center;
-    }
-
-    .header__search {
-        grid-area: search;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 10px;
-        transform: translateY(15px)}
-
-    .header__input {
-        width: 95%;
-        height: 40px;
-        padding: 20px;
-        border-radius: 10px;
-        outline: auto;
-        box-sizing: border-box;
-    }
-
-    .header_nav1 {
-        grid-area: nav1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .header__nav2 {
-        grid-area: nav2;
-        display: flex;
-        justify-content: space-evenly;
-        align-items: center;
+        flex-direction: row;
     }
 
     /* Main: xếp ngang - danh mục bên trái, sản phẩm bên phải */

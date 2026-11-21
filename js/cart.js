@@ -563,14 +563,23 @@ function setupCartEvents() {
     document.addEventListener('click', function(event) {
 
         // Thêm sản phẩm vào giỏ
-        const addButton = event.target.closest(
-            '.product-card__button'
-        );
+        const addButton = event.target.closest('.product-card__button');
 
-        if (addButton) {
-            addToCart(addButton);
-            return;
-        }
+if (addButton) {
+
+    // Nếu đang ở trang chi tiết sản phẩm
+    if (addButton.id === 'add-cart') {
+        addDetailToCart();
+    }
+
+    // Nếu đang ở trang danh sách sản phẩm
+    else {
+        addToCart(addButton);
+    }
+
+    return;
+}
+        
 
         // Tăng, giảm hoặc xóa sản phẩm
         const actionButton = event.target.closest('[data-action]');
