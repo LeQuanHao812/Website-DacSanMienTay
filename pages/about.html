@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+    <!-- Thiết lập mã hóa ký tự và khung nhìn chuẩn Responsive -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giới Thiệu - Đặc sản miền Tây Nam Bộ</title>
     <link rel="icon" type="image/x-icon" href="">
-    <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- Liên kết file CSS và JS của trang Giới thiệu -->
     <link rel="stylesheet" href="/css/about.css">
-    <script src="/js/about.js"></script>
+    <script src="/js/about.js" defer></script>
 </head>
 <body>
-<header class="header">
+    <header class="header">
         <div class="header-content">
             <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
             <h3>Uy tín - An toàn - Chất lượng</h3>
             <h3>Liên hệ: viphusa@gmail.com</h3>
         </div>
      
+        <!-- Logo và tên thương hiệu góc trái -->
         <div class="header-info">
             <a href="/index.html" class="header-info__link">
                 <img class="header-info__logo" src="/assets/images/logo.jpg" alt="Logo">
@@ -25,25 +29,30 @@
             </a>
         </div>
         
+        <!-- Tên thương hiệu lớn và câu slogan ở giữa -->
         <div class="header-maintitle">
-            <h1>VỊ PHÙ SA</h1>
+            <h1> VỊ PHÙ SA</h2>
             <h3>Một chút miền Tây – Ngàn điều thương nhớ.</h3>
         </div>
 
+        <!-- Khu vực icon Giỏ hàng và Tài khoản -->
         <nav class="header-nav1">
             <a class="header-nav1__link" href="/pages/cart.html" aria-label="Giỏ hàng"><img src="/assets/icon/shopping_cart_checkout_icon.svg" alt="cart"></a>
             <a class="header-nav1__link" href="/pages/sign-in.html" aria-label="Tài khoản"><img src="/assets/icon/account_circle_icon.svg" alt="user"></a>
         </nav>
 
+        <!-- Nút Hamburger mở menu trên giao diện Mobile -->
         <button class="header-menu" type="button"
                     aria-label="Mở menu"
                     aria-expanded="false">
                     ☰
                 </button>
 
+        <!-- Thanh điều hướng chính -->
         <nav class="header-nav2">
             <a class="header-nav2__link" href="/index.html">Trang chủ</a>
 
+            <!-- Menu thả xuống (Dropdown) danh mục sản phẩm -->
             <div class="header-nav2__dropdown">
 
                 <a class="header-nav2__link header-nav2__dropdown-toggle" href="/pages/products.html">Sản phẩm
@@ -68,7 +77,9 @@
 
     <hr>
 
+    <!-- ==================== NỘI DUNG CHÍNH (MAIN) ==================== -->
     <main class="main">
+        <!-- 1. Phần giới thiệu câu chuyện thương hiệu -->
         <section id="about" class="intro-section">
             <article class="intro-section__content">
                 <h1 class="intro-section__title">Chào mừng đến với đặc sản miền Tây Nam Bộ</h1>
@@ -79,6 +90,8 @@
                 <img class="intro-section__banner-img" src="/assets/images/ca.png" alt="cá">
             </div>
         </section>
+
+        <!-- 2. Phần chính sách và dịch vụ nổi bật (3 cột) -->
         <section class="mission-section">
             <article class="box">
                 <i class="fa fa-truck fa-flip-horizontal box__icon"></i>
@@ -96,8 +109,11 @@
                 <p class="box__desc">Chúng tôi có đội ngũ hỗ trợ khách hàng chuyên nghiệp, luôn sẵn sàng giải đáp mọi thắc mắc và giúp đỡ khách hàng trong quá trình mua sắm.</p>
             </article>
         </section>
+
+        <!-- 3. Phần cam kết chất lượng và quy trình sản xuất -->
         <section class="quality-section">
             <div class="quality-container">
+                <!-- Cột nội dung giới thiệu và nút kêu gọi hành động -->
                 <div class="quality-content">
                     <h2 class="quality-content__title">Cam Kết & Quy Trình</h2>
                     <p class="quality-content__desc">Để mang trọn vẹn hương vị mộc mạc của sông nước miền Tây đến từng bữa ăn, chúng tôi không ngừng tìm kiếm và kiểm duyệt khắt khe từ những làng nghề truyền thống lâu đời.</p>
@@ -116,6 +132,8 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Lưới 4 thẻ tiêu chuẩn chất lượng -->
                 <div class="quality-grid">
                     <article class="quality-card">
                         <i class="fa-solid fa-leaf quality-card__icon"></i>
@@ -144,8 +162,10 @@
             </div>
         </section>
         
+        <!-- 4. Phần liên hệ và gửi tin nhắn -->
         <section id="contact" class="contact-section">
             <div class="contact-container">
+                <!-- Cột trái: Form gửi tin nhắn -->
                 <div class="contact-form-wrapper">
                     <h2 class="contact-form-wrapper__title">Gửi Tin Nhắn Cho Chúng Tôi</h2>
                     <p class="contact-form-wrapper__desc">Hãy để lại thông tin hoặc thắc mắc của bạn về đặc sản miền Tây, chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
@@ -167,6 +187,7 @@
                     </form>
                 </div>
 
+                <!-- Cột phải: Thẻ thông tin liên hệ trực tiếp -->
                 <div class="contact-card">
                     <div class="contact-card__item">
                         <i class="fa-solid fa-location-dot contact-card__icon"></i>
@@ -208,62 +229,8 @@
         
     </main>
 
-<footer class="footer">
-    <div class="footer-div1">
-        <h3>Một vài lưu ý nhỏ</h3>
-        <ul>
-            <li>Kiểm tra kỹ thông tin</li>
-            <li>Bảo quản đúng cách</li>
-            <li>Lưu ý hạn sử dụng</li>
-            <li>Liên hệ ngay nếu gặp vấn đề</li>
-        </ul>
-    </div>
-
-    <div class="footer-div2">
-        <h3>Điều khoản và chính sách</h3>
-        <ul>
-            <li>Chính sách giao hàng</li>
-            <li>Chính sách thanh toán</li>
-            <li>Chính sách đổi trả</li>
-            <li>Điều khoản sử dụng</li>
-        </ul>
-    </div>
-
-    <div class="footer-div3">
-        <h3>Liên hệ đặt hàng</h3>
-        <ul>
-            <li>Thương hiệu: Vị Phù Sa</li>
-            <li>Email: viphusa@gmail.com</li>
-            <li>SĐT: 0333844222</li>
-        </ul>
-    </div>
-
-
-    <div class="footer-div4">
-        <a href="/pages/about.html#contact" class="footer-div4__link">
-            <img src="/assets/icon/white-phone-icon.png" alt="phone">
-            <span>Gọi điện tư vấn</span>
-        </a>
-
-        <a href="/pages/about.html#contact" class="footer-div4__link">
-            <img src="/assets/icon/email-icon-removebg-preview.png" alt="email">
-            <span>Gửi email</span>
-        </a>
-
-        <a href="/pages/about.html#contact" class="footer-div4__link">
-            <img src="/assets/icon/fb_-_Copy-removebg-preview.png" alt="fb">
-            <span>Trang Facebook</span>
-        </a>
-    </div>
-</div>
-
-    <div class="footer-div5">
-        <p>
-            Copyright &copy; 2026 - Vị Phù Sa -
-            Mang hạnh phúc đến từng bữa ăn của gia đình bạn!!
-        </p>
-    </div>
-</footer>
-<script src="/js/index.js"></script>
+    <footer>
+        
+    </footer>
 </body>
 </html>
