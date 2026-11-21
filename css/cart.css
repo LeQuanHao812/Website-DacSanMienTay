@@ -1,27 +1,27 @@
 
 /* HEADER-MOBILE */
-
+/*Khung header: dùng Grid chia 3 cột x 3 hàng*/
 .header {
     grid-area: header;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(3, 1fr); /* 3 cột bằng nhau*/
+    grid-template-rows: repeat(3, auto); /* 3 hàng chiều cao theo nội dung*/
     grid-template-areas:
-        "content content content"
-        "info title nav1"
-        "nav2 nav2 nav2";
+        "content content content" /* hàng 1 thông tin trải hết 3 cột*/
+        "info title nav1" /*hàng 2 logo | tiêu đề |biểu tượng*/
+        "nav2 nav2 nav2"; /* menu chính trải hết 3 cột*/
 
     background-color: #FFFFFF;
-    border-bottom: 3px solid #395144;
+    border-bottom: 3px solid #395144; /* đường viền xanh dưới header*/
 }
-
+/* Điện thoại nhỏ (<= 576px): chỉ giữ dòng giới thiệu đầu tiên, từ phần tử con thứ 2 ẩn đi*/
 @media screen and (max-width: 576px) {
     .header-content > :nth-child(n+2) {
         display: none;
     }
 }
-
+/* --- Dòng giới thiệu trên cùng (nền xanh đậm)*/
 .header-content {
     grid-area: content;
 
@@ -45,18 +45,18 @@
     font-weight: 400;
     line-height: 1.5;
 }
-
+/* Logo và tên thương hiệu*/
 .header-info {
     grid-area: info;
 
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
+    align-items: center; /*căn giữa theo chiều dọc*/
+    justify-content: flex-start; /*dồn về bên trái*/
+    gap: 10px; /*khoảng cách giữa logo và chữ*/
 
     height: 70px;
 }
-
+/* Ảnh logo hình tròn*/
 .header-info__logo {
     width: 50px;
     height: auto;
@@ -68,7 +68,7 @@
     width: 60%;
     margin: 0;
 
-    font-family: 'Tinos', Georgia, serif;
+    font-family: 'Tinos', Georgia, serif; 
     font-size: 20px;
     font-weight: 600;
     line-height: 1;
@@ -77,17 +77,17 @@
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-
+/*Tiêu đề lớn + slogan, ẩn trên mobile, chỉ hiện ở màn hình rộng*/
 .header-maintitle{
     display: none;
 }
 
-
+/*Biểu tượng giỏ hàng và tài khoản (nút tròn) */
 .header-nav1 {
     grid-area: nav1;
 
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-end; /*Dồn sang bên phải*/
     align-items: center;
     gap: 10px;
 }
@@ -106,13 +106,14 @@
     height: 40px;
 
     border-radius: 50%;
-
+    /*hiệu ứng chuyển mượt*/
     transition:
         background-color 0.2s ease,
         transform 0.2s ease,
         box-shadow 0.2s ease;
 }
 
+/*khi rê chuột vào: đổi nền + đổ bóng + nhích lên 2px*/
 .header-nav1__link:hover {
     background-color: #DDFFBC;
     box-shadow: 0 3px 8px rgb(64 81 59 / 18%);
@@ -128,18 +129,18 @@
 }
 
 
-
+/*Menu điều hướng chính */
 .header-nav2 {
     grid-area: nav2;
 
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: space-evenly; /*chia đều khoảng trống giữa các mục*/
 
     min-height: 50px;
     padding: 5px 12px;
 }
-
+/*Liên kết trong menu*/
 .header-nav2__link {
     position: relative;
 
@@ -184,7 +185,7 @@
     transform: scaleX(1);
 }
 
-
+/*Khối chứa mục có menu thả xuống sản phẩm*/
 .header-nav2__dropdown {
     position: relative;
 
@@ -194,6 +195,7 @@
     min-height: 50px;
 }
 
+/*Nút toggle mở danh mục sản phẩm*/
 .header-nav2__dropdown-toggle {
     display: inline-flex;
     align-items: center;
@@ -203,6 +205,7 @@
     font-weight: 800;
 }
 
+/*Mũi tên nhỏ chỉ xuống bên cạnh chữ sản phẩm (hình vuông chỉ giữ hai cạnh viền rồi xoay 45 độ)*/
 .header-nav2__arrow {
     display: inline-block;
 
@@ -217,6 +220,7 @@
     transition: transform 0.25s ease;
 }
 
+/*Khung menu con mặc định ẩn*/
 .header-nav2__dropdown-menu {
     position: absolute;
     top: 100%;
@@ -234,6 +238,7 @@
 
     box-shadow: 0 5px 15px rgb(64 81 59 / 15%);
 
+    /*Trạng thái ẩn: trong suốt, không bấm được, dịch xuống 10px*/
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
@@ -270,6 +275,7 @@
     padding-left: 20px;
 }
 
+/*Khi rê chuột và Tab hoặc Sản phẩm, hiện menu con, mũi tên quay lên trên*/
 .header-nav2__dropdown:hover .header-nav2__dropdown-menu,
 .header-nav2__dropdown:focus-within .header-nav2__dropdown-menu {
     opacity: 1;
@@ -286,9 +292,10 @@
    HAMBURGER MENU - MOBILE
 ================================ */
 
+/* Nút ☰ bật/tắt menu trên mobile */
 .header-menu {
-    grid-area: nav2;
-    justify-self: end;
+    grid-area: nav2; /*nằm chung vùng menu chính*/
+    justify-self: end; /*canh phải trong ô grid*/
     align-self: center;
 
     display: block;
@@ -317,35 +324,37 @@
 /* HEADER-MOBILE */
 
 
-
+/*Khung chính trang giỏ hàng, trên mobile xếp 1 cột*/
 .cart {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    max-width: 1200px;
-    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr);/*1 cột, minmax(0,..) cho phép co nhỏ, không tràn bảng*/
+    gap: 24px; /*khoảng cách giữa các khối con*/
+    max-width: 1200px; /*không rộng quá 1200px*/
+    margin: 0 auto; 
     padding: 24px 16px;
     background-color: #FFFDF7;
     color: #40513B;
     font-family: 'Roboto', Arial, sans-serif;
 }
 
+/*Tiêu đề giỏ hàng */
 .cart__title {
     margin: 0;
     font-size: 1.5rem;
     text-align: center;
 }
-
+/*Tiêu đề phụ (danh sách sản phẩm và tổng đơn hàng)*/
 .cart__heading {
     margin: 0;
     font-size: 18px;
     text-transform: uppercase;
 }
 
+/*Danh sách sản phẩm + tóm tắt đơn hàng*/
 .cart__items,
 .cart__summary {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; 
     gap: 16px;
     min-width: 0;
     padding: 16px;
@@ -353,23 +362,27 @@
     border-radius: 6px;
 }
 
+/*Màu nền riêng cho khung tổng đơn hàng*/
 .cart__summary {
     background-color: #EDF1D6;
 }
 
+/*Nút xóa tất cả, căn trái*/
 .cart__clear {
     align-self: flex-start;
 }
 
+/*Khung bọc bảng, cho phép cuộn ngang trên màn hình hẹp*/
 .cart__table-wrap {
     overflow-x: auto;
 }
-
+/*Bảng sản phẩm và tổng tiền*/
 .cart__table {
     width: 100%;
     border-collapse: collapse;
 }
 
+/*ô tiêu đề + dữ liệu trong bảng*/
 .cart__th,
 .cart__td {
     padding: 8px 16px;
@@ -378,35 +391,42 @@
     vertical-align: middle;
 }
 
+/*Tiêu đề cột của bảng: viền dưới đậm hơn + chữ hoa, không xuống dòng*/
 .cart__th {
     border-bottom: 2px solid #91C788;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
+/*Không xuống dòng cho các ô ngắn như giá, số lượng*/
 .cart__td--nowrap {
     white-space: nowrap;
 }
 
+/*Chữ đậm cho cột đơn giá, thành tiền*/
 .cart__td--strong {
     font-weight: 700;
 }
 
+/*Canh phải cho tổng tiền*/
 .cart__td--right {
     text-align: right;
 }
 
+/*Bỏ viền dưới và in đậm cho Tổng tiền*/
 .cart__row--total .cart__td {
     border-bottom: none;
     font-weight: 700;
 }
 
+/*Chỉnh số lượng: -, nhập, +*/
 .cart__qty {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
+/*Nhập số lượng*/
 .cart__qty-input {
     width: 3rem;
     padding: 8px;
@@ -418,6 +438,7 @@
     text-align: center;
 }
 
+/*Nút bấm dùng chung(nền xanh đậm)*/
 .cart__btn {
     padding: 8px 16px;
     border: 1px solid #40513B;
@@ -435,11 +456,13 @@
     color: #40513B;
 }
 
+/*nút bị vô hiệu hóa(mờ đi)*/
 .cart__btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
+/*Nút đặt hàng*/
 .cart__btn--primary {
     border-color: #52734D;
     background-color: #52734D;
@@ -449,7 +472,7 @@
     background-color: #40513B;
     color: #FFFDF7;
 }
-
+/*Nút xóa tất cả*/
 .cart__btn--soft {
     border-color: #91C788;
     background-color: #91C788;
@@ -460,6 +483,7 @@
     background-color: #EDF1D6;
 }
 
+/*nút xóa từng dòng, nền trong suốt chỉ có viền*/
 .cart__btn--outline {
     border-color: #40513B;
     background-color: transparent;
@@ -470,19 +494,21 @@
     background-color: #EDF1D6;
 }
 
+/*Nút -, +*/
 .cart__btn--qty {
     padding: 8px;
     border-color: #91C788;
     background-color: #EDF1D6;
     color: #40513B;
 }
-
+/*Nút tiến hành đặt hàng*/
 .cart__checkout {
     width: 100%;
     padding: 16px;
 }
 
 /* 7. Liên kết */
+/*Link "Tiếp tục mua sắm"*/
 .cart__link {
     color: #40513B;
     font-weight: 700;
@@ -499,6 +525,7 @@
     outline-offset: 2px;
 }
 
+/*Ảnh sản phẩm trong giỏ(nếu có dùng)*/
 .cart__image {
     display: block;
     width: 80px;
@@ -510,6 +537,7 @@
 
 
 /* FOOTER_MOBILE */
+/*footer trên mobile: 1 cột */
 .footer {
     display: grid;
     grid-template-columns: 1fr;
@@ -517,7 +545,7 @@
 
     width: 100%;
     padding: 30px 20px 15px;
-    padding-bottom: 100px;
+    padding-bottom: 100px; /* ghi đè padding-bottom ở trên: chừa chỗ cho cụm liên hệ cố định */
 
     background-color: #395144;
     color: #FFFDF7;
@@ -558,11 +586,12 @@
 
 
 /* CỤM LIÊN HỆ CỐ ĐỊNH */
+/* position: fixed = dính ở góc phải dưới màn hình, không cuộn theo trang */
 .footer-div4 {
     position: fixed;
     right: 0px;
     bottom: 0px;
-    z-index: 1000;
+    z-index: 1000; /*luôn nằm trên cùng*/
 
     display: flex;
     align-items: center;
@@ -578,7 +607,7 @@
     box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
 }
 
-
+/*Từng nút trong cụm (gọi điện, email, facebook)*/
 .footer-div4__link {
     display: flex;
     align-items: center;
@@ -616,6 +645,8 @@
     outline: 2px solid #FEFFDE;
     outline-offset: 3px;
 }
+
+/*Dòng bản quyền cuối footer*/
 .footer-div5 {
     width: 100%;
     padding-top: 15px;
@@ -632,7 +663,7 @@
     font-size: 12px;
     line-height: 1.7;
 }
-
+/*Màn hình từ 767px trở lên ( TABLET/MÁY TÍNH)*/
 @media (min-width: 767px) {
 
         /*HEADER*/
@@ -653,7 +684,9 @@
     column-gap: 10px;
     row-gap: 10px;
 }
-
+/* CHÚ Ý: các class dưới đây .header__content, .header__info, .header__search,
+       .header__input, .header_nav1, .header__nav2 KHÔNG có trong HTML
+       (HTML dùng .header-content, .header-info...) nên hiện không có tác dụng. */
 .header__content {
     grid-area: content;
     flex: 100%;
@@ -722,6 +755,9 @@
     color: #66765B;
     letter-spacing: 0.5px;
 }
+
+/* LƯU Ý: các class .header_nav1, .header__nav2 bên dưới KHÔNG có trong HTML
+       (HTML dùng .header-nav1, .header-nav2) nên hiện không có tác dụng. */
 .header_nav1 {
     grid-area: nav1;
     display: flex;
@@ -735,9 +771,12 @@
     justify-content: space-evenly;
     align-items: center;
 }
+
+/* Màn hình rộng: ẩn nút ☰ */
 .header-menu {
         display: none;
     }
+/*Màn hình rộng luôn hiện menu chính, xếp ngang */
 .header-nav2 {
         display: flex;
         flex-direction: row;
@@ -745,7 +784,7 @@
 
 
 
-
+    /*Giỏ hàng chia hai cột, danh sách bên trái rộng gấp đôi bên phải tóm*/
     .cart {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
         align-items: start;
@@ -756,7 +795,7 @@
         grid-column: 1 / -1;
         font-size: 2rem;
     }
-
+    /* Footer: 3 cột trên, dòng bản quyền trải hết 3 cột phía dưới */
     .footer {
     grid-area: footer;
     display: grid;
@@ -784,7 +823,7 @@
         grid-area: div5;
     }
 }
-
+/*Màn hình lớn từ 1200px trở lên*/
 @media (min-width: 1200px) {
     .cart__items,
     .cart__summary {
