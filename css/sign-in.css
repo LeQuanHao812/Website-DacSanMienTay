@@ -12,18 +12,19 @@ body {
 }
 
 /* MAIN */
+
 .main {
     min-height: 100vh;
     width: 100%;
-    position: relative;
-    display: flex;
+    position: relative; /* Phần tử chứa */
+    display: flex;  /*Hiển thị form giữa màn hình */
     justify-content: center;
     align-items: center;
     padding: 30px 16px;
     overflow: hidden;
 }
 
-/* FORM WRAPPER */
+/* Background */
 .main__background {
     position: absolute;
     inset: 0;
@@ -33,6 +34,7 @@ body {
     z-index: 0;
 }
 
+/* Nội dung form */
 .main-wrapper {
     position: relative;
     z-index: 1;
@@ -51,38 +53,45 @@ body {
     gap: 18px;
 }
 
+/* Form hidden */
 .form[hidden] {
     display: none;
 }
 
+/* Tiêu đề form */
 .form__title {
     color: #40513B;
     font-size: 28px;
     text-align: center;
 }
 
+/* Mô tả form */
 .form__desc {
     color: #66765B;
     text-align: center;
     font-size: 14px;
 }
 
+/* Nội dung form */
 .form__content {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
+/* Hàng form */
 .formRow {
     width: 100%;
 }
 
+/* Nhãn form */
 .formRow > label {
     display: block;
     font-weight: 600;
     margin-bottom: 8px;
 }
 
+/* Ô nhập liệu */
 .form__input {
     width: 100%;
     padding: 13px 15px;
@@ -93,6 +102,7 @@ body {
     font-family: inherit;
 }
 
+/* Ô nhập liệu khi được focus */
 .form__input:focus {
     outline: none;
     border-color: #52734D;
@@ -100,22 +110,12 @@ body {
 }
 
 
-.form__options label,
+/*  */
 .form__terms {
     display: flex;
     align-items: flex-start;
-    gap: 7px;
-}
-
-.form__options a,
-.form__terms a {
-    color: #52734D;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.form__terms {
-    font-size: 13px;
+    gap: 10px;
+    font-size: 14px;
 }
 
 /* BUTTON */

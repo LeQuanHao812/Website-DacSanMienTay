@@ -1,7 +1,7 @@
-const form = document.getElementById('form');
-const email = document.getElementById('email');
-const password = document.getElementById('password');
+const email = document.getElementById('email'); //Lấy phần tử input email
+const password = document.getElementById('password'); //Lấy phần tử input password
 
+// Hàm hiển thị thông báo lỗi
 function errorMsg(elmt , msg){
     const formRow = elmt.parentElement.parentElement;
 
@@ -15,6 +15,7 @@ function errorMsg(elmt , msg){
     formRow.lastElementChild.textContent = msg;
 }
 
+// Hàm hiển thị thông báo thành công
 function successMsg(elmt, msg){
     const formRow = elmt.parentElement.parentElement;
 
@@ -28,6 +29,7 @@ function successMsg(elmt, msg){
     formRow.lastElementChild.textContent = msg;
 }
 
+// Hàm kiểm tra input có rỗng hay không
 function checkEmpty(elmt)
 {
     if(elmt.value === ''){
@@ -38,11 +40,13 @@ function checkEmpty(elmt)
 }
 
 
+// Hàm kiểm tra email hợp lệ
 function validateEmail(el) {
     const regexEmail = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
     return regexEmail.test(String(el.value).toLowerCase());    
 }
 
+// Hàm kiểm tra email hợp lệ và hiển thị thông báo
 function checkEmail(e)
 {
     const emailEl = e.target;
@@ -89,11 +93,13 @@ const passwordRe = document.getElementById('passwordRe');
 const checkPassword = document.getElementById('checkpassword');
 const agree = document.getElementById('agree');
 
+// Hàm kiểm tra số điện thoại hợp lệ
 function validatePhone(el) {
     const regexPhone = /^0\d{9}$/;
     return regexPhone.test(el.value);
 }
 
+// Hàm kiểm tra số điện thoại hợp lệ và hiển thị thông báo
 function checkPhone(e) {
     const phoneEl = e.target;
     const cross = String.fromCodePoint(0x274C);
@@ -105,6 +111,7 @@ function checkPhone(e) {
     }
 }
 
+// Hàm kiểm tra độ dài mật khẩu và hiển thị thông báo
 function checkPasswordLength(e) {
     const passwordEl = e.target;
 
@@ -115,6 +122,7 @@ function checkPasswordLength(e) {
     }
 }
 
+// Hàm kiểm tra mật khẩu xác nhận và hiển thị thông báo
 function checkConfirmPassword(e) {
     const confirmEl = e.target;
     if (confirmEl.value !== passwordRe.value) {
@@ -124,6 +132,7 @@ function checkConfirmPassword(e) {
     }
 }
 
+// Hàm kiểm tra đồng ý điều khoản và hiển thị thông báo
 function checkAgree(e) {
     const agreeEl = e.target;
 
@@ -166,11 +175,12 @@ const registerFormElement = document.getElementById('registerForm');
 
 // Lấy danh sách tài khoản đã đăng ký
 function getUsers() {
-    try {
-        return JSON.parse(localStorage.getItem('users')) || [];
-    } catch {
+    const data = localStorage.getItem('users');
+    if (data === null) {
         return [];
     }
+    const users = JSON.parse(data);
+    return users;
 }
 
 // Lưu danh sách tài khoản vào LocalStorage

@@ -12,7 +12,8 @@
     <link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
-<header class="header">
+
+    <header class="header">
         <div class="header-content">
             <h3>Vị phù sa - Chuyên bán đặc sản miền Tây!</h3>
             <h3>Uy tín - An toàn - Chất lượng</h3>
@@ -69,122 +70,134 @@
 
     <hr>
 
-<main class="main">
+    <main class="main">
 
-    <img class="main__background"
-         src="/assets/images/cho-noi-nhin-tu-tren-cao.jpg"
-         alt="Phong cảnh miền Tây">
+        <!-- Ảnh nền -->
+        <img class="main__background"
+            src="/assets/images/cho-noi-nhin-tu-tren-cao.jpg"
+            alt="Phong cảnh miền Tây">
 
-    <div class="main-wrapper">
+        <!-- Nội dung -->
+        <div class="main-wrapper">
 
-        <!-- FORM ĐĂNG NHẬP -->
-        <section class="form form-login" id="login-form">
-            <h2 class="form__title">Chào mừng trở lại!</h2>
-            <p class="form__desc">
-                Đăng nhập để tiếp tục khám phá đặc sản miền Tây.
-            </p>
+            <!-- Form đăng nhập -->
+            <section class="form form-login" id="login-form">
 
-            <form class="form__content" id="loginForm">
-                <div class="formRow">
-                    <label for="email"> Nhập email:
-                        <input class="form__input" id="email" type="email" placeholder="Email của bạn..." required>
-                    </label>
-                    <small class="notification"></small>
-                </div>
+                <!-- Tiêu đề và môn tả -->
+                <h2 class="form__title">Chào mừng trở lại!</h2>
+                <p class="form__desc"> Đăng nhập để tiếp tục khám phá đặc sản miền Tây.</p>
 
-                <div class="formRow">
-                    <label for="password"> Nhập mật khẩu:
-                        <input class="form__input" type="password" id="password" placeholder="Mật khẩu của bạn..." required>
-                    </label>
-                    <small class="notification"></small>
-                </div>
+                <!-- Form -->
+                <form class="form__content" id="loginForm">
 
-                <button class="form__submit" type="submit">
-                    Đăng nhập
-                </button>
-            </form>
+                    <!-- Nhập email   -->
+                    <div class="formRow">
+                        <label for="email"> Nhập email:
+                            <input class="form__input" id="email" type="email" placeholder="Email của bạn..." required>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
 
-            <p class="form__switch">
-                Chưa có tài khoản?
-                <button type="button" class="form__switch-btn"
-                        id="show-register">
-                    Đăng ký ngay
-                </button>
-            </p>
-        </section>
+                    <!-- Nhập mật khẩu -->
+                    <div class="formRow">
+                        <label for="password"> Nhập mật khẩu:
+                            <input class="form__input" type="password" id="password" placeholder="Mật khẩu của bạn..." required>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
 
-        
-        <section class="form form--register" id="register-form" hidden>
-            <h2 class="form__title">Tạo tài khoản</h2>
-            <p class="form__desc">
-                Tham gia cùng Vị Phù Sa để khám phá hương vị miền Tây.
-            </p>
+                    <!-- Nút đăng nhập -->
+                    <button class="form__submit" type="submit">
+                        Đăng nhập
+                    </button>
+                </form>
 
-            <form class="form__content" id="registerForm">
-                <div class="formRow">
-                    <label for="name">
-                        <input class="form__input" id="name" type="text" placeholder="Họ và tên*" required>
-                    </label>
-                    <small class="notification"></small>
-                </div>
+                <!-- Chuyển qua đăng ký -->
+                <p class="form__switch">
+                    Chưa có tài khoản?
+                    <button type="button" class="form__switch-btn"id="show-register">Đăng ký ngay</button>
+                </p>
+            </section>
 
-                <div class="formRow">
-                    <label for="emailRe">
-                        <input class="form__input" id="emailRe" type="email" placeholder="Email*" required>
-                    </label>
-                    <small class="notification"></small>
-                </div>
+            <!-- Form đăng ký -->
+            <section class="form form--register" id="register-form" hidden>
+                <!-- Tiêu đề và mô tả -->
+                <h2 class="form__title">Tạo tài khoản</h2>
+                <p class="form__desc">
+                    Tham gia cùng Vị Phù Sa để khám phá hương vị miền Tây.
+                </p>
 
-                <div class="formRow">
-                   <label for="phone">
-                     <input class="form__input" id="phone" type="tel" placeholder="Số điện thoại*" required>
-                   </label>
-                   <small class="notification"></small>
-                </div>
+                <!-- Form đăng ký -->
+                <form class="form__content" id="registerForm">
 
-                <div class="formRow">
-                    <label for="password">
-                        <input class="form__input" id="passwordRe" type="password" placeholder="Mật khẩu*" required>
-                    </label>
-                    <small class="notification"></small>
-                </div>
+                    <!-- Nhập họ và tên -->
+                    <div class="formRow">
+                        <label for="name">
+                            <input class="form__input" id="name" type="text" placeholder="Họ và tên*" required>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
 
-                <div class="formRow">
-                    <label for="checkpassword">
-                        <input class="form__input" id="checkpassword" type="password" placeholder="Xác nhận mật khẩu*" required>
-                    </label>
-                    <small class="notification"></small>
-                </div>
+                    <!-- Nhập email -->
+                    <div class="formRow">
+                        <label for="emailRe">
+                            <input class="form__input" id="emailRe" type="email" placeholder="Email*" required>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
 
-                <div class="formRow">
-                    <label class="form__terms">
-                        <input type="checkbox" id="agree" required>
-                        <span>
-                            Tôi đồng ý với
-                            <a href="#">Điều khoản dịch vụ</a>
-                            và
-                            <a href="#">Chính sách bảo mật</a>.
-                        </span>
-                    </label>
-                    <small class="notification"></small>
-                </div>
+                    <!-- Nhập số điện thoại -->
+                    <div class="formRow">
+                        <label for="phone">
+                            <input class="form__input" id="phone" type="tel" placeholder="Số điện thoại*" required>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
 
-                <button class="form__submit" type="submit">
-                    Đăng ký
-                </button>
-            </form>
+                    <!-- Nhập mật khẩu -->
+                    <div class="formRow">
+                        <label for="password">
+                            <input class="form__input" id="passwordRe" type="password" placeholder="Mật khẩu*" required>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
 
-            <p class="form__switch">
-                Đã có tài khoản?
-                <button type="button" class="form__switch-btn"
-                        id="show-login">
-                    Đăng nhập
-                </button>
-            </p>
-        </section>
+                    <!-- Xác nhận mật khẩu -->
+                    <div class="formRow">
+                        <label for="checkpassword">
+                            <input class="form__input" id="checkpassword" type="password" placeholder="Xác nhận mật khẩu*" required>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
 
-    </div>
-</main>
+                    <!-- Đồng ý điều khoản -->
+                    <div class="formRow">
+                        <label class="form__terms">
+                            <input type="checkbox" id="agree" required>
+                            <span>
+                                Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật.
+                            </span>
+                        </label>
+                        <small class="notification"></small>
+                    </div>
+
+                    <!-- Đăng ký -->
+                    <button class="form__submit" type="submit">
+                        Đăng ký
+                    </button>
+                </form>
+
+                <!-- Chuyển qua đăng nhập -->
+                <p class="form__switch">
+                    Đã có tài khoản?
+                    <button type="button" class="form__switch-btn" id="show-login"> 
+                            Đăng nhập
+                    </button>
+                </p>
+            </section>
+        </div>
+    </main>
+
 <footer class="footer">
     <div class="footer-div1">
         <h3>Một vài lưu ý nhỏ</h3>
