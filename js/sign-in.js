@@ -50,7 +50,7 @@ function validateEmail(el) {
 function checkEmail(e)
 {
     const emailEl = e.target;
-    const cross = String.fromCodePoint(0x274C);
+    const cross = String.fromCodePoint(0x274C); // Biểu tượng X
     console.log(`Phần tử được chọn là ${emailEl.tagName}#${email.id}`)
     if(!validateEmail(emailEl)){
         errorMsg(emailEl, cross + " Email không hợp lệ!");
@@ -68,17 +68,19 @@ email.addEventListener('blur', checkEmail);
 
 // Chuyển sang form đăng ký
 
-const loginForm = document.getElementById('login-form');
-const registerForm = document.getElementById('register-form');
+const loginForm = document.getElementById('login-form'); //Lấy phần tử form đăng nhập
+const registerForm = document.getElementById('register-form'); //Lấy phần tử form đăng ký
 
-const showLoginForm = document.getElementById('show-login');
-const showRegisterForm = document.getElementById('show-register');
+const showLoginForm = document.getElementById('show-login'); //Lấy phần tử nút chuyển sang form đăng nhập
+const showRegisterForm = document.getElementById('show-register'); //Lấy phần tử nút chuyển sang form đăng ký
 
+// Hiển thị form đăng nhập
 showLoginForm.addEventListener('click',function(){
     registerForm.hidden = true;
     loginForm.hidden = false;
 },false);
 
+// Hiển thị form đăng ký
 showRegisterForm.addEventListener('click',function(){
     registerForm.hidden = false;
     loginForm.hidden = true;
@@ -86,12 +88,12 @@ showRegisterForm.addEventListener('click',function(){
 
 
 // Register form
-const name = document.getElementById('name');
-const emailRe = document.getElementById('emailRe');
-const phone = document.getElementById('phone');
-const passwordRe = document.getElementById('passwordRe');
-const checkPassword = document.getElementById('checkpassword');
-const agree = document.getElementById('agree');
+const name = document.getElementById('name');    //Lấy phần tử input tên
+const emailRe = document.getElementById('emailRe'); //Lấy phần tử input email đăng ký
+const phone = document.getElementById('phone'); //Lấy phần tử input số điện thoại đăng ký
+const passwordRe = document.getElementById('passwordRe');   //Lấy phần tử input mật khẩu đăng ký
+const checkPassword = document.getElementById('checkpassword');     //Lấy phần tử input xác nhận mật khẩu
+const agree = document.getElementById('agree');    //Lấy phần tử checkbox đồng ý điều khoản
 
 // Hàm kiểm tra số điện thoại hợp lệ
 function validatePhone(el) {
@@ -162,9 +164,7 @@ agree.addEventListener('change', checkAgree, false);
 
 
 
-// ========================================
-// 1. LẤY CÁC PHẦN TỬ FORM
-// ========================================
+//LẤY CÁC PHẦN TỬ FORM ĐĂNG KÝ
 
 const loginFormElement = document.getElementById('loginForm');
 const registerFormElement = document.getElementById('registerForm');
@@ -188,20 +188,30 @@ function saveUsers(users) {
     localStorage.setItem('users', JSON.stringify(users));
 }
 
-// ========================================
-// 3. XỬ LÝ ĐĂNG KÝ
-// ========================================
+
+// Kiểm tra email đã được đăng ký hay chưa
+function checkExistedEmail(users, inputEmail) {
+   for (let i = 0; i < users.length; i++) {
+        const user = users[i];
+        if (user.email === inputEmail) {
+            return user;
+        }
+    }
+    return null;
+}
+
+//Xử lý đăng ký tài khoản
 
 registerFormElement.addEventListener('submit', function(e) {
 
-    // Ngăn form tải lại trang
+   
     e.preventDefault();
 
     // Kiểm tra thông tin đăng ký
     if (
-        name.value.trim() === '' ||
-        emailRe.value.trim() === '' ||
-        phone.value.trim() === '' ||
+        name.value === '' ||
+        emailRe.value=== '' ||
+        phone.value === '' ||
         passwordRe.value === '' ||
         checkPassword.value === ''
     ) {
@@ -209,10 +219,8 @@ registerFormElement.addEventListener('submit', function(e) {
         return;
     }
 
-    // Kiểm tra email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-    if (!emailRegex.test(emailRe.value.trim())) {
+ // Kiểm tra email
+    if (!validateEmail(emailRe)) {
         alert('Email không hợp lệ!');
         return;
     }
@@ -244,21 +252,23 @@ registerFormElement.addEventListener('submit', function(e) {
     // Lấy danh sách tài khoản
     const users = getUsers();
 
-    // Kiểm tra email đã tồn tại chưa
-    const existedUser = users.find(function(user) {
-        return user.email === emailRe.value.trim();
-    });
+    // Lấy email người dùng nhập
+    const inputEmail = emailRe.value();
 
-    if (existedUser) {
+    // Kiểm tra email đã tồn tại chưa
+    const existedUser = checkExistedEmail(users, inputEmail);
+
+    // Nếu email đã tồn tại
+    if (existedUser !== null) {
         alert('Email này đã được đăng ký!');
         return;
     }
 
-    // Tạo đối tượng tài khoản mới
+    // Tạo tài khoản mới
     const newUser = {
-        name: name.value.trim(),
-        email: emailRe.value.trim(),
-        phone: phone.value.trim(),
+        name: name.value(),
+        email: emailRe.value(),
+        phone: phone.value(),
         password: passwordRe.value
     };
 
