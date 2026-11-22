@@ -1,72 +1,56 @@
 
-// ===================================
-// 1. LẤY CÁC PHẦN TỬ HTML
-// ===================================
 
-const menuButton = document.querySelector(".header-menu");
-const navMenu = document.querySelector(".header-nav");
+const menuButton = document.querySelector(".header-menu"); // Lấy phần tử nút menu
+const navMenu = document.querySelector(".header-nav"); // Lấy phần tử menu
 
+// Đóng menu
+function closeMenu() {
+    navMenu.classList.remove("is-open"); // Xóa class is-open
+    menuButton.setAttribute("aria-expanded", "false"); // Cập nhật trạng thái menu là đóng
+    menuButton.setAttribute("aria-label", "Mở menu");
+}
 
-// ===================================
-// 2. KIỂM TRA PHẦN TỬ
-// ===================================
+//Mở menu
+function openMenu() {
+    navMenu.classList.add("is-open"); // Thêm class is-open
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "Đóng menu");
 
-if (menuButton && navMenu) {
+}
 
-    // Hàm đóng menu
-    function closeMenu() {
-        navMenu.classList.remove("is-open");
+// Xử lý sự kiện click vào nút menu
+function handleMenuClick(event) {
+    event.stopPropagation();
+    const isMenuOpen = navMenu.classList.contains("is-open");
 
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Mở menu");
+    if (isMenuOpen === true) {
+        closeMenu();
+    } else {
+        openMenu();
     }
 
+}
 
-    // ===================================
-    // 3. ĐÓNG / MỞ MENU
-    // ===================================
+// Đóng menu khi click ra ngoài
+function handleOutsideClick(event) {
+    const clickedElement = event.target;
+    const isInsideButton = menuButton.contains(clickedElement); // Kiểm tra xem phần tử được click có nằm trong nút menu không
+    const isInsideMenu = navMenu.contains(clickedElement); // Kiểm tra xem phần tử được click có nằm trong menu không
+    if (isInsideButton === false && isInsideMenu === false) {
+        closeMenu();
 
-    menuButton.addEventListener("click", function (event) {
+    }
 
-        event.stopPropagation();
-
-        navMenu.classList.toggle("is-open");
-
-        const isOpen = navMenu.classList.contains("is-open");
-
-        menuButton.setAttribute("aria-expanded", isOpen);
-        menuButton.setAttribute(
-            "aria-label",
-            isOpen ? "Đóng menu" : "Mở menu"
-        );
-
-    });
+}
 
 
-    // ===================================
-    // 4. ĐÓNG MENU KHI CHỌN LIÊN KẾT
-    // ===================================
-
-    navMenu.querySelectorAll("a").forEach(link => {
-
+// Thêm sự kiện click cho nút menu và các liên kết trong menu
+if (menuButton !== null && navMenu !== null) {
+    menuButton.addEventListener("click", handleMenuClick);
+    const menuLinks = navMenu.querySelectorAll("a");
+    menuLinks.forEach(function(link) {
         link.addEventListener("click", closeMenu);
-
     });
-
-
-    // ===================================
-    // 5. ĐÓNG MENU KHI NHẤN BÊN NGOÀI
-    // ===================================
-
-    document.addEventListener("click", function (event) {
-
-        if (
-            !menuButton.contains(event.target) &&
-            !navMenu.contains(event.target)
-        ) {
-            closeMenu();
-        }
-
-    });
+    document.addEventListener("click", handleOutsideClick);
 
 }
