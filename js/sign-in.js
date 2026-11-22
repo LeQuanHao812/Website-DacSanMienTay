@@ -289,17 +289,15 @@ registerFormElement.addEventListener('submit', function(e) {
 }, false);
 
 
-// ========================================
-// 4. XỬ LÝ ĐĂNG NHẬP
-// ========================================
 
+// Xử lý đăng nhập tài khoản
 loginFormElement.addEventListener('submit', function(e) {
 
     // Ngăn form tải lại trang
     e.preventDefault();
 
     // Lấy thông tin người dùng nhập
-    const inputEmail = email.value.trim();
+    const inputEmail = email.value;
     const inputPassword = password.value;
 
     // Kiểm tra dữ liệu đầu vào
@@ -309,16 +307,33 @@ loginFormElement.addEventListener('submit', function(e) {
     }
 
     // Lấy danh sách tài khoản
-    const users = getUsers();
+        const users = getUsers();
 
-    // Tìm tài khoản có email và mật khẩu trùng khớp
-    const currentUser = users.find(function(user) {
-        return user.email === inputEmail &&
-               user.password === inputPassword;
-    });
+    // Khởi tạo biến lưu tài khoản tìm được
+    let currentUser = null;
+
+    // Duyệt qua danh sách tài khoản
+    for (let i = 0; i < users.length; i++) {
+
+        // Lấy tài khoản tại vị trí i
+        const user = users[i];
+
+        // Kiểm tra email và mật khẩu
+        if (
+            user.email === inputEmail &&
+            user.password === inputPassword
+        ) {
+
+            // Lưu tài khoản tìm được
+            currentUser = user;
+
+            // Dừng vòng lặp
+            break;
+        }
+    }
 
     // Kiểm tra kết quả
-    if (currentUser) {
+    if (currentUser !== null) {
 
         alert('Đăng nhập thành công! Xin chào ' + currentUser.name);
 
@@ -339,3 +354,4 @@ loginFormElement.addEventListener('submit', function(e) {
     }
 
 }, false);
+

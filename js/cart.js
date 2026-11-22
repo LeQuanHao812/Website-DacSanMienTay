@@ -261,7 +261,7 @@ function updateCartCount() {
     });
 
     const cartLink = document.querySelector(
-        '.header-nav1 a[aria-label="Giỏ hàng"]'
+        '.header-nav__cart'
     );
 
     if (cartLink) {

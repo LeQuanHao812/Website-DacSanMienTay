@@ -4,7 +4,7 @@
 // ===================================
 
 const menuButton = document.querySelector(".header-menu");
-const navMenu = document.querySelector(".header-nav2");
+const navMenu = document.querySelector(".header-nav");
 
 
 // ===================================

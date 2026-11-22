@@ -110,7 +110,7 @@ body {
 }
 
 
-/*  */
+/* Điều khoản và điều kiện */
 .form__terms {
     display: flex;
     align-items: flex-start;
@@ -118,7 +118,7 @@ body {
     font-size: 14px;
 }
 
-/* BUTTON */
+/* Nút gửi form */
 .form__submit {
     width: 100%;
     padding: 13px;
@@ -132,16 +132,18 @@ body {
     transition: background-color 0.2s ease;
 }
 
+/* Nút gửi form khi được hover */
 .form__submit:hover {
     background-color: #40513B;
 }
 
-/* SWITCH FORM */
+/* Nút chuyển đổi form */
 .form__switch {
     text-align: center;
     font-size: 14px;
 }
 
+/* Nút chuyển đổi form */
 .form__switch-btn {
     border: none;
     background: none;
@@ -151,10 +153,12 @@ body {
     font-size: inherit;
 }
 
+/* Nút chuyển đổi form khi được hover */
 .form__switch-btn:hover {
     text-decoration: underline;
 }
 
+/* Thông báo */
 .formRow > .notification {
     display: block;
     visibility: hidden;
@@ -167,25 +171,30 @@ body {
 }
 
 
+/* Ô nhập liệu thành công */
 .formRow.success {
     border-color:  #91C788;
 }
 
+/* Ô nhập liệu thành công */
 .formRow.success > .notification {
     visibility: visible;
     color: #52734D;
 }
 
 
+/* Ô nhập liệu thất bại */
 .formRow.failure {
     border-color: #C46A3A;
 }
 
+/* Ô nhập liệu thất bại */
 .formRow.failure > .notification {
     visibility: visible;
     color: #C46A3A;
 }
 
+/* Đường phân cách */
 hr {
     height: 4px;
     margin: 0;
@@ -196,10 +205,12 @@ hr {
 
 /* RESPONSIVE */
 @media (max-width: 480px) {
+    /* Nội dung */
     .main-wrapper {
         padding: 28px 20px;
     }
 
+    /* Tiêu đề form */
     .form__title {
         font-size: 24px;
     }
