@@ -349,6 +349,12 @@ body {
 }
 /* HEADER-MOBILE */
 
+hr {
+    height: 4px;
+    margin: 0;
+    border: 0;
+    background: #91C788;
+}
 
 .main {
     max-width: 1200px;
