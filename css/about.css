@@ -1032,6 +1032,135 @@ hr {
     transform: translateY(1px) scale(0.98);
 }
 
+
+/* FOOTER_MOBILE */
+.footer {
+    display: grid;
+    grid-template-columns: 1fr; /* Grid layout cho mobile-first, 1 cột */
+    gap: 25px;
+
+    width: 100%;
+    padding: 30px 20px 15px;
+    padding-bottom: 5px;
+
+    background-color: #395144;
+    color: #FFFDF7;
+}
+
+/* Các div con của footer */
+.footer-div1,
+.footer-div2,
+.footer-div3,
+.footer-div4 {
+    width: 100%;
+}
+
+/* Tiêu đề các div con của footer */
+.footer h3 {
+    margin: 0 0 15px;
+
+    color: #FEFFDE;
+    font-size: 17px;
+    font-weight: 700;
+}
+/* Danh sách các div con của footer */
+.footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+/* Các li con của danh sách footer */
+.footer li {
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/*Sticky footer*/
+.footer-div4 {
+    position: fixed; /*Sticky ở góc dưới bên phải màn hình */
+    right: 0px;
+    bottom: 0px;
+    z-index: 1000;
+
+    display: flex; /* Flexbox layout cho mobile-first, các con nằm ngang */
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    padding: 3px;
+
+    background-color: #52734D;
+    border: 1px solid black;
+   
+
+    box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
+}
+
+/* Link các link con của div4 */
+.footer-div4__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 8px 10px;
+
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* ICON */
+.footer-div4__link img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* HOVER */
+.footer-div4__link:hover {
+    background-color: #52734D;
+    transform: translateY(-3px);
+}
+
+/* FOCUS */
+.footer-div4__link:focus-visible {
+    outline: 2px solid #FEFFDE;
+    outline-offset: 3px;
+}
+.footer-div5 {
+    width: 100%;
+    padding-top: 15px;
+
+    border-top: 1px solid #91C788;
+
+    text-align: center;
+}
+
+/* Nội dung div5 */
+.footer-div5 p {
+    margin: 0;
+
+    color: #EDF1D6;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
 /* ================================================================
    6. ĐIỂM NGẮT MÀN HÌNH RESPONSIVE (BREAKPOINTS)
 ================================================================ */
@@ -1158,6 +1287,37 @@ hr {
     .contact-card {
         flex: 1;
     }
+
+    /* FOOTER */
+.footer {
+    grid-area: footer; /* Grid layout 3 cột, 2 hàng cho desktop */
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(2,1fr);
+
+    grid-template-areas: 
+        "div1 div2 div3"
+        "div5 div5 div5";
+}
+
+/* Các div con của footer */
+
+.footer-div1 {
+    grid-area: div1;
+}
+
+.footer-div2 {
+    grid-area: div2;
+}
+
+.footer-div3 {
+grid-area: div3;    
+}
+
+.footer-div5{
+    grid-area: div5;
+}
+
 }
 
 @media (min-width: 992px) {
