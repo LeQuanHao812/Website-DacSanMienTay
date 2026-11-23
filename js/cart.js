@@ -27,7 +27,17 @@ function getPriceNumber(priceText) {
 
 // Tìm sản phẩm đã tồn tại trong giỏ hàng
 function isExistedInCart(item, cartItems) {
-    return cartItems.findIndex(cartItem => cartItem.id === item.id);
+
+    for (let i = 0; i < cartItems.length; i++) {
+
+        let cartItem = cartItems[i];
+
+        if (cartItem.id === item.id) {
+            return i;
+        }
+    }
+
+    return -1;
 }
 
 
@@ -162,10 +172,12 @@ function showCart() {
         const row = document.createElement('tr');
         const cell = document.createElement('td');
 
+        // Gộp 5 cột thành 1
         cell.colSpan = 5;
         cell.className = 'cart__td';
         cell.textContent = 'Giỏ hàng của bạn đang trống!';
 
+        // Thêm dòng vào bảng
         row.appendChild(cell);
         cartBody.appendChild(row);
 
@@ -363,7 +375,6 @@ function deleteCartItem(id) {
 function clearCart() {
 
     if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ giỏ hàng?')) {
-//>>>>>>> e650b21c483cbb1b47142d6651d3517634f5d11b
         return;
     }
 
@@ -394,27 +405,27 @@ if (addButton) {
     }
 
     return;
-}
+    }
         
 
         // Tăng, giảm hoặc xóa sản phẩm
-        const actionButton = event.target.closest('[data-action]');
+    const actionButton = event.target.closest('[data-action]');
 
-        if (actionButton) {
+    if (actionButton) {
 
-            const id = actionButton.dataset.id;
-            const action = actionButton.dataset.action;
+        const id = actionButton.dataset.id;
+        const action = actionButton.dataset.action;
 
-            if (action === 'increase' || action === 'decrease') {
-                changeQuantity(id, action);
-            }
-
-            if (action === 'delete') {
-                deleteCartItem(id);
-            }
-
-            return;
+        if (action === 'increase' || action === 'decrease') {
+            changeQuantity(id, action);
         }
+
+        if (action === 'delete') {
+            deleteCartItem(id);
+        }
+
+        return;
+    }
 
         // Xóa toàn bộ giỏ hàng
         if (event.target.closest('.cart__clear')) {

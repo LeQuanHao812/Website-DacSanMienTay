@@ -204,9 +204,6 @@ function getDetailProductInfo() {
         price: getPriceNumber(
             document.querySelector('#product-price').textContent
         ),
-        image: document.querySelector('#main-image').getAttribute('src'),
-        origin: document.querySelector('#product-origin').textContent.trim(),
-        specification: document.querySelector('#product-specification').textContent.trim(),
         quantity: quantity
     };
 }
