@@ -625,15 +625,6 @@ hr {
     outline-offset: 2px;
 }
 
-/*Ảnh sản phẩm trong giỏ(nếu có dùng)*/
-.cart__image {
-    display: block;
-    width: 80px;
-    max-width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 6px;
-}
 
 
 /* FOOTER_MOBILE */
@@ -845,30 +836,30 @@ hr {
 .header-nav {
         display: flex;
         flex-direction: row;
-}
+} 
 
 
     /*Giỏ hàng chia hai cột, danh sách bên trái rộng gấp đôi bên phải tóm*/
-    .cart {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-        align-items: start;
-        padding: 24px;
-    }
+.cart {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    padding: 24px;
+}
 
-    .cart__title {
-        grid-column: 1 / -1;
-        font-size: 2rem;
-    }
-    /* Footer: 3 cột trên, dòng bản quyền trải hết 3 cột phía dưới */
-    .footer {
-    grid-area: footer;
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    grid-template-rows: repeat(2,1fr);
+.cart__title {
+    grid-column: 1 / -1;
+    font-size: 2rem;
+}
+/* Footer: 3 cột trên, dòng bản quyền trải hết 3 cột phía dưới */
+.footer {
+grid-area: footer;
+display: grid;
+grid-template-columns: repeat(3,1fr);
+grid-template-rows: repeat(2,1fr);
 
-    grid-template-areas: 
-        "div1 div2 div3"
-        "div5 div5 div5";
+grid-template-areas: 
+    "div1 div2 div3"
+    "div5 div5 div5";
 }
 
     .footer-div1 {

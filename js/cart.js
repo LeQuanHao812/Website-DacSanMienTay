@@ -1,139 +1,3 @@
-// const itemsBody = document.querySelector('.cart__table--items tbody');
-// const itemsHeading = document.querySelector('.cart__items .cart__heading');
-// const clearBtn = document.querySelector('.cart__clear');
-// const checkoutBtn = document.querySelector('.cart__checkout');
-
-// const totalRow = document.querySelector('.cart__row--total'); 
-// const totalValue = totalRow.children[1];                      
-
-
-// function parseMoney(text) {
-//     return Number(text.replace(/[^0-9]/g, '')) || 0;
-// }
-
-// function formatMoney(number) {
-//     return number.toLocaleString('vi-VN') + 'đ';
-// }
-
-// function getRow(elmt) {
-//     while (elmt && elmt.tagName !== 'TR') {
-//         elmt = elmt.parentElement;
-//     }
-//     return elmt;
-// }
-
-// function getItemRows() {
-//     return itemsBody.querySelectorAll('tr:not(.cart__empty)');
-// }
-
-// function updateRow(row) {
-//     const priceCell = row.children[1];
-//     const qtyInput = row.querySelector('.cart__qty-input');
-//     const minusBtn = row.querySelectorAll('.cart__btn--qty')[0];
-//     const lineTotalCell = row.children[3];
-
-//     let qty = parseInt(qtyInput.value, 10);
-//     if (isNaN(qty) || qty < 1) {
-//         qty = 1;
-//     }
-//     qtyInput.value = qty;
-
-//     lineTotalCell.textContent = formatMoney(parseMoney(priceCell.textContent) * qty);
-
-//     minusBtn.disabled = (qty <= 1);
-// }
-
-// function showEmptyRow() {
-//     if (itemsBody.querySelector('.cart__empty')) return;
-
-//     const tr = document.createElement('tr');
-//     tr.className = 'cart__empty';
-
-//     const td = document.createElement('td');
-//     td.className = 'cart__td';
-//     td.colSpan = 5;
-//     td.style.textAlign = 'center';
-//     td.textContent = 'Giỏ hàng của bạn đang trống.';
-
-//     tr.appendChild(td);
-//     itemsBody.appendChild(tr);
-// }
-
-// function updateCart() {
-//     const rows = getItemRows();
-//     let totalQty = 0;
-//     let subtotal = 0;
-
-//     rows.forEach(row => {
-//         updateRow(row);
-//         const qty = Number(row.querySelector('.cart__qty-input').value);
-//         totalQty += qty;
-//         subtotal += parseMoney(row.children[3].textContent);
-//     });
-
-//     const isEmpty = (rows.length === 0);
-//     if (isEmpty) {
-//         showEmptyRow();
-//     }
-
-//     itemsHeading.textContent = 'Sản phẩm trong giỏ hàng (' + totalQty + ')';
-//     totalValue.textContent = formatMoney(subtotal);
-
-//     clearBtn.disabled = isEmpty;
-//     checkoutBtn.disabled = isEmpty;
-// }
-
-// itemsBody.addEventListener('click', function (evt) {
-//     const btn = evt.target;
-//     if (btn.tagName !== 'BUTTON') return;
-
-//     const row = getRow(btn);
-//     const qtyInput = row.querySelector('.cart__qty-input');
-//     const label = btn.textContent.trim();
-
-//     if (label === '+') {
-//         qtyInput.value = (parseInt(qtyInput.value, 10) || 0) + 1;
-//     } else if (label === '-') {
-//         const current = parseInt(qtyInput.value, 10) || 1;
-//         qtyInput.value = Math.max(1, current - 1);
-//     } else if (label === 'Xóa') {
-//         row.remove();
-//     }
-
-//     updateCart();
-// }, false);
-
-// itemsBody.addEventListener('change', function (evt) {
-//     if (evt.target.classList.contains('cart__qty-input')) {
-//         updateCart();
-//     }
-// }, false);
-
-// clearBtn.addEventListener('click', function () {
-//     if (confirm('Bạn có chắc muốn xóa tất cả sản phẩm trong giỏ hàng không?')) {
-//         getItemRows().forEach(row => row.remove());
-//         updateCart();
-//     }
-// }, false);
-
-// checkoutBtn.addEventListener('click', function () {
-//     if (getItemRows().length === 0) {
-//         alert('Giỏ hàng đang trống, vui lòng chọn sản phẩm trước khi đặt hàng.');
-//         return;
-//     }
-
-//     if (confirm('Xác nhận đặt hàng với tổng tiền ' + totalValue.textContent + '?')) {
-//         alert('Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại Vị Phù Sa ❤️');
-//         getItemRows().forEach(row => row.remove());
-//         updateCart();
-//     }
-// }, false);
-
-// document.addEventListener('DOMContentLoaded', updateCart, false);
-
-// ========================================
-// 1. CẤU HÌNH VÀ HÀM HỖ TRỢ
-// ========================================
 
 const CART_KEY = 'cartItems';
 
@@ -167,10 +31,8 @@ function isExistedInCart(item, cartItems) {
 }
 
 
-// ========================================
-// 2. LẤY THÔNG TIN SẢN PHẨM TỪ HTML
-// ========================================
 
+//Lấy thông tin sản phẩm từ HTML
 function getProductInfo(button) {
 
     // Tìm article chứa nút được nhấn
@@ -189,32 +51,17 @@ function getProductInfo(button) {
         '.product-card__price'
     ).textContent.trim();
 
-    const image = productCard.querySelector(
-        '.product-card__img'
-    ) || productCard.querySelector(
-        '.product-card__banner__img1'
-    );
-
-    const meta = productCard.querySelectorAll(
-        '.product-card__meta'
-    );
-
+    // Trả về thông tin sản phẩm
     return {
         id: id,
         name: name,
         price: getPriceNumber(priceText),
-        image: image ? image.getAttribute('src') : '',
-        origin: meta[0] ? meta[0].textContent.trim() : '',
-        specification: meta[1] ? meta[1].textContent.trim() : '',
         quantity: 1
     };
 }
 
 
-// ========================================
-// 3. THÊM SẢN PHẨM VÀO GIỎ HÀNG
-// ========================================
-
+//Thêm sản phẩm vào giỏ hàng
 function addToCart(button) {
 
     // Lấy thông tin sản phẩm từ HTML
@@ -246,10 +93,8 @@ function addToCart(button) {
 }
 
 
-// ========================================
-// 4. CẬP NHẬT SỐ LƯỢNG TRÊN HEADER
-// ========================================
 
+//Cập nhật số lượng sản phẩm trên biểu tượng giỏ hàng
 function updateCartCount() {
 
     const cartItems = getCartItems();
@@ -279,10 +124,7 @@ function updateCartCount() {
 }
 
 
-// ========================================
-// 5. HIỂN THỊ DANH SÁCH GIỎ HÀNG
-// ========================================
-
+//Hiển thị giỏ hàng
 function showCart() {
 
     const cartBody = document.querySelector(
@@ -427,10 +269,7 @@ function showCart() {
 }
 
 
-// ========================================
-// 6. CẬP NHẬT TỔNG TIỀN
-// ========================================
-
+//Cập nhật tổng tiền
 function updateCartTotal(total) {
 
     const summaryBody = document.querySelector(
@@ -457,10 +296,7 @@ function updateCartTotal(total) {
 }
 
 
-// ========================================
-// 7. TĂNG VÀ GIẢM SỐ LƯỢNG
-// ========================================
-
+//Cập nhật số lượng sản phẩm trong giỏ hàng
 function changeQuantity(id, action) {
 
     let cartItems = getCartItems();
@@ -482,22 +318,14 @@ function changeQuantity(id, action) {
         }
     }
 
-//<<<<<<< HEAD
-/*Đặt hàng
-checkoutBtn.addEventListener('click', function () {
-    if (getItemRows().length === 0) {
-        alert('Giỏ hàng đang trống, vui lòng chọn sản phẩm trước khi đặt hàng.');*/
-//=======
+
     saveCartItems(cartItems);
 
     showCart();
 }
 
 
-// ========================================
-// 8. CẬP NHẬT SỐ LƯỢNG BẰNG INPUT
-// ========================================
-
+//Cập nhật số lượng sản phẩm trong giỏ hàng khi người dùng nhập trực tiếp
 function updateQuantity(id, quantity) {
 
     let cartItems = getCartItems();
@@ -519,11 +347,7 @@ function updateQuantity(id, quantity) {
     showCart();
 }
 
-
-// ========================================
-// 9. XÓA MỘT SẢN PHẨM
-// ========================================
-
+//Xóa 1 sản phẩm khỏi giỏ hàng
 function deleteCartItem(id) {
 
     let cartItems = getCartItems();
@@ -535,11 +359,7 @@ function deleteCartItem(id) {
     showCart();
 }
 
-
-// ========================================
-// 10. XÓA TOÀN BỘ GIỎ HÀNG
-// ========================================
-
+//Xóa toàn bộ giỏ hàng
 function clearCart() {
 
     if (!confirm('Bạn có chắc chắn muốn xóa toàn bộ giỏ hàng?')) {
@@ -552,11 +372,7 @@ function clearCart() {
     showCart();
 }
 
-
-// ========================================
-// 11. XỬ LÝ SỰ KIỆN
-// ========================================
-
+//Cập nhật sự kiện cho giỏ hàng
 function setupCartEvents() {
 
     // Bắt sự kiện click
@@ -632,10 +448,7 @@ if (addButton) {
 }
 
 
-// ========================================
-// 12. KHỞI TẠO
-// ========================================
-
+// Thiết lập các sự kiện và hiển thị giỏ hàng khi trang được tải
 function setup() {
 
     setupCartEvents();
