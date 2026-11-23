@@ -59,11 +59,11 @@
                 
                 <!-- Dropdown menu -->
                 <div class="header-nav__dropdown-menu">
-                    <a href="/pages/products.html?category=banh">Bánh Kẹo</a>
-                    <a href="/pages/products.html?category=cha-lap-xuong">Chả</a>
-                    <a href="/pages/products.html?category=mut">Mứt</a>
-                    <a href="/pages/products.html?category=kho-mam">Khô - mắm</a>
-                    <a href="/pages/products.html?category=trai-cay-say">Trái cây sấy</a>
+                    <a href="/pages/products.html?category=BanhKeo">Bánh Kẹo</a>
+                    <a href="/pages/products.html?category=ChaLapXuongMonMan">Chả</a>
+                    <a href="/pages/products.html?category=Mut">Mứt</a>
+                    <a href="/pages/products.html?category=KhoMam">Khô - mắm</a>
+                    <a href="/pages/products.html?category=TraiCaySay">Trái cây sấy</a>
             </div>
             </div>
                 <a class="header-nav__link" href="/pages/about.html#contact">Thông tin & Liên hệ</a>
@@ -113,31 +113,12 @@
 
     <section class="section2 box" id="TatCa">
         
-        <!-- Thanh xấp sếp -->
-        <div class="product-toolbar">
-            <p class="product-toolbar__count" id="product-count" aria-live="polite">30 sản phẩm</p>
-            <label class="product-toolbar__sort">
-                Sắp xếp:
-                <select id="product-sort">
-                    <option value="default">Mặc định</option>
-                    <option value="price-asc">Giá thấp → cao</option>
-                    <option value="price-desc">Giá cao → thấp</option>
-                    <option value="name-asc">Tên A → Z</option>
-                </select>
-            </label>
-        </div>
-
-        <!-- Thông báo khi không có sản phẩm phù hợp.-->
-        <div class="product-empty" id="product-empty" hidden>
-            <p>Không tìm thấy sản phẩm phù hợp.</p>
-            <button type="button" class="product-empty__reset" id="product-reset">Xem tất cả sản phẩm</button>
-        </div>
 
         <!-- ========== NHÓM 1: BÁNH KẸO (SP001 - SP006) ========== -->
         <div id="BanhKeo" class="product-group">
             <h3 class="product-group__title">Bánh kẹo</h3>
 
-            <article class="product-card" data-category="banh">
+            <article class="product-card" data-category="BanhKeo">
                 <a href="/pages/product-detail.html?id=SP001" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/bánh_pía1.jpg" alt="Bánh Pía Sóc Trăng">
@@ -160,7 +141,7 @@
             </article>
 
             <!-- SP002 -->
-            <article class="product-card" data-category="keo">
+            <article class="product-card" data-category="BanhKeo">
                 <a href="/pages/product-detail.html?id=SP002" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP002_1.webp" alt="Kẹo Dừa Bến Tre">
@@ -183,7 +164,7 @@
             </article>
 
             <!-- SP003 -->
-            <article class="product-card" data-category="keo">
+            <article class="product-card" data-category="BanhKeo">
                 <a href="/pages/product-detail.html?id=SP003" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP003_1.jpg" alt="Kẹo Chuối Miền Tây">
@@ -206,7 +187,7 @@
             </article>
 
             <!-- SP004 -->
-            <article class="product-card" data-category="banh">
+            <article class="product-card" data-category="BanhKeo">
                 <a href="/pages/product-detail.html?id=SP004" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP004_1.jpeg" alt="Bánh Tét Lá Cẩm">
@@ -229,7 +210,7 @@
             </article>
 
             <!-- SP005 -->
-            <article class="product-card" data-category="banh">
+            <article class="product-card" data-category="BanhKeo">
                 <a href="/pages/product-detail.html?id=SP005" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP005_1.jpg" alt="Bánh Bao">
@@ -252,7 +233,7 @@
             </article>
 
             <!-- SP006 -->
-            <article class="product-card" data-category="banh">
+            <article class="product-card" data-category="BanhKeo">
                 <a href="/pages/product-detail.html?id=SP006" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP006_1.jpg" alt="Bánh Tráng Sữa">
@@ -279,7 +260,7 @@
         <div id="ChaLapXuongMonMan" class="product-group">
                 <h3 class="product-group__title">Chả & Lạp xưởng, món mặn</h3>
                 <!-- SP007 -->
-                <article class="product-card" data-category="cha-lap-xuong">
+                <article class="product-card" data-category="ChaLapXuongMonMan">
                     <a href="/pages/product-detail.html?id=SP007" class="product-card__link">
                         <div class="product-card__banner">
                             <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP007_1.jpg" alt="Lạp Xưởng Thịt Heo">
@@ -302,7 +283,7 @@
                 </article>
 
                 <!-- SP008 -->
-                <article class="product-card" data-category="cha-lap-xuong">
+                <article class="product-card" data-category="ChaLapXuongMonMan">
                     <a href="/pages/product-detail.html?id=SP008" class="product-card__link">
                         <div class="product-card__banner">
                             <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP008_1.jpg" alt="Chả Cá Thác Lác">
@@ -325,7 +306,7 @@
                 </article>
 
                 <!-- SP009 -->
-                <article class="product-card" data-category="banh">
+                <article class="product-card" data-category="ChaLapXuongMonMan">
                     <a href="/pages/product-detail.html?id=SP009" class="product-card__link">
                         <div class="product-card__banner">
                             <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP009_1.jpg" alt="Bánh Phồng Tôm">
@@ -348,7 +329,7 @@
                 </article>
 
                 <!-- SP010 -->
-                <article class="product-card" data-category="cha-lap-xuong">
+                <article class="product-card" data-category="ChaLapXuongMonMan">
                     <a href="/pages/product-detail.html?id=SP010" class="product-card__link">
                         <div class="product-card__banner">
                             <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP010_1.jpg" alt="Chả Lụa">
@@ -371,7 +352,7 @@
                 </article>
 
                 <!-- SP011 -->
-                <article class="product-card" data-category="cha-lap-xuong">
+                <article class="product-card" data-category="ChaLapXuongMonMan">
                     <a href="/pages/product-detail.html?id=SP011" class="product-card__link">
                         <div class="product-card__banner">
                             <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP011_1.jpg" alt="Lạp Xưởng Tôm">
@@ -395,7 +376,7 @@
                 </article>
 
                 <!-- SP012 -->
-                <article class="product-card" data-category="cha-lap-xuong">
+                <article class="product-card" data-category="ChaLapXuongMonMan">
                     <a href="/pages/product-detail.html?id=SP012" class="product-card__link">
                         <div class="product-card__banner">
                             <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP012_1.jpg" alt="Lạp Xưởng Bò">
@@ -422,7 +403,7 @@
         <div id="Mut" class="product-group">
             <h3 class="product-group__title">Mứt</h3>
                 <!-- SP013 -->
-            <article class="product-card" data-category="mut">
+            <article class="product-card" data-category="Mut">
                 <a href="/pages/product-detail.html?id=SP013" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP013_1.jpg" alt="Mứt Dừa Non">
@@ -445,7 +426,7 @@
             </article>
 
             <!-- SP014 -->
-            <article class="product-card" data-category="mut">
+            <article class="product-card" data-category="Mut">
                 <a href="/pages/product-detail.html?id=SP014" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP014_1.jpg" alt="Mứt Chùm Ruột">
@@ -468,7 +449,7 @@
             </article>
 
             <!-- SP015 -->
-            <article class="product-card" data-category="mut">
+            <article class="product-card" data-category="Mut">
                 <a href="/pages/product-detail.html?id=SP015" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP015_1.webp" alt="Mứt Khóm">
@@ -491,7 +472,7 @@
             </article>
 
             <!-- SP016 -->
-            <article class="product-card" data-category="mut">
+            <article class="product-card" data-category="Mut">
                 <a href="/pages/product-detail.html?id=SP016" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP016_1.webp" alt="Mứt Mãng Cầu Xiêm">
@@ -514,7 +495,7 @@
             </article>
 
             <!-- SP017 -->
-            <article class="product-card" data-category="mut">
+            <article class="product-card" data-category="Mut">
                 <a href="/pages/product-detail.html?id=SP017" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP017_1.jpg" alt="Mứt Me">
@@ -537,7 +518,7 @@
             </article>
 
             <!-- SP018 -->
-            <article class="product-card" data-category="mut">
+            <article class="product-card" data-category="Mut">
                 <a href="/pages/product-detail.html?id=SP018" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP018_1.png" alt="Mứt Dừa Nước">
@@ -564,7 +545,7 @@
         <div id="KhoMam" class="product-group">
             <h3 class="product-group__title">Khô mắm</h3>
             <!-- SP019 -->
-            <article class="product-card" data-category="kho-mam">
+            <article class="product-card" data-category="KhoMam">
                 <a href="/pages/product-detail.html?id=SP019" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP019_1.jpg" alt="Khô Cá Lóc">
@@ -587,7 +568,7 @@
             </article>
 
             <!-- SP020 -->
-            <article class="product-card" data-category="kho-mam">
+            <article class="product-card" data-category="KhoMam">
                 <a href="/pages/product-detail.html?id=SP020" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP020_1.jpg" alt="Tôm Khô">
@@ -610,7 +591,7 @@
             </article>
 
             <!-- SP021 -->
-            <article class="product-card" data-category="kho-mam">
+            <article class="product-card" data-category="KhoMam">
                 <a href="/pages/product-detail.html?id=SP021" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP021_1.jpg" alt="Mắm Cá Linh Châu Đốc">
@@ -633,7 +614,7 @@
             </article>
 
             <!-- SP022 -->
-            <article class="product-card" data-category="kho-mam">
+            <article class="product-card" data-category="KhoMam">
                 <a href="/pages/product-detail.html?id=SP022" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP022_1.jpg" alt="Khô Cá Cơm">
@@ -656,7 +637,7 @@
             </article>
 
             <!-- SP023 -->
-            <article class="product-card" data-category="kho-mam">
+            <article class="product-card" data-category="KhoMam">
                 <a href="/pages/product-detail.html?id=SP023" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP023_1.jpg" alt="Khô Cá Sặc Bổi">
@@ -679,7 +660,7 @@
             </article>
 
             <!-- SP024 -->
-            <article class="product-card" data-category="kho-mam">
+            <article class="product-card" data-category="KhoMam">
                 <a href="/pages/product-detail.html?id=SP024" class="product-card__link">
                     <div class="product-card__banner">
                         <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP024_1.jpg" alt="Khô Mực">
@@ -706,7 +687,7 @@
         <div id="TraiCaySay" class="product-group">
         <h3 class="product-group__title">Trái cây sấy</h3>
         <!-- SP025 -->
-        <article class="product-card" data-category="trai-cay-say">
+        <article class="product-card" data-category="TraiCaySay">
             <a href="/pages/product-detail.html?id=SP025" class="product-card__link">
                 <div class="product-card__banner">
                     <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP025_1.jpg" alt="Xoài Sấy Dẻo">
@@ -729,7 +710,7 @@
         </article>
 
         <!-- SP026 -->
-        <article class="product-card" data-category="trai-cay-say">
+        <article class="product-card" data-category="TraiCaySay">
             <a href="/pages/product-detail.html?id=SP026" class="product-card__link">
                 <div class="product-card__banner">
                     <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP026_1.jpg" alt="Chuối Sấy Giòn">
@@ -752,7 +733,7 @@
         </article>
 
         <!-- SP027 -->
-        <article class="product-card" data-category="trai-cay-say">
+        <article class="product-card" data-category="TraiCaySay">
             <a href="/pages/product-detail.html?id=SP027" class="product-card__link">
                 <div class="product-card__banner">
                     <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP027_1.jpg" alt="Mít Sấy">
@@ -775,7 +756,7 @@
         </article>
 
         <!-- SP028 -->
-        <article class="product-card" data-category="trai-cay-say">
+        <article class="product-card" data-category="TraiCaySay">
             <a href="/pages/product-detail.html?id=SP028" class="product-card__link">
                 <div class="product-card__banner">
                     <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP028_1.jpg" alt="Khóm Sấy Dẻo">
@@ -798,7 +779,7 @@
         </article>
 
         <!-- SP029 -->
-        <article class="product-card" data-category="trai-cay-say">
+        <article class="product-card" data-category="TraiCaySay">
             <a href="/pages/product-detail.html?id=SP029" class="product-card__link">
                 <div class="product-card__banner">
                     <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP029_1.jpg" alt="Rau Củ Sấy Thập Cẩm">
@@ -821,7 +802,7 @@
         </article>
 
         <!-- SP030 -->
-        <article class="product-card" data-category="trai-cay-say">
+        <article class="product-card" data-category="TraiCaySay">
             <a href="/pages/product-detail.html?id=SP030" class="product-card__link">
                 <div class="product-card__banner">
                     <img class="product-card__banner__img product-card__banner__img1" src="/assets/images/SP030_1.jpg" alt="Dâu Tây Sấy">
