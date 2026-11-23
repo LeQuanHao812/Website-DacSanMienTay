@@ -24,44 +24,69 @@
         border-radius: 8px;
     }
 
-   /* HEADER-MOBILE */
+ /* MOBILE FIRST */
 
+/* body */
+.container-body {
+    display: grid; /* Grid layout 1 cột, 3 hàng cho mobile-first */
+    grid-template-columns: repeat(1,1fr);
+    grid-template-rows: repeat(3,auto);
+
+    grid-template-areas: 
+    "header"
+    "main"
+    "footer";
+}
+
+/* HEADER-MOBILE */
+
+/* Header mobile first */
 .header {
     grid-area: header;
 
+    position: sticky; /* Header cố định khi scroll  bằng position: sticky , top -106px ,z-index: 1000 */
+    top: -106px;   
+    z-index: 1000;  
+
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(3, 1fr); /* Grid layout 3 cột, 4 hàng cho mobile-first */
+    grid-template-rows: repeat(4, auto);          
     grid-template-areas:
         "content content content"
-        "info title nav1"
-        "nav2 nav2 nav2";
+        "info title user"
+        "menu menu menu"
+        "nav nav nav";
 
     background-color: #FFFFFF;
     border-bottom: 3px solid #395144;
 }
 
+/* Ẩn bớt thông tin của header-content khi màn hình < 576px */
 @media screen and (max-width: 576px) {
     .header-content > :nth-child(n+2) {
         display: none;
     }
 }
 
+/* Header content */
 .header-content {
     grid-area: content;
 
     display: flex;
     justify-content: center;
+    align-items: center;
 
     width: 100%;
-    min-height: 36px;
-    padding: 8px 12px;
+    height: 36px;   
+    padding: 0 12px;          
+    overflow: hidden;
 
     background-color: #395144;
     color: #FFFDF6;
     text-align: center;
 }
 
+/* h3 con của header-content */
 .header-content > h3 {
     flex: 1;
     margin: 0;
@@ -69,8 +94,12 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 1.5;
+    white-space: nowrap;  /* Không xuống dòng */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Hiển thị dấu "..." khi văn bản bị cắt bớt */
 }
 
+/* Logo và tên thương hiệu */
 .header-info {
     grid-area: info;
 
@@ -83,7 +112,7 @@
 }
 
 
-
+/* Link logo và tên thương hiệu */
 .header-info__link {
     display: flex;
     flex-direction: row;
@@ -91,13 +120,14 @@
     justify-content: flex-start;
     gap: 10px;
 
-    width: fit-content;
+    width: fit-content; /* Chiều rộng vừa đủ để chứa nội dung */
     height: 100%;
 
     color: inherit;
     text-decoration: none;
 }
 
+/* Logo */
 .header-info__logo {
     display: block;
     flex: 0 0 50px;
@@ -108,6 +138,7 @@
     border-radius: 50%;
 }
 
+/* Tên thương hiệu */
 .header-info__title {
     display: block;
     flex: 0 0 auto;
@@ -124,13 +155,15 @@
     text-transform: uppercase;
     letter-spacing: 1px;
 }
+
+/* Ẩn tên thương hiệu và slogan khi màn hình < 768px */
 .header-maintitle{
     display: none;
 }
 
-
-.header-nav1 {
-    grid-area: nav1;
+/* User */
+.header-user {
+    grid-area: user;
 
     display: flex;
     justify-content: flex-end;
@@ -138,12 +171,14 @@
     gap: 10px;
 }
 
-.header-nav1 img {
+/* User avatar */
+.header-user img {
     width: 24px;
     height: 24px;
 }
 
-.header-nav1__link {
+/* Link user */
+.header-user__link {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -153,48 +188,50 @@
 
     border-radius: 50%;
 
-    transition:
+    transition:                         /* Hiệu ứng chuyển đổi khi hover và active */
         background-color 0.2s ease,
         transform 0.2s ease,
         box-shadow 0.2s ease;
 }
 
-.header-nav1__link:hover {
+/* Hiệu ứng hover và active cho link user */
+.header-user__link:hover {
     background-color: #DDFFBC;
     box-shadow: 0 3px 8px rgb(64 81 59 / 18%);
     transform: translateY(-2px);
 }
 
-.header-nav1__link:hover img {
+.header-user__link:hover img {
     transform: scale(1.1);
 }
 
-.header-nav1__link:active {
+.header-user__link:active {
     transform: scale(0.95);
 }
 
 
-
-.header-nav2 {
-    grid-area: nav2;
+/* NAVIGATION */
+.header-nav {
+    grid-area: nav;
 
     display: flex;
     align-items: center;
     justify-content: space-evenly;
 
-    min-height: 50px;
-    padding: 5px 12px;
+    min-height: 40px;
+    padding: 0 12px;
 }
 
-.header-nav2__link {
-    position: relative;
+/* Link navigation */
+.header-nav__link {
+    position: relative; /* Để tạo hiệu ứng gạch chân khi hover */
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    min-height: 50px;
-    padding: 8px 12px;
+    min-height: 40px;
+    padding: 0 12px;
 
     color: #40513B;
     font-size: 15px;
@@ -209,11 +246,12 @@
         transform 0.25s ease;
 }
 
-.header-nav2__link::after {
+/* Hiệu ứng hover và active cho link navigation */
+.header-nav__link::after {
     content: "";
-    position: absolute;
+    position: absolute; /* Tạo hiệu ứng gạch chân khi hover */
 
-    bottom: 4px;
+    bottom: 2px;
     left: 12px;
     right: 12px;
 
@@ -226,21 +264,55 @@
     transition: transform 0.4s ease;
 }
 
-.header-nav2__link:hover::after {
+.header-nav__link:hover::after {
     transform: scaleX(1);
 }
 
+.header-nav__link img {
+    width: 20px;
+    height: 20px;
+    margin-left: 6px;
+}
 
-.header-nav2__dropdown {
+/* Cart */
+.header-nav__cart {
     position: relative;
+}
+
+/* Hiệu ứng số lượng sản phẩm trong giỏ hàng */
+.cart-count {
+    position: absolute;
+    top: 2px;
+    right: -4px;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: green;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+
+    border-radius: 9px;
+}
+
+/* Dropdown */
+.header-nav__dropdown {
+    position: relative; /* Phần tử cb chứa dropdown menu */
 
     display: flex;
     align-items: center;
 
-    min-height: 50px;
+    min-height: 40px;
 }
 
-.header-nav2__dropdown-toggle {
+.header-nav__dropdown-toggle {
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -249,22 +321,23 @@
     font-weight: 800;
 }
 
-.header-nav2__arrow {
+.header-nav__arrow {
     display: inline-block;
 
     width: 8px;
     height: 8px;
     margin-top: -4px;
 
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
+    border-right: 2px solid currentColor; /* Tạo mũi tên bằng border */
+    border-bottom: 2px solid currentColor; /* Tạo mũi tên bằng border */
 
-    transform: rotate(45deg);
+    transform: rotate(45deg); /* Mũi tên hướng xuống */
     transition: transform 0.25s ease;
 }
 
-.header-nav2__dropdown-menu {
-    position: absolute;
+/* Dropdown menu */
+.header-nav__dropdown-menu {
+    position: absolute; /* Vị trí tuyệt đối so với phần tử cha */
     top: 100%;
     left: 0;
 
@@ -280,7 +353,7 @@
 
     box-shadow: 0 5px 15px rgb(64 81 59 / 15%);
 
-    opacity: 0;
+    opacity: 0; /* Ẩn menu con khi chưa hover hoặc focus vào dropdown */
     visibility: hidden;
     transform: translateY(10px);
 
@@ -292,7 +365,9 @@
     z-index: 100;
 }
 
-.header-nav2__dropdown-menu a {
+
+/* Dropdown menu links */
+.header-nav__dropdown-menu a { 
     display: block;
     padding: 11px 14px;
 
@@ -309,31 +384,34 @@
         padding-left 0.25s ease;
 }
 
-.header-nav2__dropdown-menu a:hover {
+/* Hiệu ứng hover cho dropdown menu links */
+.header-nav__dropdown-menu a:hover {
     background-color: #EDF1D6;
     color: #52734D;
     font-weight: 800;
     padding-left: 20px;
 }
 
-.header-nav2__dropdown:hover .header-nav2__dropdown-menu,
-.header-nav2__dropdown:focus-within .header-nav2__dropdown-menu {
+.header-nav__dropdown:hover .header-nav__dropdown-menu,
+.header-nav__dropdown:focus-within .header-nav__dropdown-menu /* Khi hover hoặc focus vào dropdown, hiển thị menu con */
+{
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-.header-nav2__dropdown:hover .header-nav2__arrow,
-.header-nav2__dropdown:focus-within .header-nav2__arrow {
-    transform: rotate(225deg);
+/* Hiệu ứng hover cho mũi tên */
+.header-nav__dropdown:hover .header-nav__arrow,
+.header-nav__dropdown:focus-within .header-nav__arrow {
+    transform: rotate(225deg); /* Mũi tên hướng lên */
 }
 
 /* ================================
    HAMBURGER MENU - MOBILE
 ================================ */
-
+/* Hamburger menu button */
 .header-menu {
-    grid-area: nav2;
+    grid-area: menu;
     justify-self: end;
     align-self: center;
 
@@ -351,12 +429,13 @@
 
 }
 
-.header-nav2 {
+/* Ẩn menu nav khi màn hình < 768px */
+.header-nav {
     display: none;
 }
 
 /* Khi menu được mở */
-.header-nav2.is-open {
+.header-nav.is-open {
     display: flex;
     flex-direction: column;
 }
@@ -1016,54 +1095,26 @@ hr {
 /*HEADER*/
 .header {
     grid-area: header;
-    display: grid;
+    position: sticky; /* Header cố định khi scroll  bằng position: sticky , top -126px ,z-index: 1000 */
+    top: -126px;   
+    z-index: 1000;
 
+    display: grid; /* Grid layout 3 cột, 3 hàng cho desktop */
     grid-template-rows: repeat(3,auto);
     grid-template-columns: 1fr 1.5fr 1fr;
 
     grid-template-areas:
         "content content content"
-        "info maintitle nav1"
-        "nav2 nav2 nav2";
+        "info maintitle user"
+        "nav nav nav";
 
-    
     align-items: center;
     column-gap: 10px;
-    row-gap: 10px;
-}
-
-.header__content {
-    grid-area: content;
-    flex: 100%;
-    display: flex;
-    justify-content: space-evenly
-}
-.header__content>* {
-    color: white;
-    font-size: 10px;
-    margin: 3px;
+    row-gap: 9px;
 }
 
 
-
-
-.header__info {
-    grid-area: info;
-    
-    display: flex;
-    border: 2px dashed black;
-    align-items: center;
-}
-
-
-
-/* ================================
-   TÊN THƯƠNG HIỆU VÀ SLOGAN
-================================ */
-
-
-
-
+/* Tên thương hiệu và slogan */
 .header-maintitle {
     grid-area: maintitle;
     display: flex;
@@ -1102,26 +1153,25 @@ hr {
     color: #66765B;
     letter-spacing: 0.5px;
 }
-.header_nav1 {
-    grid-area: nav1;
+
+/* User */
+.header_user {
+    grid-area: user;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.header__nav2 {
-    grid-area: nav2;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-}
+/* Ẩn menu hamburger khi màn hình >= 768px */
 .header-menu {
         display: none;
-    }
-.header-nav2 {
+}
+
+/* Hiển thị menu nav khi màn hình >= 768px */
+.header-nav {
         display: flex;
         flex-direction: row;
-    }
+}
 
     /* MAIN */
 
@@ -1201,54 +1251,26 @@ grid-area: div3;
 /*HEADER*/
 .header {
     grid-area: header;
-    display: grid;
+    position: sticky; /* Header cố định khi scroll  bằng position: sticky , top -126px ,z-index: 1000 */
+    top: -126px;   
+    z-index: 1000;
 
+    display: grid; /* Grid layout 3 cột, 3 hàng cho desktop */
     grid-template-rows: repeat(3,auto);
     grid-template-columns: 1fr 1.5fr 1fr;
 
     grid-template-areas:
         "content content content"
-        "info maintitle nav1"
-        "nav2 nav2 nav2";
+        "info maintitle user"
+        "nav nav nav";
 
-    
     align-items: center;
     column-gap: 10px;
-    row-gap: 10px;
-}
-
-.header__content {
-    grid-area: content;
-    flex: 100%;
-    display: flex;
-    justify-content: space-evenly
-}
-.header__content>* {
-    color: white;
-    font-size: 10px;
-    margin: 3px;
+    row-gap: 9px;
 }
 
 
-
-
-.header__info {
-    grid-area: info;
-    
-    display: flex;
-    border: 2px dashed black;
-    align-items: center;
-}
-
-
-
-/* ================================
-   TÊN THƯƠNG HIỆU VÀ SLOGAN
-================================ */
-
-
-
-
+/* Tên thương hiệu và slogan */
 .header-maintitle {
     grid-area: maintitle;
     display: flex;
@@ -1287,27 +1309,25 @@ grid-area: div3;
     color: #66765B;
     letter-spacing: 0.5px;
 }
-.header_nav1 {
-    grid-area: nav1;
+
+/* User */
+.header_user {
+    grid-area: user;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.header__nav2 {
-    grid-area: nav2;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-}
+/* Ẩn menu hamburger khi màn hình >= 768px */
 .header-menu {
         display: none;
-    }
-.header-nav2 {
+}
+
+/* Hiển thị menu nav khi màn hình >= 768px */
+.header-nav {
         display: flex;
         flex-direction: row;
-    }
-
+}
     .main {
         width: 95%;
         grid-template-columns: 1fr 1.3fr 0.8fr;
@@ -1378,54 +1398,26 @@ grid-area: div3;
 /*HEADER*/
 .header {
     grid-area: header;
-    display: grid;
+    position: sticky; /* Header cố định khi scroll  bằng position: sticky , top -126px ,z-index: 1000 */
+    top: -126px;   
+    z-index: 1000;
 
+    display: grid; /* Grid layout 3 cột, 3 hàng cho desktop */
     grid-template-rows: repeat(3,auto);
     grid-template-columns: 1fr 1.5fr 1fr;
 
     grid-template-areas:
         "content content content"
-        "info maintitle nav1"
-        "nav2 nav2 nav2";
+        "info maintitle user"
+        "nav nav nav";
 
-    
     align-items: center;
     column-gap: 10px;
-    row-gap: 10px;
-}
-
-.header__content {
-    grid-area: content;
-    flex: 100%;
-    display: flex;
-    justify-content: space-evenly
-}
-.header__content>* {
-    color: white;
-    font-size: 10px;
-    margin: 3px;
+    row-gap: 9px;
 }
 
 
-
-
-.header__info {
-    grid-area: info;
-    
-    display: flex;
-    border: 2px dashed black;
-    align-items: center;
-}
-
-
-
-/* ================================
-   TÊN THƯƠNG HIỆU VÀ SLOGAN
-================================ */
-
-
-
-
+/* Tên thương hiệu và slogan */
 .header-maintitle {
     grid-area: maintitle;
     display: flex;
@@ -1464,26 +1456,25 @@ grid-area: div3;
     color: #66765B;
     letter-spacing: 0.5px;
 }
-.header_nav1 {
-    grid-area: nav1;
+
+/* User */
+.header_user {
+    grid-area: user;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.header__nav2 {
-    grid-area: nav2;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-}
+/* Ẩn menu hamburger khi màn hình >= 768px */
 .header-menu {
         display: none;
-    }
-.header-nav2 {
+}
+
+/* Hiển thị menu nav khi màn hình >= 768px */
+.header-nav {
         display: flex;
         flex-direction: row;
-    }
+}
 
     .main {
         width: 92%;
