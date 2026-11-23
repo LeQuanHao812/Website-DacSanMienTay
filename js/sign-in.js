@@ -253,7 +253,7 @@ registerFormElement.addEventListener('submit', function(e) {
     const users = getUsers();
 
     // Lấy email người dùng nhập
-    const inputEmail = emailRe.value();
+    const inputEmail = emailRe.value;
 
     // Kiểm tra email đã tồn tại chưa
     const existedUser = checkExistedEmail(users, inputEmail);
@@ -266,9 +266,9 @@ registerFormElement.addEventListener('submit', function(e) {
 
     // Tạo tài khoản mới
     const newUser = {
-        name: name.value(),
-        email: emailRe.value(),
-        phone: phone.value(),
+        name: name.value,
+        email: emailRe.value,
+        phone: phone.value,
         password: passwordRe.value
     };
 
