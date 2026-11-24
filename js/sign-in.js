@@ -1,3 +1,4 @@
+// Lê Quân Hạo B2408847
 const email = document.getElementById('email'); //Lấy phần tử input email
 const password = document.getElementById('password'); //Lấy phần tử input password
 
@@ -335,10 +336,9 @@ loginFormElement.addEventListener('submit', function(e) {
     // Kiểm tra kết quả
     if (currentUser !== null) {
 
-        alert('Đăng nhập thành công! Xin chào ' + currentUser.name);
-
-        // Chuyển về trang chủ
-        window.location.href = '../index.html';
+        // Lưu người dùng đang đăng nhập rồi hiện thông tin
+        saveCurrentUser(currentUser);
+        showProfile(currentUser);
 
     } else {
 
@@ -355,3 +355,67 @@ loginFormElement.addEventListener('submit', function(e) {
 
 }, false);
 
+// PHIÊN ĐĂNG NHẬP (currentUser)
+
+const CURRENT_USER_KEY = 'currentUser';
+
+const profileSection = document.getElementById('profile');
+const profileAvatar = document.getElementById('profile-avatar');
+const profileName = document.getElementById('profile-name');
+const profileEmail = document.getElementById('profile-email');
+const profilePhone = document.getElementById('profile-phone');
+const logoutBtn = document.getElementById('logout-btn');
+
+// Lấy người dùng đang đăng nhập (null nếu chưa đăng nhập)
+function getCurrentUser() {
+    const data = localStorage.getItem(CURRENT_USER_KEY);
+    if (data === null) {
+        return null;
+    }
+    return JSON.parse(data);
+}
+
+// Lưu người dùng đang đăng nhập (KHÔNG lưu mật khẩu)
+function saveCurrentUser(user) {
+    const safeUser = {
+        name: user.name,
+        email: user.email,
+        phone: user.phone
+    };
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(safeUser));
+}
+
+// Hiển thị thông tin người dùng, ẩn hai form đăng nhập / đăng ký
+function showProfile(user) {
+    profileName.textContent = user.name;
+    profileEmail.textContent = user.email;
+    profilePhone.textContent = user.phone;
+    profileAvatar.textContent = user.name.charAt(0).toUpperCase(); // chữ cái đầu tên
+
+    loginForm.hidden = true;
+    registerForm.hidden = true;
+    profileSection.hidden = false;
+}
+
+// Đăng xuất: xóa currentUser, quay lại form đăng nhập
+function logout() {
+    localStorage.removeItem(CURRENT_USER_KEY);
+
+    // Xóa nội dung và trạng thái thông báo của form đăng nhập
+    loginFormElement.reset();
+    const rows = document.querySelectorAll('.formRow');
+    for (let i = 0; i < rows.length; i++) {
+        rows[i].classList.remove('success', 'failure');
+    }
+
+    profileSection.hidden = true;
+    loginForm.hidden = false;
+}
+
+logoutBtn.addEventListener('click', logout, false);
+
+// Khi mở trang: nếu đã đăng nhập từ trước thì hiện thông tin luôn
+const savedUser = getCurrentUser();
+if (savedUser !== null) {
+    showProfile(savedUser);
+}

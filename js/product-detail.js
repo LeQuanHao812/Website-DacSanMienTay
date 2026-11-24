@@ -1,6 +1,6 @@
-// =====================================
+// Thạch Tuấn Vỹ B2504824 + Lê Quân Hạo B2408847
+
 // 1. THAY ĐỔI SỐ LƯỢNG SẢN PHẨM
-// =====================================
 
 function changeDetailQuantity(amount) {
     const quantityInput = document.getElementById("quantity");
@@ -15,9 +15,7 @@ function changeDetailQuantity(amount) {
 }
 
 
-// =====================================
 // 2. THAY ĐỔI ẢNH SẢN PHẨM
-// =====================================
 
 function changeImage(element) {
     const mainImage = document.getElementById("main-image");
@@ -40,9 +38,7 @@ function changeImage(element) {
 }
 
 
-// =====================================
 // 3. LẤY VÀ HIỂN THỊ THÔNG TIN SẢN PHẨM
-// =====================================
 
 document.addEventListener("DOMContentLoaded", function() {
     const quantityInput = document.getElementById("quantity");
@@ -73,9 +69,7 @@ document.addEventListener("DOMContentLoaded", function() {
         quantityInput.addEventListener("change", normalizeQuantity);
     }
 
-    // ---------------------------------
-    // 3.1. LẤY MÃ SẢN PHẨM TỪ URL
-    // ---------------------------------
+      // 3.1. LẤY MÃ SẢN PHẨM TỪ URL
 
     const urlParams = new URLSearchParams(window.location.search);
 
@@ -84,9 +78,7 @@ document.addEventListener("DOMContentLoaded", function() {
     console.log("Mã sản phẩm trên URL:", productId);
 
 
-    // ---------------------------------
     // 3.2. TÌM SẢN PHẨM TRONG HTML
-    // ---------------------------------
 
     const products = document.querySelectorAll(
         ".product-data .product-card"
@@ -116,10 +108,8 @@ document.addEventListener("DOMContentLoaded", function() {
     console.log("Sản phẩm được chọn:", selectedProduct);
 
 
-    // ---------------------------------
     // 3.3. KIỂM TRA SẢN PHẨM
-    // ---------------------------------
-
+    
     if (!selectedProduct) {
 
         document.querySelector(".section2").innerHTML =
@@ -131,9 +121,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // ---------------------------------
     // 3.4. ĐỌC THÔNG TIN SẢN PHẨM
-    // ---------------------------------
 
     const id = selectedProduct.querySelector(
         ".product-card__content p[hidden]"
@@ -164,9 +152,7 @@ document.addEventListener("DOMContentLoaded", function() {
     ).getAttribute("src");
 
 
-    // ---------------------------------
     // 3.5. HIỂN THỊ THÔNG TIN SẢN PHẨM
-    // ---------------------------------
 
     document.getElementById("main-image").src = image;
 

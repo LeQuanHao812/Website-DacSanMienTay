@@ -1,4 +1,4 @@
-
+<!-- Trần Khôi Nguyên B2511671 -->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -200,6 +200,32 @@
                     </button>
                 </p>
             </section>
+
+
+            <!-- Thông tin người dùng (hiện khi đã đăng nhập) -->
+        <section class="form form--profile" id="profile" hidden>
+            <div class="profile__avatar" id="profile-avatar"></div>
+
+            <h2 class="form__title">Xin chào!</h2>
+            <p class="form__desc">Bạn đã đăng nhập thành công.</p>
+
+            <div class="profile__info">
+                <div class="profile__row">
+                    <span class="profile__label">Họ và tên</span>
+                    <span class="profile__value" id="profile-name"></span>
+                </div>
+                <div class="profile__row">
+                    <span class="profile__label">Email</span>
+                    <span class="profile__value" id="profile-email"></span>
+                </div>
+                <div class="profile__row">
+                    <span class="profile__label">Số điện thoại</span>
+                    <span class="profile__value" id="profile-phone"></span>
+                </div>
+            </div>
+
+            <button class="form__submit" type="button" id="logout-btn">Đăng xuất</button>
+        </section>
         </div>
     </main>
 

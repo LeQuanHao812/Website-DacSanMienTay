@@ -1,8 +1,6 @@
+/* Vũ Bá Duy B2404894 */
 
-
-/* =====================================================
-   0. THIẾT LẬP CHUNG
-   ===================================================== */
+   /* THIẾT LẬP CHUNG */
 
 /* width/height tính cả padding + border -> dễ canh kích thước */
 *, *::before, *::after {
@@ -1080,7 +1078,7 @@ hr {
         flex: 0 0 220px;
         align-self: flex-start;
         position: sticky;
-        top: 1rem;
+        top: 60px;
     }
 
     /* Các mục danh mục xếp dọc */

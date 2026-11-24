@@ -1,7 +1,7 @@
+//Vũ Bá Duy B2404894
 
-// ===================================
-// 1. LẤY CÁC PHẦN TỬ HTML
-// ===================================
+// LẤY CÁC PHẦN TỬ HTML
+
 
 // Lấy tất cả nhóm sản phẩm
 const productGroups = document.querySelectorAll(".product-group");
@@ -13,9 +13,8 @@ const productCards = document.querySelectorAll(".product-card");
 const sidebarLinks = document.querySelectorAll(".ds a[data-group]");
 
 
-// ===================================
-// 2. HÀM ẨN / HIỆN PHẦN TỬ
-// ===================================
+//  HÀM ẨN / HIỆN PHẦN TỬ
+
 
 function setVisibility(element, shouldShow) {
 
@@ -27,9 +26,9 @@ function setVisibility(element, shouldShow) {
 }
 
 
-// ===================================
-// 3. HÀM LỌC SẢN PHẨM
-// ===================================
+
+// HÀM LỌC SẢN PHẨM
+
 
 function filterProducts(selectedGroupId) {
 
@@ -75,9 +74,7 @@ function filterProducts(selectedGroupId) {
 }
 
 
-// ===================================
-// 4. XỬ LÝ KHI NHẤN DANH MỤC BÊN TRÁI
-// ===================================
+//  XỬ LÝ KHI NHẤN DANH MỤC BÊN TRÁI
 
 sidebarLinks.forEach(function(link) {
 
@@ -97,9 +94,8 @@ sidebarLinks.forEach(function(link) {
 });
 
 
-// ===================================
-// 5. XỬ LÝ DANH MỤC TỪ URL
-// ===================================
+//XỬ LÝ DANH MỤC TỪ URL
+
 
 // Lấy các tham số trên URL
 const urlParams = new URLSearchParams(window.location.search);

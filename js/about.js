@@ -1,3 +1,4 @@
+// Trần Khôi Nguyên B2511671
 // Lấy các phần tử form
 const form = document.getElementById("contactForm");
 const nameInput = document.getElementById("name");

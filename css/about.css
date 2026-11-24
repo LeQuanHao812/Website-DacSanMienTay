@@ -1,7 +1,5 @@
-/* ================================================================
-   1. THIẾT LẬP CƠ BẢN (BASE)
-   Màu sắc được ghi trực tiếp vào từng bộ chọn (không dùng biến màu).
-================================================================ */
+/* Trần Khôi Nguyên B2511671 */
+/*  THIẾT LẬP CƠ BẢN (BASE)*/
 :root {
     --spacing-unit: 1.5rem;
     --border-radius: 8px;

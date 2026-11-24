@@ -1,4 +1,4 @@
-
+// Nguyễn Thị Thanh Trúc B2408891 + Lê Quân Hạo B2408847
 const CART_KEY = 'cartItems';
 
 // Lấy dữ liệu giỏ hàng từ LocalStorage
@@ -406,7 +406,11 @@ if (addButton) {
 
     return;
     }
-        
+      
+    // Kiểm tra người dùng đã đăng nhập chưa
+    function isLoggedIn() {
+            return localStorage.getItem('currentUser') !== null;
+    }
 
         // Tăng, giảm hoặc xóa sản phẩm
     const actionButton = event.target.closest('[data-action]');
@@ -437,11 +441,21 @@ if (addButton) {
 
             const cartItems = getCartItems();
 
+            // 1. Giỏ hàng trống thì không cần đăng nhập
             if (cartItems.length === 0) {
                 alert('Giỏ hàng đang trống!');
-            } else {
-                alert('Đã đặt hàng thành công!');
+                return;
             }
+
+            // 2. Chưa đăng nhập: báo lỗi rồi chuyển sang trang đăng nhập
+            if (!isLoggedIn()) {
+                alert('Bạn cần đăng nhập để đặt hàng!');
+                window.location.href = '/pages/sign-in.html';
+                return;
+            }
+
+            // 3. Đã đăng nhập: cho phép đặt hàng
+            alert('Đã đặt hàng thành công!');
         }
     });
 

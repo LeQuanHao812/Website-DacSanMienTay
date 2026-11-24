@@ -1,4 +1,5 @@
 
+/* Trần Khôi Nguyên B2511671 + Lê Quân Hạo B2408847 */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -202,6 +203,60 @@ hr {
     background: #91C788;
 }
 
+/* Ảnh đại diện tròn, hiển thị chữ cái đầu của tên */
+.profile__avatar {
+    align-self: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+    background-color: #52734D;
+    color: #FFFFFF;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Khung chứa các dòng thông tin */
+.profile__info {
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid #D5DACF;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+}
+
+/* Mỗi dòng: nhãn bên trái, giá trị bên phải */
+.profile__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+
+    padding: 12px 15px;
+    font-size: 14px;
+}
+
+.profile__row + .profile__row {
+    border-top: 1px solid #D5DACF;
+}
+
+.profile__label {
+    flex-shrink: 0;
+    color: #66765B;
+    font-weight: 600;
+}
+
+.profile__value {
+    min-width: 0;
+    color: #31352E;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
 
 /* RESPONSIVE */
 @media (max-width: 480px) {
